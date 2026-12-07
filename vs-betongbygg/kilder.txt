@@ -1,0 +1,50 @@
+﻿KILDER FOR BILDER — VS Betongbygg AS (demobatch)
+=================================================
+
+Alle bildene er hentet fra Wikimedia Commons og brukt i filene i img/.
+Bildene er beskåret og komprimert på nytt (JPEG); ingen annen endring er gjort.
+CC BY-SA krever kreditering og deling under samme lisens. Krediteringen står
+også i bunnteksten på index.html, med lenke til denne filen.
+
+1) img/betongarbeid.jpg
+   Tittel:        File:Fundament zur Errichtung einer Treppenanlage zum Parkbogen Ost 2.jpg
+   Opphav:        August Geyler
+   Lisens:        CC BY-SA 4.0
+   Lisens-URL:    https://creativecommons.org/licenses/by-sa/4.0
+   Commons-side:  https://commons.wikimedia.org/wiki/File:Fundament_zur_Errichtung_einer_Treppenanlage_zum_Parkbogen_Ost_2.jpg
+
+2) img/kjerneboring.jpg
+   Tittel:        File:Kennelbach-Klosterhof-core drill-02JMK.jpg
+   Opphav:        Josef Mager
+   Lisens:        CC BY-SA 4.0
+   Lisens-URL:    https://creativecommons.org/licenses/by-sa/4.0
+   Commons-side:  https://commons.wikimedia.org/wiki/File:Kennelbach-Klosterhof-core_drill-02JMK.jpg
+
+3) img/tomrerarbeid.jpg
+   Tittel:        File:SI-MODULAR Tragwerk Deutschland 2019.jpg
+   Opphav:        Halu Stell
+   Lisens:        CC0 1.0 (ingen kreditering kreves, kreditert likevel)
+   Lisens-URL:    https://creativecommons.org/publicdomain/zero/1.0
+   Commons-side:  https://commons.wikimedia.org/wiki/File:SI-MODULAR_Tragwerk_Deutschland_2019.jpg
+
+4) img/entreprenor.jpg
+   Tittel:        File:Unteroberndorf ABS Nürnberg-Ebensfeld Betonarbeiter-20160622-RM-085134.jpg
+   Opphav:        Ermell
+   Lisens:        CC BY-SA 4.0
+   Lisens-URL:    https://creativecommons.org/licenses/by-sa/4.0
+   Commons-side:  https://commons.wikimedia.org/wiki/File:Unteroberndorf_ABS_N%C3%BCrnberg-Ebensfeld_Betonarbeiter-20160622-RM-085134.jpg
+
+5) img/anlegg.jpg
+   Tittel:        File:Baustelle-Hölzla-Rebar-4141399.jpg
+   Opphav:        Ermell
+   Lisens:        CC BY-SA 4.0
+   Lisens-URL:    https://creativecommons.org/licenses/by-sa/4.0
+   Commons-side:  https://commons.wikimedia.org/wiki/File:Baustelle-H%C3%B6lzla-Rebar-4141399.jpg
+
+6) img/og.jpg
+   Samme kilde som nr. 5 (File:Baustelle-Hölzla-Rebar-4141399.jpg), beskjært
+   til 1200 × 630 px for Open Graph. Opphav: Ermell. Lisens: CC BY-SA 4.0.
+
+Merk: bildene viser betong-, bore- og tømrerarbeid fra anlegg i Tyskland og
+Østerrike. De er illustrative og skal ikke oppfattes som VS Betongbyggs egne
+referanseprosjekter.

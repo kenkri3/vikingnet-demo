@@ -1,0 +1,1104 @@
+/* VS Betongbygg AS — layout. Lastes etter kit/base.css og theme.css. */
+
+/* ---------- Topp ---------- */
+
+.topp {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--betong) 95%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--blekk);
+}
+
+.topp__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.7rem, 2vw, 2rem);
+  min-height: var(--header-h);
+}
+
+.merke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-right: auto;
+  min-height: 44px;
+  color: var(--blekk);
+  text-decoration: none;
+}
+
+.merke__ikon {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  color: var(--blekk);
+}
+
+.merke__tekst {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.06rem;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.merke__tekst em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--dempet);
+}
+
+.meny a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--dempet);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.meny a:hover { color: var(--blekk); }
+
+.topp__handling {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav-toggle { border: 2px solid var(--blekk); }
+
+/* ---------- Knapper ---------- */
+
+.knapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border: 2px solid var(--blekk);
+  border-radius: var(--radius-sm);
+  background: var(--signal);
+  color: var(--blekk);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.knapp:hover {
+  background: var(--blekk);
+  color: var(--signal);
+  border-color: var(--blekk);
+  transform: none;
+  box-shadow: none;
+}
+
+.knapp--stille {
+  background: transparent;
+  color: var(--blekk);
+  border-color: var(--blekk);
+}
+
+.knapp--stille:hover {
+  background: var(--blekk);
+  color: var(--betong);
+}
+
+.knapp--stor {
+  min-height: 54px;
+  padding: 0 1.6rem;
+  font-size: 0.96rem;
+}
+
+.knapp--full { width: 100%; }
+
+/* ---------- Merkelapp ---------- */
+
+.merkelapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 var(--s-3);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: var(--sporing-liten);
+  text-transform: uppercase;
+  color: var(--dempet);
+}
+
+.merkelapp::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  flex: none;
+  background: var(--signal);
+}
+
+/* ---------- Helt ---------- */
+
+.helt {
+  padding-block: clamp(1.4rem, 3vw, 2.6rem) clamp(2rem, 4vw, 3.4rem);
+}
+
+.helt__rutenett {
+  display: grid;
+  gap: clamp(1.4rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.helt__tittel {
+  font-size: clamp(2.4rem, 1.3rem + 4.8vw, 4.9rem);
+  line-height: 0.9;
+  letter-spacing: -0.032em;
+  margin-bottom: var(--s-4);
+}
+
+.helt__ingress {
+  max-width: 46ch;
+  font-size: clamp(1.02rem, 1rem + 0.3vw, 1.14rem);
+  color: var(--dempet);
+  margin-bottom: 0;
+}
+
+.helt__knapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: var(--s-5);
+}
+
+.helt__scene {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+}
+
+/* ---------- Isometrisk betongblokk ---------- */
+
+.scene {
+  --s: clamp(150px, 44vw, 290px);
+  --h: calc(var(--s) * 0.6);
+  position: relative;
+  width: calc(var(--s) * 1.5);
+  height: calc(var(--s) * 1.9);
+  margin-inline: auto;
+  perspective: calc(var(--s) * 4.8);
+  perspective-origin: 50% 44%;
+}
+
+/* Skygge på bakken. ::before tegnes før blokken. */
+.scene::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(var(--s) * 1.7);
+  width: calc(var(--s) * 1.4);
+  height: calc(var(--s) * 0.3);
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 50%, rgb(16 17 18 / 34%), transparent 70%);
+  filter: blur(5px);
+}
+
+.blokk {
+  position: absolute;
+  left: calc(50% - var(--s) / 2);
+  top: calc(var(--s) * 0.86);
+  width: var(--s);
+  height: var(--s);
+  transform-style: preserve-3d;
+  transform: rotateX(60deg) rotateZ(45deg);
+}
+
+.vegg {
+  position: absolute;
+  background-repeat: no-repeat;
+}
+
+/* Venstre sideflate: står i planet y = kant, reist med rotateX.
+   De to veggene som møter kameraet er de som ligger på y = kant og x = kant;
+   de møtes i den nære loddrette kanten av blokken. */
+.vegg--venstre {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: var(--h);
+  transform-origin: 0 0;
+  transform: rotateX(90deg);
+  background-image:
+    radial-gradient(circle, rgb(16 17 18 / 16%) 0 1.3px, transparent 2px),
+    linear-gradient(0deg, #babab4, #77776f);
+  background-size: 33% 21%, auto;
+}
+
+/* Høyre sideflate: står i planet x = kant, reist med rotateY. */
+.vegg--hoyre {
+  left: 100%;
+  top: 0;
+  width: var(--h);
+  height: 100%;
+  transform-origin: 0 0;
+  transform: rotateY(-90deg);
+  background-image:
+    radial-gradient(circle, rgb(16 17 18 / 18%) 0 1.3px, transparent 2px),
+    linear-gradient(90deg, #32322f, #8f8f89);
+  background-size: 33% 21%, auto;
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 20%);
+}
+
+/* Toppflaten ligger i samme plan som sideflatene, hevet med translateZ. */
+.lokk {
+  position: absolute;
+  left: calc(50% - var(--s) / 2);
+  top: calc(var(--s) * 0.86);
+  width: var(--s);
+  height: var(--s);
+  transform: rotateX(60deg) rotateZ(45deg) translateZ(var(--h));
+}
+
+.lokk__flate {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgb(16 17 18 / 8%) 0 1px, transparent 1.7px),
+    linear-gradient(125deg, #e7e7e4, #c9c9c6);
+  background-size: 11% 11%, auto;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 45%);
+}
+
+.lokk__hull {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 17%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 44%, #0a0b0c 0 34%, #2b2e30 60%, rgb(43 46 48 / 60%) 74%, transparent 79%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 20%);
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 40%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.2);
+  border: 2px solid rgb(232 84 31 / 72%);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Borkronen. Selve sylinderen er tegnet flatt, men står i samme perspektiv
+   som blokken fordi topp-ellipsen bruker samme forkortning (0,5). */
+.bor {
+  position: absolute;
+  left: calc(50% + var(--s) * 0.028);
+  top: calc(var(--s) * 0.826);
+  width: calc(var(--s) * 0.32);
+  height: calc(var(--s) * 0.66);
+  transform: translate(-50%, -100%);
+  transform-origin: 50% 100%;
+  transition: transform 1.35s cubic-bezier(0.22, 0.68, 0.2, 1);
+}
+
+html.js .bor {
+  transform: translate(-50%, -100%) translateY(calc(var(--s) * -0.22));
+}
+
+html.js .scene.er-boret .bor {
+  transform: translate(-50%, -100%) translateY(0);
+}
+
+html.js .scene.er-boret .bor__kropp {
+  animation: vibrer 0.44s ease-in-out infinite;
+}
+
+@keyframes vibrer {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.4px); }
+}
+
+.bor__kropp {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.bor__stang {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 6%;
+  height: 58%;
+  border-radius: 2px;
+  background-image:
+    repeating-linear-gradient(180deg, rgb(16 17 18 / 12%) 0 1px, transparent 1px 24px),
+    linear-gradient(90deg, #45494c 0%, #7f858a 16%, #dcdfe1 33%, #b2b8bc 50%, #767c80 70%, #3d4144 100%);
+  box-shadow: inset 1px 0 0 rgb(255 255 255 / 55%), inset -1px 0 0 rgb(0 0 0 / 32%);
+}
+
+.bor__krone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  border-radius: 2px 2px 3px 3px;
+  background-image:
+    repeating-linear-gradient(90deg, rgb(16 17 18 / 28%) 0 2px, transparent 2px 9px),
+    linear-gradient(90deg, #34383b 0%, #8b9296 26%, #e3e7e9 44%, #98a0a4 62%, #2f3336 100%);
+  box-shadow: inset 1px 0 0 rgb(255 255 255 / 50%);
+}
+
+.bor__krone::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: rgb(232 84 31 / 88%);
+}
+
+.bor__krone::after {
+  content: '';
+  position: absolute;
+  left: -1%;
+  right: -1%;
+  bottom: -5%;
+  height: 24%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #2b2e31, #9ba2a6 40%, #cdd2d5 50%, #5d6367 75%, #26292b);
+  box-shadow: inset 0 -2px 3px rgb(0 0 0 / 45%);
+}
+
+.bor__topp {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: -1%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 34%, #d9dde0, #a7aeb2 42%, #7b8286 72%, #4a5054);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%);
+}
+
+html.js .scene.er-boret .ring { animation: stov 2.9s ease-out infinite; }
+html.js .scene.er-boret .ring--2 { animation-delay: 0.95s; }
+html.js .scene.er-boret .ring--3 { animation-delay: 1.9s; }
+
+@keyframes stov {
+  0% { transform: translate(-50%, -50%) scale(0.16); opacity: 0.85; }
+  62% { opacity: 0.26; }
+  100% { transform: translate(-50%, -50%) scale(1.04); opacity: 0; }
+}
+
+.scene__tekst {
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: var(--sporing-liten);
+  text-transform: uppercase;
+  color: var(--dempet);
+  text-align: center;
+}
+
+/* ---------- Faktabånd ---------- */
+
+.band {
+  background: var(--betong-dyp);
+  border-block: 2px solid var(--staal);
+}
+
+.band__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+.band__en { padding-block: 0.85rem; }
+
+.band__en + .band__en { border-top: 1px solid var(--staal); }
+
+.band__en dt {
+  margin-bottom: 0.15rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: var(--sporing-liten);
+  text-transform: uppercase;
+  color: var(--dempet);
+}
+
+.band__en dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.band__nr { font-variant-numeric: tabular-nums; }
+
+/* ---------- Seksjoner ---------- */
+
+.seksjon { padding-block: clamp(3rem, 7vw, 5.8rem); }
+
+.seksjon--dyp {
+  background: var(--betong-dyp);
+  border-block: 2px solid var(--staal);
+}
+
+.seksjon--mork {
+  background: var(--blekk);
+  color: var(--paa-mork);
+  border-top: 3px solid var(--signal);
+}
+
+.hode {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--blekk);
+  margin-bottom: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.hode__nr {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--signal-dyp);
+  font-variant-numeric: tabular-nums;
+}
+
+.hode__tekst h2 { margin-bottom: 0.55rem; }
+
+.hode__ingress {
+  margin: 0;
+  max-width: 54ch;
+  color: var(--dempet);
+}
+
+.seksjonsnr--lys { color: var(--signal-lys); }
+
+/* ---------- Tjenester ---------- */
+
+.tjenester {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.tjeneste {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.85rem;
+  border-top: 2px solid var(--blekk);
+}
+
+.tjeneste__bilde {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--betong-dyp);
+  margin-bottom: 0.9rem;
+}
+
+.tjeneste__bilde img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.tjeneste:hover .tjeneste__bilde img { transform: scale(1.03); }
+
+.tjeneste__hode {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.45rem;
+}
+
+.tjeneste__nr {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+  color: var(--signal-dyp);
+  font-variant-numeric: tabular-nums;
+}
+
+.tjeneste h3 { margin: 0; }
+
+.tjeneste__tekst {
+  max-width: 44ch;
+  margin-bottom: 0.9rem;
+  font-size: 0.96rem;
+  color: var(--dempet);
+}
+
+.tjeneste__lenke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  padding-bottom: 0.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--blekk);
+  text-decoration: none;
+  border-bottom: 2px solid var(--signal);
+}
+
+.tjeneste__lenke span { transition: transform 0.2s ease; }
+.tjeneste__lenke:hover span { transform: translateX(4px); }
+
+/* ---------- For entreprenører ---------- */
+
+.entreprenor {
+  display: grid;
+  gap: clamp(1.8rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.utdrag {
+  margin: 1.1rem 0 0.55rem;
+  padding-left: 1.1rem;
+  border-left: 4px solid var(--signal);
+  font-size: clamp(1.45rem, 1.05rem + 1.9vw, 2.35rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.utdrag__kilde {
+  margin: 0 0 1.3rem;
+  padding-left: 1.1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paa-mork-dempet);
+}
+
+.entreprenor__avsnitt {
+  max-width: 48ch;
+  color: var(--paa-mork-dempet);
+}
+
+.entreprenor__bilde { margin: 0; }
+
+.entreprenor__bilde img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.entreprenor__bilde figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.66rem;
+  letter-spacing: var(--sporing-liten);
+  text-transform: uppercase;
+  color: var(--paa-mork-dempet);
+}
+
+/* ---------- Opplysninger ---------- */
+
+.opplysninger {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--staal);
+}
+
+.opplysninger dt {
+  margin-bottom: 0.2rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: var(--sporing-liten);
+  text-transform: uppercase;
+  color: var(--dempet);
+}
+
+.opplysninger dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.opplysninger a {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 12px;
+  text-decoration: none;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--staal-mork);
+}
+
+.opplysninger a:hover { text-decoration-color: var(--signal-dyp); }
+
+.tel-lenke {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.opplysninger--mork { border-top-color: rgb(232 232 230 / 20%); }
+.opplysninger--mork dt { color: var(--paa-mork-dempet); }
+
+/* ---------- Slik jobber vi ---------- */
+
+.steg {
+  display: grid;
+  gap: clamp(1.1rem, 2.5vw, 1.8rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steg__punkt {
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--staal-mork);
+}
+
+.steg__nr {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--signal-dyp);
+  font-variant-numeric: tabular-nums;
+}
+
+.steg__punkt h3 { margin-bottom: 0.4rem; }
+
+.steg__punkt p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--dempet);
+}
+
+/* ---------- Anbudsveileder ---------- */
+
+.anbud {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.4rem);
+  align-items: start;
+}
+
+.anbud__forklaring {
+  max-width: 34ch;
+  color: var(--dempet);
+}
+
+.anbud__forklaring--stille {
+  margin-top: 0.9rem;
+  font-size: 0.94rem;
+}
+
+.anbud__forklaring a {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 11px;
+  font-weight: 600;
+  color: var(--blekk);
+  text-decoration: none;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--signal);
+}
+
+.anbud__flate {
+  display: grid;
+  gap: 1.2rem;
+  padding: clamp(1.05rem, 2.6vw, 1.7rem);
+  background: var(--betong-lys);
+  border: 2px solid var(--blekk);
+  border-radius: var(--radius);
+}
+
+.fremdrift__liste {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fremdrift__steg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--dempet);
+}
+
+.fremdrift__steg span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--staal-mork);
+}
+
+.fremdrift__steg.er-aktiv { color: var(--blekk); }
+.fremdrift__steg.er-aktiv span { color: var(--signal-dyp); }
+.fremdrift__steg.er-ferdig span { color: var(--blekk); }
+
+.fremdrift__linje {
+  height: 4px;
+  margin-top: 0.8rem;
+  background: var(--staal);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.fremdrift__fyll {
+  display: block;
+  width: 33.333%;
+  height: 100%;
+  background: var(--signal);
+  transition: width 0.35s ease;
+}
+
+.anbud__steg {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.anbud__steg[hidden] { display: none; }
+
+.anbud__sporsmal {
+  margin: 0;
+  font-size: clamp(1.12rem, 1rem + 0.5vw, 1.38rem);
+}
+
+.anbud__sporsmal:focus-visible {
+  outline: 3px solid var(--blekk);
+  outline-offset: 4px;
+}
+
+.valg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.valg__en {
+  position: relative;
+  display: inline-flex;
+  min-height: 46px;
+  cursor: pointer;
+}
+
+.valg__en input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.valg__en span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 0.95rem;
+  border: 2px solid var(--staal-mork);
+  border-radius: var(--radius-sm);
+  background: var(--betong);
+  font-size: 0.87rem;
+  font-weight: 500;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.valg__en input:checked + span {
+  background: var(--blekk);
+  border-color: var(--blekk);
+  color: var(--betong);
+}
+
+.valg__en input:focus-visible + span {
+  outline: 3px solid var(--blekk);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgb(232 84 31 / 42%);
+}
+
+.anbud__feil {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #96290a;
+}
+
+.anbud__feil[hidden] { display: none; }
+
+.anbud__knapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.anbud__merknad {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--dempet);
+}
+
+.oppsummering {
+  padding: 0.85rem 0.95rem;
+  background: var(--betong);
+  border: 2px solid var(--staal-mork);
+  border-radius: var(--radius);
+}
+
+.oppsummering__tittel {
+  margin: 0 0 0.6rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: var(--sporing-liten);
+  text-transform: uppercase;
+  color: var(--dempet);
+}
+
+.oppsummering__liste {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.9rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.oppsummering__liste dt { color: var(--dempet); }
+.oppsummering__liste dd { margin: 0; font-weight: 500; }
+
+/* ---------- Kontakt ---------- */
+
+.kontakt {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.felt {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.felt label { display: block; }
+
+.stille {
+  font-weight: 400;
+  color: var(--dempet);
+}
+
+.kontaktskjema {
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+  padding: clamp(1.05rem, 3vw, 1.6rem);
+  background: var(--betong-lys);
+  border: 2px solid var(--blekk);
+  border-radius: var(--radius);
+}
+
+/* ---------- Systemstripe ---------- */
+
+.system {
+  padding-block: clamp(2.2rem, 5vw, 3.8rem);
+  background: var(--blekk);
+  color: var(--paa-mork);
+  border-top: 3px solid var(--signal);
+}
+
+.system__inner {
+  display: grid;
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.system h2 {
+  margin-bottom: 0.6rem;
+  color: #fff;
+}
+
+.system__tekst {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--paa-mork-dempet);
+}
+
+.system .knapp { justify-self: start; }
+
+/* ---------- Bunn ---------- */
+
+.bunn {
+  padding-block: clamp(1.8rem, 4vw, 2.8rem) 1.2rem;
+  background: var(--betong-dyp);
+  border-top: 2px solid var(--staal);
+  font-size: 0.9rem;
+}
+
+.bunn__inner {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.bunn__merke p {
+  margin: 0.5rem 0 0;
+  max-width: 34ch;
+  color: var(--dempet);
+}
+
+.bunn__tittel {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: var(--sporing-liten);
+  text-transform: uppercase;
+  color: var(--dempet);
+}
+
+.bunn__kolonne p {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--dempet);
+}
+
+.bunn__kolonne a {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 11px;
+  color: var(--blekk);
+  text-decoration: none;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--staal-mork);
+}
+
+.bunn__kolonne a:hover { text-decoration-color: var(--signal-dyp); }
+
+.bunn__slutt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1.4rem;
+  margin-top: 1.8rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--staal);
+}
+
+.bunn__slutt p { margin: 0; color: var(--dempet); }
+.bunn__slutt a {
+  display: inline-block;
+  min-width: 44px;
+  min-height: 44px;
+  padding-block: 11px;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--staal-mork);
+}
+.bunn__kreditt { flex: 1 0 100%; max-width: 58ch; }
+
+/* ---------- Bredder ---------- */
+
+@media (min-width: 560px) {
+  .band__inner { grid-template-columns: 1fr 1fr; column-gap: 1.4rem; }
+  .band__en:nth-child(2) { border-top: 0; }
+  .opplysninger { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 620px) {
+  .steg { grid-template-columns: 1fr 1fr; }
+  .bunn__inner { grid-template-columns: 1.5fr 1fr 1fr; }
+}
+
+@media (min-width: 760px) {
+  .tjenester { grid-template-columns: repeat(2, 1fr); }
+  .kontaktskjema { grid-template-columns: 1fr 1fr; }
+  .felt--full { grid-column: 1 / -1; }
+  .hode { grid-template-columns: 5.5rem 1fr; align-items: start; }
+}
+
+@media (min-width: 900px) {
+  .band__inner { grid-template-columns: repeat(4, 1fr); column-gap: 0; }
+  .band__en { padding: 1rem 1.35rem; }
+  .band__en + .band__en { border-top: 0; border-left: 1px solid var(--staal); }
+  .band__en:first-child { padding-left: 0; }
+  .band__en:nth-child(2) { border-top: 0; }
+  .helt__rutenett { grid-template-columns: 1.05fr 0.95fr; }
+  .scene { --s: clamp(180px, 22vw, 300px); }
+  .entreprenor { grid-template-columns: 1.05fr 0.95fr; }
+  .anbud { grid-template-columns: 0.72fr 1.28fr; }
+  .kontakt { grid-template-columns: 0.9fr 1.1fr; }
+  .system__inner { grid-template-columns: 1fr auto; gap: 2.2rem; }
+}
+
+@media (min-width: 1000px) {
+  .steg { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .meny { border-top: 2px solid var(--blekk); }
+  .meny a { font-size: 0.95rem; }
+}
+
+@media (max-width: 640px) {
+  :root { --header-h: 62px; }
+  .helt { padding-block: 1rem 2rem; }
+  .helt__knapper .knapp { width: 100%; }
+  .band__en { padding-block: 0.75rem; }
+  .bunn__slutt { flex-direction: column; }
+}
+
+@media (min-width: 1800px) {
+  :root { --wrap: 1340px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .bor { transform: translate(-50%, -100%) translateY(0); }
+  html.js .scene.er-boret .bor__kropp { animation: none; }
+  html.js .scene.er-boret .ring { animation: none; opacity: 0; }
+  .ring { animation: none !important; }
+  .tjeneste__bilde img,
+  .tjeneste__lenke span { transition: none; }
+}

@@ -1,0 +1,96 @@
+/*
+  VS Betongbygg AS — identitet.
+  Støpt betong, stål og én signalaksent: anleggsoransje.
+  Tung geometrisk grotesk i overskriftene, nøytral sans til alt annet.
+  Lastes etter kit/base.css og før styles.css.
+
+  Kontrast (målt mot betong #e8e8e6):
+    blekk #101112 ......... 15,5:1
+    dempet #55585a ........  6,0:1
+    signal-dyp #c0420f ....  4,3:1 (kun store tall og store overskrifter)
+    signal #e8541f ........  3,0:1 (kun flater, streker og dekor — aldri tekst)
+*/
+
+:root {
+  --betong: #e8e8e6;
+  --betong-dyp: #dcdcda;
+  --betong-lys: #f2f2f0;
+  --blekk: #101112;
+  --blekk-myk: #232527;
+  --staal: #b9b9b5;
+  --staal-mork: #8f8f8b;
+  --dempet: #55585a;
+  --signal: #e8541f;
+  --signal-dyp: #c0420f;
+  --signal-lys: #ef8a5c;
+  --paa-mork: #e8e8e6;
+  --paa-mork-dempet: #a9aaa6;
+
+  /* Overskriving av kitet */
+  --bg: var(--betong);
+  --bg-soft: var(--betong-dyp);
+  --fg: var(--blekk);
+  --muted: var(--dempet);
+  --line: var(--staal);
+  --accent: var(--signal);
+  --accent-fg: var(--blekk);
+  --accent-soft: #f6e3da;
+
+  --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius: 3px;
+  --radius-sm: 2px;
+  --shadow: 0 1px 0 rgb(16 17 18 / 6%), 0 22px 44px -26px rgb(16 17 18 / 40%);
+  --wrap: 1220px;
+  --header-h: 70px;
+
+  --sporing: -0.028em;
+  --sporing-liten: 0.17em;
+}
+
+::selection {
+  background: var(--blekk);
+  color: var(--betong);
+}
+
+/* Betongstruktur: SVG-støy, nesten usynlig. Ligger under alt innhold. */
+body {
+  background-color: var(--betong);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23k)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: var(--sporing);
+  text-transform: uppercase;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.5rem, 1.5rem + 4.4vw, 4.9rem); }
+h2 { font-size: clamp(1.85rem, 1.25rem + 2.3vw, 3.05rem); }
+h3 { font-size: clamp(1.12rem, 1rem + 0.5vw, 1.4rem); line-height: 1.06; }
+
+p { text-wrap: pretty; }
+
+/* Fokus: blekk-ring med oransje halo, synlig på alle flater. */
+:focus-visible {
+  outline: 3px solid var(--blekk);
+  outline-offset: 2px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 6px rgb(232 84 31 / 42%);
+}
+
+.seksjonsnr {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: var(--sporing-liten);
+  text-transform: uppercase;
+  color: var(--signal-dyp);
+}

@@ -22,6 +22,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  min-height: 44px;
   color: var(--blekk);
   text-decoration: none;
   margin-right: auto;
@@ -55,6 +56,9 @@
 }
 
 .meny a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.87rem;
   font-weight: 500;
   color: var(--dempet);
@@ -429,7 +433,7 @@ html.js .reisverk__merker { opacity: 0; }
   border-bottom: 1px solid var(--strek-mork);
   padding-bottom: 0.15rem;
   align-self: flex-start;
-  min-height: 30px;
+  min-height: 44px;
 }
 
 .pil span { transition: transform 0.2s ease; }
@@ -698,7 +702,13 @@ html.js .reisverk__merker { opacity: 0; }
   line-height: 1.5;
 }
 
-.opplysninger a { text-decoration: none; border-bottom: 1px solid var(--strek-mork); }
+.opplysninger a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--strek-mork);
+}
 .opplysninger a:hover { border-color: var(--oksid); color: var(--oksid); }
 
 .kontaktskjema {
@@ -754,6 +764,14 @@ html.js .reisverk__merker { opacity: 0; }
 }
 
 .bunn__slutt p { margin: 0; color: var(--dempet); }
+
+.bunn a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 0.3rem;
+}
+
 .bunn__slutt a { text-decoration: none; border-bottom: 1px solid var(--strek-mork); }
 
 /* ---------- Bredder ---------- */
