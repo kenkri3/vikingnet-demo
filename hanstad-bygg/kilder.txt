@@ -1,0 +1,28 @@
+Kilder og lisenser — Hanstad Bygg AS (demoside)
+===============================================
+
+Bildene er hentet fra Wikimedia Commons og er brukt etter lisensen som står
+oppført. Ved en ekte leveranse skal de erstattes av kundens egne fotografier.
+
+reisverk.jpg, stendere.jpg, takstol.jpg, fasade.jpg
+  Tittel:  File:Timber frame house under construction, New Zealand.jpg
+  Opphav:  L Maule
+  Lisens:  CC BY-SA 4.0  (https://creativecommons.org/licenses/by-sa/4.0)
+  Endret:  beskåret og skalert
+  Kilde:   https://commons.wikimedia.org/wiki/File:Timber_frame_house_under_construction,_New_Zealand.jpg
+
+materials.jpg
+  Tittel:  File:Stacked wood planks (Unsplash).jpg
+  Opphav:  Alex Jones (alexjones)
+  Lisens:  CC0  (https://creativecommons.org/publicdomain/zero/1.0/)
+  Endret:  beskåret og skalert
+  Kilde:   https://commons.wikimedia.org/wiki/File:Stacked_wood_planks_(Unsplash).jpg
+
+Fakta om virksomheten
+  Enhetsregisteret, org.nr 932 901 544
+  https://data.brreg.no/enhetsregisteret/api/enheter/932901544
+  Regnskapsregisteret: https://data.brreg.no/regnskapsregisteret/regnskap/932901544
+
+Telefonnummeret er oppgitt av kunden og er ikke verifisert av Vikingnet.
+E-postadressen post@hanstad-bygg.no peker til et domene som tar imot post
+(MX hos Domeneshop), men postkassen er ikke bekreftet.
