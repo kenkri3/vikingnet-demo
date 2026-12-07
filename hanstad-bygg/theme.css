@@ -1,0 +1,86 @@
+/* Hanstad Bygg — identitet.
+   Varmt papir, blekk og én oksidaksent. Serif til overskrifter, nøytral sans til alt annet.
+   Lastes etter kit/base.css og før styles.css. */
+
+:root {
+  --papir: #f3efe7;
+  --papir-dyp: #eae4d8;
+  --papir-lys: #faf7f2;
+  --blekk: #14150f;
+  --blekk-myk: #2a2b22;
+  --dempet: #5d5f52;
+  --strek: #d9d2c3;
+  --strek-mork: #b9b0a0;
+  --trelast: #b87a3d;
+  --oksid: #b4532a;
+  --oksid-mork: #8f3f1e;
+  --aksent-lys: #f4e6db;
+  --skog: #16241d;
+  --skog-lys: #22362c;
+  --paa-skog: #eae7dd;
+
+  /* Overskriving av kitet */
+  --bg: var(--papir);
+  --bg-soft: var(--papir-dyp);
+  --fg: var(--blekk);
+  --muted: var(--dempet);
+  --line: var(--strek);
+  --accent: var(--oksid);
+  --accent-fg: #fdf8f3;
+  --accent-soft: var(--aksent-lys);
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius: 4px;
+  --radius-sm: 3px;
+  --shadow: 0 1px 2px rgb(20 21 15 / 5%), 0 18px 40px -12px rgb(20 21 15 / 14%);
+  --wrap: 1200px;
+
+  --serif-justering: -0.022em;
+  --sporing-liten: 0.16em;
+}
+
+body {
+  background-color: var(--papir);
+  background-image: radial-gradient(1200px 700px at 82% -8%, #ffffff 0%, transparent 58%);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--serif-justering);
+  font-variation-settings: 'opsz' 96;
+}
+
+.merkelapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: var(--sporing-liten);
+  text-transform: uppercase;
+  color: var(--oksid);
+}
+
+.merkelapp::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.merkelapp--lys {
+  color: var(--trelast);
+}
+
+::selection {
+  background: var(--oksid);
+  color: #fff;
+}
