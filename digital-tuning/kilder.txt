@@ -1,0 +1,104 @@
+BILDEKILDER — Digital Tuning
+Sist oppdatert: 7. desember 2026
+
+Alle bildene på denne siden er hentet fra Unsplash eller Pexels og brukes under
+plattformenes egne, royaltyfrie lisenser. Ingen av de to lisensene krever
+navngitt kreditering, men kilden er dokumentert her. Bildene er beskåret,
+skalert og komprimert for denne demosiden.
+
+Unsplash-lisensen: https://unsplash.com/license
+Pexels-lisensen:   https://www.pexels.com/license/
+
+Opphavsperson er ikke oppgitt i bildefilene slik de ble lastet ned; begge
+plattformene viser fotograf på kildesiden. Ingen av bildene er merket med
+navn, logo eller gjenkjennelig ansatt fra Digital Tuning.
+
+--------------------------------------------------------------------------
+1. img/tjeneste-diagnose.jpg
+   Motiv: mekaniker med diagnoselampe i motorrommet.
+   Opphav: ikke oppgitt i bildefilen (plattformen viser fotograf på kildesiden).
+   Kilde: Pexels
+   Kildeside: https://www.pexels.com/photo/3807277/
+   Bildelenke: https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg
+   Lisens: Pexels-lisensen (fri bruk, ingen kreditering påkrevd)
+   Lisens-URL: https://www.pexels.com/license/
+
+2. img/tjeneste-tuning.jpg
+   Motiv: reimer og hjul i et motorrom.
+   Opphav: ikke oppgitt i bildefilen (plattformen viser fotograf på kildesiden).
+   Kilde: Unsplash
+   Bildelenke: https://images.unsplash.com/photo-1486262715619-67b85e0b08d3
+   Lisens: Unsplash-lisensen (fri bruk, ingen kreditering påkrevd)
+   Lisens-URL: https://unsplash.com/license
+
+3. img/tjeneste-ombygging.jpg
+   Motiv: bil på bukk i et verksted.
+   Opphav: ikke oppgitt i bildefilen (plattformen viser fotograf på kildesiden).
+   Kilde: Pexels
+   Kildeside: https://www.pexels.com/photo/4489704/
+   Bildelenke: https://images.pexels.com/photos/4489704/pexels-photo-4489704.jpeg
+   Lisens: Pexels-lisensen (fri bruk, ingen kreditering påkrevd)
+   Lisens-URL: https://www.pexels.com/license/
+
+4. img/tjeneste-kosmetisk.jpg
+   Motiv: bil som vaskes og poleres for hånd.
+   Opphav: ikke oppgitt i bildefilen (plattformen viser fotograf på kildesiden).
+   Kilde: Unsplash
+   Bildelenke: https://images.unsplash.com/photo-1607860108855-64acf2078ed9
+   Lisens: Unsplash-lisensen (fri bruk, ingen kreditering påkrevd)
+   Lisens-URL: https://unsplash.com/license
+
+5. img/galleri-verksted.jpg
+   Motiv: hvit sportsbil i et mørkt bilmiljø.
+   Opphav: ikke oppgitt i bildefilen (plattformen viser fotograf på kildesiden).
+   Kilde: Unsplash
+   Bildelenke: https://images.unsplash.com/photo-1492144534655-ae79c964c9d7
+   Lisens: Unsplash-lisensen (fri bruk, ingen kreditering påkrevd)
+   Lisens-URL: https://unsplash.com/license
+
+6. img/galleri-verktoy.jpg
+   Motiv: verktøyvegg med fastnøkler og piper.
+   Opphav: ikke oppgitt i bildefilen (plattformen viser fotograf på kildesiden).
+   Kilde: Unsplash
+   Bildelenke: https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f
+   Lisens: Unsplash-lisensen (fri bruk, ingen kreditering påkrevd)
+   Lisens-URL: https://unsplash.com/license
+
+7. img/galleri-felg.jpg
+   Motiv: mekaniker monterer et hjul på en bil.
+   Opphav: ikke oppgitt i bildefilen (plattformen viser fotograf på kildesiden).
+   Kilde: Pexels
+   Kildeside: https://www.pexels.com/photo/3806249/
+   Bildelenke: https://images.pexels.com/photos/3806249/pexels-photo-3806249.jpeg
+   Lisens: Pexels-lisensen (fri bruk, ingen kreditering påkrevd)
+   Lisens-URL: https://www.pexels.com/license/
+
+8. img/galleri-motor.jpg
+   Motiv: hender som skrur på en motor med fastnøkkel.
+   Opphav: ikke oppgitt i bildefilen (plattformen viser fotograf på kildesiden).
+   Kilde: Unsplash
+   Bildelenke: https://images.unsplash.com/photo-1619642751034-765dfdf7c58e
+   Lisens: Unsplash-lisensen (fri bruk, ingen kreditering påkrevd)
+   Lisens-URL: https://unsplash.com/license
+
+9. img/galleri-bil.jpg
+   Motiv: blå sportsbil på grusvei i solnedgang.
+   Opphav: ikke oppgitt i bildefilen (plattformen viser fotograf på kildesiden).
+   Kilde: Unsplash
+   Bildelenke: https://images.unsplash.com/photo-1552519507-da3b142c6e3d
+   Lisens: Unsplash-lisensen (fri bruk, ingen kreditering påkrevd)
+   Lisens-URL: https://unsplash.com/license
+
+10. img/og.jpg
+    Motiv: samme som galleri-verksted.jpg, beskåret til 1200 × 630 for deling.
+    Opphav: ikke oppgitt i bildefilen (plattformen viser fotograf på kildesiden).
+    Kilde: Unsplash
+    Bildelenke: https://images.unsplash.com/photo-1492144534655-ae79c964c9d7
+    Lisens: Unsplash-lisensen (fri bruk, ingen kreditering påkrevd)
+    Lisens-URL: https://unsplash.com/license
+
+--------------------------------------------------------------------------
+MERK: Ingen bilder er hentet fra Wikimedia Commons. Reglene om kreditering av
+CC BY / CC BY-SA gjelder derfor ikke for denne siden. Skulle et bilde senere
+byttes til et Wikimedia-bilde, må opphavsperson, lisens og lisens-URL føres
+inn her, og krediteringen i footeren oppdateres.

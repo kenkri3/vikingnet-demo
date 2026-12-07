@@ -1,0 +1,50 @@
+/* Digital Tuning — mørk, industriell identitet.
+   Én aksent: kald elektrisk blå. Alt annet er stål, grafitt og kald hvitt.
+   Lastes etter kit/base.css og før styles.css. */
+
+:root {
+  color-scheme: dark;
+  forced-color-adjust: none;
+
+  --bg: #0a0b0d;
+  --bg-soft: #101216;
+  --panel: #14161a;
+  --panel-2: #0e1014;
+  --fg: #f2f4f7;
+  --muted: #9aa3b0;
+  --line: #2a2e35;
+  --line-lys: #3a4049;
+
+  --accent: #3d7bff;
+  --accent-fg: #06080c;
+  --accent-soft: rgba(61, 123, 255, 0.1);
+  --accent-line: rgba(61, 123, 255, 0.45);
+
+  --font-display: 'Archivo Narrow', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius: 2px;
+  --radius-sm: 2px;
+  --wrap: 1240px;
+  --header-h: 76px;
+  --shadow: 0 30px 70px -40px #000;
+}
+
+html {
+  background: #07080a;
+}
+
+body {
+  background: var(--bg);
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Kitets standardfarger finnes fortsatt; disse overstyrer dem bevisst. */
+.dark {
+  --background: var(--bg);
+  --foreground: var(--fg);
+}
