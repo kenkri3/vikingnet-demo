@@ -1,50 +1,68 @@
-/* Digital Tuning — mørk, industriell identitet.
-   Én aksent: kald elektrisk blå. Alt annet er stål, grafitt og kald hvitt.
-   Lastes etter kit/base.css og før styles.css. */
+/* Digital Tuning — motorsport- og ingeniørinspirert designtokens.
+   Dyp matt grafitt/karbon, børstet titan/sølv og raffinert motorsport-rød aksent. */
 
 :root {
   color-scheme: dark;
   forced-color-adjust: none;
 
-  --bg: #0a0b0d;
-  --bg-soft: #101216;
-  --panel: #14161a;
-  --panel-2: #0e1014;
-  --fg: #f2f4f7;
-  --muted: #9aa3b0;
-  --line: #2a2e35;
-  --line-lys: #3a4049;
+  /* Flater — karbon og maskinert grafitt */
+  --bg: #0b0c0e;
+  --bg-deep: #07080a;
+  --bg-elevated: #111317;
+  --surface: #16191f;
+  --surface-2: #1c2028;
+  --surface-hover: #212630;
 
-  --accent: #3d7bff;
-  --accent-fg: #06080c;
-  --accent-soft: rgba(61, 123, 255, 0.1);
-  --accent-line: rgba(61, 123, 255, 0.45);
+  /* Typografi — børstet titan og stål */
+  --fg: #f3f5f8;
+  --fg-soft: #c8cfd9;
+  --muted: #8b94a3;
+  --muted-strong: #a8b1bf;
 
-  --font-display: 'Archivo Narrow', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  /* Linjer og kanter */
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --line-subtle: rgba(255, 255, 255, 0.05);
+
+  /* Aksent — presis motorsport-rød */
+  --accent: #d92d34;
+  --accent-hover: #ef3b42;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(217, 45, 52, 0.13);
+  --accent-line: rgba(217, 45, 52, 0.45);
+
+  /* Status */
+  --ok: #34c77b;
+  --ok-soft: rgba(52, 199, 123, 0.12);
+  --warn: #e5a93c;
+
+  /* Fonter */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --radius: 2px;
-  --radius-sm: 2px;
+  /* Dimensjoner og rytme */
   --wrap: 1240px;
   --header-h: 76px;
-  --shadow: 0 30px 70px -40px #000;
+  --radius: 3px;
+  --radius-md: 5px;
+  --shadow-lg: 0 28px 64px -28px rgba(0, 0, 0, 0.85);
+  --shadow-md: 0 16px 40px -22px rgba(0, 0, 0, 0.72);
+
+  /* Overganger */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
-  background: #07080a;
+  background: var(--bg-deep);
 }
 
 body {
   background: var(--bg);
+  color: var(--fg);
 }
 
 ::selection {
   background: var(--accent);
   color: #ffffff;
-}
-
-/* Kitets standardfarger finnes fortsatt; disse overstyrer dem bevisst. */
-.dark {
-  --background: var(--bg);
-  --foreground: var(--fg);
 }

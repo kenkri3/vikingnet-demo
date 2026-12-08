@@ -1,20 +1,20 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="nb">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0a0b0d">
+  <meta name="theme-color" content="#0b0c0e">
 
-  <title>Digital Tuning — bilverksted på Vang på Hedmarken</title>
-  <meta name="description" content="Digital Tuning AS holder til i Fartvegen 8 på Vang på Hedmarken. Bilteknikk, tuning, ombygging, elektrisk og kosmetisk arbeid. Be om time.">
+  <title>Digital Tuning — ECU-tuning, diagnose og bilteknikk på Vang på Hedmarken</title>
+  <meta name="description" content="Digital Tuning AS i Fartvegen 8 på Vang på Hedmarken. ECU-tuning, motoroptimalisering, diagnose, ombygging samt elektrisk og kosmetisk arbeid. Bestill verkstedtime.">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nb_NO">
   <meta property="og:site_name" content="Digital Tuning">
-  <meta property="og:title" content="Digital Tuning — bilverksted på Vang på Hedmarken">
-  <meta property="og:description" content="Bilteknikk, tuning, ombygging, elektrisk og kosmetisk arbeid. Digital Tuning holder til i Fartvegen 8.">
+  <meta property="og:title" content="Digital Tuning — ECU-tuning, diagnose og bilteknikk på Vang på Hedmarken">
+  <meta property="og:description" content="Bilteknikk, ECU-tuning, diagnose, ombygging samt elektrisk og kosmetisk arbeid i Fartvegen 8 på Vang på Hedmarken.">
   <meta property="og:image" content="https://kenkri3.github.io/vikingnet-demo/digital-tuning/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,9 +24,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../kit/base.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="styles.css">
 
@@ -55,7 +54,7 @@
       }
     ],
     "areaServed": "Hedmarken",
-    "description": "Bilverksted på Vang på Hedmarken. Bilteknikk, tuning og motoroptimalisering, ombygging og tilpasning, elektrisk og kosmetisk arbeid."
+    "description": "Bilverksted på Vang på Hedmarken. Bilteknikk, tuning og motoroptimalisering, diagnose, ombygging og tilpasning, elektrisk og kosmetisk arbeid."
   }
   </script>
 </head>
@@ -69,20 +68,22 @@
       <span class="merke__flate" aria-hidden="true"><span>DT</span></span>
       <span class="merke__tekst">
         <strong>Digital Tuning</strong>
-        <small>Verksted · Innlandet</small>
+        <small>Fartvegen 8 · Vang</small>
       </span>
     </a>
 
     <nav class="meny" aria-label="Hovedmeny">
+      <a href="#tuning-velger">Sjekk din bil</a>
       <a href="#tjenester">Tjenester</a>
-      <a href="#slik">Slik jobber vi</a>
-      <a href="#verkstedtimen">Verkstedtimen</a>
+      <a href="#prosess">Prosess</a>
+      <a href="#galleri">Galleri</a>
+      <a href="#faq">Spørsmål</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
 
     <div class="topp__handling">
       <a class="knapp knapp--stille knapp--liten systemknapp" href="https://aiprogram.no/demo?firma=digital-tuning" data-system-link target="_blank" rel="noopener">Se systemet</a>
-      <a class="knapp knapp--liten" href="#verkstedtimen">Be om time</a>
+      <a class="knapp knapp--liten" href="#verkstedtimen">Book time</a>
       <button class="meny-bryter" type="button" aria-expanded="false" aria-controls="mobilmeny" aria-label="Åpne meny">
         <span></span><span></span><span></span>
       </button>
@@ -90,278 +91,573 @@
   </div>
 
   <div class="mobilmeny" id="mobilmeny" hidden>
-    <a href="#tjenester">Tjenester</a>
-    <a href="#slik">Slik jobber vi</a>
-    <a href="#verkstedtimen">Verkstedtimen</a>
-    <a href="#kontakt">Kontakt</a>
-    <a href="tel:+4741313159">Ring 41 31 31 59</a>
-    <a class="mobilmeny__system" href="https://aiprogram.no/demo?firma=digital-tuning" data-system-link target="_blank" rel="noopener">Se systemet</a>
-    <a class="knapp knapp--full" href="#verkstedtimen">Be om time</a>
+    <div class="wrap mobilmeny__indre">
+      <a href="#tuning-velger">Sjekk din bil</a>
+      <a href="#tjenester">Tjenester</a>
+      <a href="#prosess">Prosess</a>
+      <a href="#galleri">Galleri</a>
+      <a href="#faq">Spørsmål</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="tel:+4741313159">Ring 41 31 31 59</a>
+      <a class="mobilmeny__system" href="https://aiprogram.no/demo?firma=digital-tuning" data-system-link target="_blank" rel="noopener">Se systemet</a>
+      <a class="knapp knapp--full" href="#verkstedtimen">Book verkstedtime</a>
+    </div>
   </div>
 </header>
 
 <main id="innhold">
 
-  <section class="helt" id="topp">
-    <div class="helt__bakgrunn" aria-hidden="true"></div>
-    <div class="wrap helt__indre">
-      <div class="helt__tekst">
-        <p class="merkelapp merkelapp--prikk"><span class="merkelapp__prikk" aria-hidden="true"></span>Vang på Hedmarken · bilverksted</p>
-        <h1>Presisjon<br>for bilen<br><span>din.</span></h1>
-        <p class="helt__ingress">
-          Digital Tuning holder til i Fartvegen 8. Vi jobber med bilteknikk, ombygging,
-          tuning og elektrisk og kosmetisk arbeid — og tar en prat om bilen din før vi begynner.
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" id="topp">
+    <div class="hero__media" aria-hidden="true">
+      <img src="img/galleri-verksted.jpg" alt="" width="1400" height="900" fetchpriority="high" decoding="async">
+    </div>
+
+    <div class="wrap hero__indre">
+      <div class="hero__tekst">
+        <p class="eyebrow">Vang på Hedmarken &mdash; Fartvegen 8</p>
+        <h1>Presisjon for<br>motor, elektronikk<br>og bilen din.</h1>
+        <p class="hero__ingress">
+          Digital Tuning AS utfører ECU-tuning, motoroptimalisering, systemdiagnose, ombygging
+          samt elektrisk og kosmetisk arbeid. Alt starter med en grundig gjennomgang av bilen din.
         </p>
-        <div class="helt__knapper">
-          <a class="knapp" href="#verkstedtimen">Be om time</a>
-          <a class="knapp knapp--stille" href="tel:+4741313159">Ring 41 31 31 59</a>
+
+        <div class="hero__handlinger">
+          <a class="knapp" href="#tuning-velger">Sjekk din bil</a>
+          <a class="knapp knapp--stille" href="#verkstedtimen">Book verkstedtime</a>
+          <a class="hero__telefon" href="tel:+4741313159">
+            <span class="hero__telefon-lbl">Direkte verksted</span>
+            <span class="hero__telefon-nr tnum">41 31 31 59</span>
+          </a>
         </div>
-        <dl class="helt__fakta">
-          <div>
-            <dt>Org.nr</dt>
-            <dd>934 576 608</dd>
-          </div>
-          <div>
-            <dt>Adresse</dt>
-            <dd>Fartvegen 8, 2324</dd>
-          </div>
-          <div>
-            <dt>MVA</dt>
-            <dd>Registrert</dd>
-          </div>
-        </dl>
       </div>
 
-      <div class="helt__scene">
-        <div class="hjul" aria-hidden="true">
-          <div class="hjul__sveip"></div>
-          <div class="hjul__stov"></div>
-          <div class="hjul__stov"></div>
-          <div class="hjul__stov"></div>
-          <div class="hjul__stov"></div>
-          <div class="hjul__stov"></div>
-          <div class="hjul__stov"></div>
-          <div class="felg">
-            <div class="felg__dekk"></div>
-            <div class="felg__lag" style="transform: translateZ(-14px)"></div>
-            <div class="felg__lag" style="transform: translateZ(-28px)"></div>
-            <div class="felg__lag" style="transform: translateZ(-42px)"></div>
-            <div class="felg__lag" style="transform: translateZ(-56px)"></div>
-            <div class="felg__rotor" data-felg-rotor>
-              <div class="felg__ring"></div>
-              <div class="felg__ring felg__ring--indre"></div>
-              <div class="felg__skive">
-                <span class="felg__eike" style="--eike: 0"></span>
-                <span class="felg__eike" style="--eike: 14"></span>
-                <span class="felg__eike" style="--eike: 72"></span>
-                <span class="felg__eike" style="--eike: 86"></span>
-                <span class="felg__eike" style="--eike: 144"></span>
-                <span class="felg__eike" style="--eike: 158"></span>
-                <span class="felg__eike" style="--eike: 216"></span>
-                <span class="felg__eike" style="--eike: 230"></span>
-                <span class="felg__eike" style="--eike: 288"></span>
-                <span class="felg__eike" style="--eike: 302"></span>
-                <div class="felg__nav"></div>
-                <span class="felg__bolt" style="left: 50%; top: 40%"></span>
-                <span class="felg__bolt" style="left: 59.5%; top: 47%"></span>
-                <span class="felg__bolt" style="left: 55.9%; top: 58%"></span>
-                <span class="felg__bolt" style="left: 44.1%; top: 58%"></span>
-                <span class="felg__bolt" style="left: 40.5%; top: 47%"></span>
+      <dl class="tillit" aria-label="Nøkkelfakta om Digital Tuning">
+        <div class="tillit__punkt">
+          <dt>Verksted</dt>
+          <dd>Fartvegen 8, 2324 Vang</dd>
+        </div>
+        <div class="tillit__punkt">
+          <dt>Åpningstider</dt>
+          <dd class="tnum">Man–fre 08–16</dd>
+        </div>
+        <div class="tillit__punkt">
+          <dt>Helg</dt>
+          <dd>Etter avtale</dd>
+        </div>
+        <div class="tillit__punkt">
+          <dt>Selskap</dt>
+          <dd class="tnum">Org.nr 934 576 608 · MVA</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       INTERAKTIV TUNING-VELGER / SJEKK DIN BIL
+       ============================================================ -->
+  <section class="seksjon seksjon--elevated" id="tuning-velger">
+    <div class="wrap">
+      <header class="seksjonshode reveal">
+        <div>
+          <p class="eyebrow">Sjekk din bil</p>
+          <h2>Vurder potensialet før du bestiller.</h2>
+        </div>
+        <p class="seksjonshode__ingress">
+          Velg motortype, ønsket tiltak og bilens oppgitte effekt for et veiledende estimat.
+          Eksakt oppsett avklares alltid etter diagnose og avlesning av din ECU på verkstedet.
+        </p>
+      </header>
+
+      <div class="velger reveal" data-velger>
+        <div class="velger__kontroller">
+          <div class="velger__gruppe">
+            <div class="velger__gruppehode">
+              <span class="velger__nr tnum">01</span>
+              <h3>Drivlinje / motortype</h3>
+            </div>
+            <div class="velger__valg" role="group" aria-label="Velg drivlinje">
+              <button class="valgknapp" type="button" data-motor="turbodiesel" aria-pressed="true">
+                <strong>Turbodiesel</strong>
+                <span>TDI · CDI · dCi · D4D</span>
+              </button>
+              <button class="valgknapp" type="button" data-motor="turbobensin" aria-pressed="false">
+                <strong>Turbobensin</strong>
+                <span>TSI · TFSI · EcoBoost · T-GDI</span>
+              </button>
+              <button class="valgknapp" type="button" data-motor="hybrid" aria-pressed="false">
+                <strong>Hybrid / Ladehybrid</strong>
+                <span>Bensin-turbo + el-drivlinje</span>
+              </button>
+              <button class="valgknapp" type="button" data-motor="diagnose" aria-pressed="false">
+                <strong>Elbil / Suge- eller spesialbil</strong>
+                <span>Diagnose, elektrisk, ombygging</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="velger__gruppe">
+            <div class="velger__gruppehode">
+              <span class="velger__nr tnum">02</span>
+              <h3>Ønsket nivå / tiltak</h3>
+            </div>
+            <div class="velger__valg velger__valg--nivå" role="group" aria-label="Velg nivå">
+              <button class="valgknapp" type="button" data-niva="steg1" aria-pressed="true">
+                <strong>Steg 1 — ECU-optimalisering</strong>
+                <span>Programvare innenfor fabrikkens marginer</span>
+              </button>
+              <button class="valgknapp" type="button" data-niva="oko" aria-pressed="false">
+                <strong>Øko &amp; trekkraft</strong>
+                <span>Bedre dreiemoment på lavt turtall</span>
+              </button>
+              <button class="valgknapp" type="button" data-niva="steg2" aria-pressed="false">
+                <strong>Steg 2 — Utvidet oppsett</strong>
+                <span>For biler med tilpasset innsug / eksos</span>
+              </button>
+              <button class="valgknapp" type="button" data-niva="feilsok" aria-pressed="false">
+                <strong>Systemdiagnose &amp; kontroll</strong>
+                <span>Feilkodeavlesning, måling og logg</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="velger__gruppe velger__gruppe--split">
+            <div class="velger__sliderfelt">
+              <div class="velger__sliderhode">
+                <label for="velger-hk">Oppgitt original effekt</label>
+                <output class="velger__hkverdi tnum" for="velger-hk" data-velger-hk-vis>150 hk</output>
+              </div>
+              <input id="velger-hk" class="slider" type="range" min="90" max="450" step="5" value="150" data-velger-hk>
+              <div class="velger__skala tnum" aria-hidden="true">
+                <span>90 hk</span>
+                <span>200 hk</span>
+                <span>320 hk</span>
+                <span>450 hk</span>
+              </div>
+            </div>
+
+            <label class="felt velger__bilfelt">
+              Bilmodell eller reg.nr <span class="felt__valgfritt">(valgfritt)</span>
+              <input type="text" data-velger-bil placeholder="F.eks. VW Amarok 3.0 TDI eller AB 12345" autocomplete="off">
+            </label>
+          </div>
+        </div>
+
+        <aside class="velger__resultat" aria-live="polite">
+          <div class="velger__res-topp">
+            <span class="velger__tag" data-res-tag>STEG 1 · TURBODIESEL</span>
+            <span class="velger__status">Veiledende</span>
+          </div>
+
+          <h3 class="velger__res-tittel" data-res-tittel>ECU-optimalisering for turbodiesel</h3>
+          <p class="velger__res-tekst" data-res-tekst>
+            Gir merkbart sterkere mellomregister og smidigere gassrespons uten mekaniske inngrep.
+          </p>
+
+          <div class="telemetri" data-telemetri>
+            <div class="telemetri__rad">
+              <span class="telemetri__lbl">Original effekt</span>
+              <span class="telemetri__verdi tnum" data-res-orig>150 hk</span>
+            </div>
+            <div class="telemetri__rad telemetri__rad--aksent">
+              <span class="telemetri__lbl">Veiledende etter optimalisering</span>
+              <span class="telemetri__verdi tnum" data-res-ny>180–192 hk</span>
+            </div>
+            <div class="telemetri__rad">
+              <span class="telemetri__lbl">Typisk økning (effekt / moment)</span>
+              <span class="telemetri__verdi tnum" data-res-okning>+20–28 % / +22–30 % Nm</span>
+            </div>
+
+            <div class="effektbar" aria-hidden="true">
+              <div class="effektbar__spor">
+                <div class="effektbar__orig" data-bar-orig style="width: 65%"></div>
+                <div class="effektbar__ny" data-bar-ny style="width: 82%"></div>
+              </div>
+              <div class="effektbar__forklaring">
+                <span><i class="effektbar__swatch effektbar__swatch--orig"></i>Original</span>
+                <span><i class="effektbar__swatch effektbar__swatch--ny"></i>Veiledende potensial</span>
               </div>
             </div>
           </div>
-          <div class="hjul__merke">Digital Tuning · Vang</div>
-          <div class="hjul__merke hjul__merke--under">Felg i tre dimensjoner</div>
-        </div>
+
+          <ul class="velger__punkter" data-res-punkter>
+            <li>Full diagnose og helsesjekk før oppstart</li>
+            <li>Original ECU-fil lagres som sikkerhetskopi</li>
+            <li>Tilpasses bilens girkasse, kilometerstand og bruk</li>
+          </ul>
+
+          <div class="velger__handling">
+            <button class="knapp knapp--full" type="button" data-velger-book>
+              Ta med oppsettet til timebestilling <span aria-hidden="true">→</span>
+            </button>
+            <p class="velger__merknad">
+              Estimatet er veiledende og varierer etter motorkode og tilstand. Endelig vurdering gjøres på verkstedet.
+            </p>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <section class="band" aria-label="Fakta om Digital Tuning">
-    <div class="wrap band__indre">
-      <div class="band__punkt">
-        <span class="band__nr">01</span>
-        <span class="band__tittel">Vang på Hedmarken</span>
-        <span class="band__under">Fartvegen 8, 2324</span>
-      </div>
-      <div class="band__punkt">
-        <span class="band__nr">02</span>
-        <span class="band__tittel">Bilteknikk og ombygging</span>
-        <span class="band__under">Reparasjon og vedlikehold av motorvogner</span>
-      </div>
-      <div class="band__punkt">
-        <span class="band__nr">03</span>
-        <span class="band__tittel">Elektrisk og kosmetisk</span>
-        <span class="band__under">Arbeid på bil, etter avtale</span>
-      </div>
-    </div>
-  </section>
-
+  <!-- ============================================================
+       TJENESTER
+       ============================================================ -->
   <section class="seksjon" id="tjenester">
     <div class="wrap">
       <header class="seksjonshode reveal">
         <div>
-          <p class="merkelapp">Tjenester</p>
-          <h2>Fire områder. Én standard.</h2>
+          <p class="eyebrow">Tjenester</p>
+          <h2>Fire fagområder. Én verkstedstandard.</h2>
         </div>
         <p class="seksjonshode__ingress">
-          Alt vi gjør, knytter seg til bilen. Ta kontakt, så avklarer vi hva som passer
-          din bil og ditt behov — før noe arbeid settes i gang.
+          Fra motorstyring og feilsøking til ombygging, elektrisk arbeid og finish.
+          Filtrer etter behov eller velg tjeneste direkte til timebestilling.
         </p>
       </header>
 
-      <div class="tjenester">
-        <article class="tjeneste reveal">
-          <div class="tjeneste__bilde">
-            <img src="img/tjeneste-diagnose.jpg" alt="Mekaniker bruker diagnoseverktøy i motorrommet på en bil" width="1100" height="760" loading="lazy" decoding="async">
-            <span class="tjeneste__nr">01</span>
-          </div>
-          <div class="tjeneste__kropp">
-            <h3>Diagnose og feilsøking</h3>
-            <p>Vi finner årsaken før vi skrur. Feilsøking på bilteknikk og elektriske systemer.</p>
-            <a class="tjeneste__lenke" href="#verkstedtimen" data-velg-tjeneste="diagnose">Be om time <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
+      <div class="filterbar reveal" role="tablist" aria-label="Filtrer tjenester" data-tjeneste-filter>
+        <button class="filterknapp" type="button" role="tab" aria-selected="true" data-filter="alle">Alle tjenester</button>
+        <button class="filterknapp" type="button" role="tab" aria-selected="false" data-filter="tuning">ECU-tuning</button>
+        <button class="filterknapp" type="button" role="tab" aria-selected="false" data-filter="diagnose">Diagnose</button>
+        <button class="filterknapp" type="button" role="tab" aria-selected="false" data-filter="ombygging">Ombygging</button>
+        <button class="filterknapp" type="button" role="tab" aria-selected="false" data-filter="kosmetisk">Elektrisk &amp; kosmetisk</button>
+      </div>
 
-        <article class="tjeneste reveal">
+      <div class="tjenester" data-tjeneste-grid>
+        <article class="tjeneste reveal" data-kat="tuning">
           <div class="tjeneste__bilde">
-            <img src="img/tjeneste-tuning.jpg" alt="Nærbilde av reimer og hjul i et motorrom" width="1100" height="760" loading="lazy" decoding="async">
-            <span class="tjeneste__nr">02</span>
+            <img src="img/tjeneste-tuning.jpg" alt="Nærbilde av reimer og løpehjul i et motorrom" width="1100" height="760" decoding="async">
+            <span class="tjeneste__nr tnum">01</span>
           </div>
           <div class="tjeneste__kropp">
+            <span class="tjeneste__kat">ECU &amp; Drivlinje</span>
             <h3>Tuning og motoroptimalisering</h3>
-            <p>Motoroptimalisering og justering, med bilen og bruken som utgangspunkt.</p>
-            <a class="tjeneste__lenke" href="#verkstedtimen" data-velg-tjeneste="tuning">Be om time <span aria-hidden="true">→</span></a>
+            <p>Individuell motoroptimalisering og kalibrering med bilens tekniske tilstand, drivlinje og bruksområde som utgangspunkt.</p>
+            <ul class="tjeneste__liste">
+              <li>Steg 1, øko-optimalisering og utvidede oppsett</li>
+              <li>Sikkerhetskopi av original programvare</li>
+              <li>Før- og etterkontroll med diagnoseutstyr</li>
+            </ul>
+            <a class="tjeneste__lenke" href="#verkstedtimen" data-velg-tjeneste="tuning">Bestill tuning <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
-        <article class="tjeneste reveal">
+        <article class="tjeneste reveal" data-kat="diagnose">
           <div class="tjeneste__bilde">
-            <img src="img/tjeneste-ombygging.jpg" alt="Bil løftet på bukk i et verksted" width="1100" height="760" loading="lazy" decoding="async">
-            <span class="tjeneste__nr">03</span>
+            <img src="img/tjeneste-diagnose.jpg" alt="Mekaniker bruker arbeidslys og diagnoseutstyr i motorrommet på en bil" width="1100" height="760" decoding="async">
+            <span class="tjeneste__nr tnum">02</span>
           </div>
           <div class="tjeneste__kropp">
+            <span class="tjeneste__kat">Feilsøking &amp; Elektronikk</span>
+            <h3>Diagnose og feilsøking</h3>
+            <p>Vi finner årsaken før vi skrur eller bytter deler. Strukturert feilsøking på bilteknikk, sensorer og elektriske systemer.</p>
+            <ul class="tjeneste__liste">
+              <li>Feilkodeavlesning og livedata-analyse</li>
+              <li>Feilsøking på elektriske styresystemer</li>
+              <li>Tydelig tilbakemelding før videre tiltak</li>
+            </ul>
+            <a class="tjeneste__lenke" href="#verkstedtimen" data-velg-tjeneste="diagnose">Bestill diagnose <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="tjeneste reveal" data-kat="ombygging">
+          <div class="tjeneste__bilde">
+            <img src="img/tjeneste-ombygging.jpg" alt="Bil løftet på verkstedbukk for mekanisk arbeid og ombygging" width="1100" height="760" decoding="async">
+            <span class="tjeneste__nr tnum">03</span>
+          </div>
+          <div class="tjeneste__kropp">
+            <span class="tjeneste__kat">Mekanikk &amp; Tilpasning</span>
             <h3>Ombygging og tilpasning</h3>
-            <p>Ombygging av biler og tilpasning til det du trenger. Vi ser på helheten før vi starter.</p>
-            <a class="tjeneste__lenke" href="#verkstedtimen" data-velg-tjeneste="ombygging">Be om time <span aria-hidden="true">→</span></a>
+            <p>Ombygging av biler og praktisk eller teknisk tilpasning til ditt behov. Vi vurderer helheten og avtaler løsningen før oppstart.</p>
+            <ul class="tjeneste__liste">
+              <li>Reparasjon og vedlikehold av motorvogner</li>
+              <li>Tilpasning av komponenter og oppsett</li>
+              <li>Ryddig gjennomgang før og etter jobb</li>
+            </ul>
+            <a class="tjeneste__lenke" href="#verkstedtimen" data-velg-tjeneste="ombygging">Bestill ombygging <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
-        <article class="tjeneste reveal">
+        <article class="tjeneste reveal" data-kat="kosmetisk">
           <div class="tjeneste__bilde">
-            <img src="img/tjeneste-kosmetisk.jpg" alt="Bil vaskes og poleres for hånd" width="1100" height="760" loading="lazy" decoding="async">
-            <span class="tjeneste__nr">04</span>
+            <img src="img/tjeneste-kosmetisk.jpg" alt="Bil vaskes og poleres nøye for hånd" width="1100" height="760" decoding="async">
+            <span class="tjeneste__nr tnum">04</span>
           </div>
           <div class="tjeneste__kropp">
+            <span class="tjeneste__kat">Finish &amp; Detaljer</span>
             <h3>Elektrisk og kosmetisk arbeid</h3>
-            <p>Elektrisk arbeid og kosmetisk etterarbeid — det som får bilen til å fungere og se riktig ut.</p>
-            <a class="tjeneste__lenke" href="#verkstedtimen" data-velg-tjeneste="kosmetisk">Be om time <span aria-hidden="true">→</span></a>
+            <p>Elektrisk ettermontering, reparasjon og kosmetisk etterarbeid — detaljene som får bilen til å både fungere og se riktig ut.</p>
+            <ul class="tjeneste__liste">
+              <li>Elektrisk arbeid og ettermontering etter avtale</li>
+              <li>Kosmetisk etterarbeid og klargjøring</li>
+              <li>Utført med fokus på helhet og finish</li>
+            </ul>
+            <a class="tjeneste__lenke" href="#verkstedtimen" data-velg-tjeneste="kosmetisk">Bestill elektrisk / kosmetisk <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="seksjon seksjon--prosess" id="slik">
+  <!-- ============================================================
+       PROSESS (4 STEG: DIAGNOSE -> BACKUP -> OPTIMALISERING -> TEST)
+       ============================================================ -->
+  <section class="seksjon seksjon--elevated" id="prosess">
     <div class="wrap">
       <header class="seksjonshode reveal">
         <div>
-          <p class="merkelapp">Slik jobber vi</p>
-          <h2>Fra første samtale til ferdig bil.</h2>
+          <p class="eyebrow">Arbeidsmetodikk</p>
+          <h2>Diagnose først. Kontroll til slutt.</h2>
         </div>
         <p class="seksjonshode__ingress">
-          Tre tydelige steg. Du vet hva som skal skje, hvem som gjør det og når bilen er klar.
+          Fire faste steg som sikrer sporbarhet, teknisk trygghet og forutsigbarhet — enten bilen kommer inn for ECU-optimalisering, feilsøking eller ombygging.
         </p>
       </header>
 
-      <div class="steg">
-        <article class="steg__en reveal">
-          <span class="steg__nr" aria-hidden="true">01</span>
-          <h3>Henvendelse</h3>
-          <p>Du ringer eller sender en henvendelse. Vi avklarer hva bilen trenger, og hva du ønsker.</p>
-        </article>
-        <article class="steg__en reveal">
-          <span class="steg__nr" aria-hidden="true">02</span>
-          <h3>Avtale og befaring</h3>
-          <p>Vi avtaler tid og ser på bilen på verkstedet. Du får en tydelig avtale før arbeidet starter.</p>
-        </article>
-        <article class="steg__en reveal">
-          <span class="steg__nr" aria-hidden="true">03</span>
-          <h3>Utført arbeid og overlevering</h3>
-          <p>Vi gjør jobben, går gjennom bilen med deg og leverer den tilbake.</p>
-        </article>
-      </div>
+      <ol class="prosess">
+        <li class="prosess__steg reveal">
+          <div class="prosess__topp">
+            <span class="prosess__nr tnum">01</span>
+            <span class="prosess__fase">Før oppstart</span>
+          </div>
+          <h3>Diagnose</h3>
+          <p>Vi leser ut feilkoder, kontrollerer bilens helsetilstand og avklarer eksakt omfang sammen med deg før arbeidet starter.</p>
+        </li>
+
+        <li class="prosess__steg reveal">
+          <div class="prosess__topp">
+            <span class="prosess__nr tnum">02</span>
+            <span class="prosess__fase">Sikkerhet</span>
+          </div>
+          <h3>Backup</h3>
+          <p>Ved ECU-arbeid sikres alltid en komplett original kopi av motorstyringen, slik at bilen når som helst kan tilbakestilles.</p>
+        </li>
+
+        <li class="prosess__steg reveal">
+          <div class="prosess__topp">
+            <span class="prosess__nr tnum">03</span>
+            <span class="prosess__fase">Utførelse</span>
+          </div>
+          <h3>Optimalisering</h3>
+          <p>Presis kalibrering, feilretting eller ombygging utføres tilpasset bilens drivlinje, bruk og tekniske spesifikasjoner.</p>
+        </li>
+
+        <li class="prosess__steg reveal">
+          <div class="prosess__topp">
+            <span class="prosess__nr tnum">04</span>
+            <span class="prosess__fase">Verifisering</span>
+          </div>
+          <h3>Test &amp; overlevering</h3>
+          <p>Ny diagnosekontroll, funksjonstest og prøvekjøring før vi går gjennom arbeidet med deg og leverer bilen tilbake.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="seksjon" id="verkstedtimen">
+  <!-- ============================================================
+       GALLERI MED FILTRERING & LIGHTBOX
+       ============================================================ -->
+  <section class="seksjon" id="galleri">
+    <div class="wrap">
+      <header class="seksjonshode reveal">
+        <div>
+          <p class="eyebrow">Galleri</p>
+          <h2>Detaljene teller.</h2>
+        </div>
+        <p class="seksjonshode__ingress">
+          Motorrom, verktøy, felger og biler klare for veien. Klikk på et bilde for å åpne full visning med tastaturnavigasjon.
+        </p>
+      </header>
+
+      <div class="filterbar reveal" role="tablist" aria-label="Filtrer galleri" data-galleri-filter>
+        <button class="filterknapp" type="button" role="tab" aria-selected="true" data-gfilter="alle">Alle <span class="tnum">(9)</span></button>
+        <button class="filterknapp" type="button" role="tab" aria-selected="false" data-gfilter="verksted">Verksted <span class="tnum">(4)</span></button>
+        <button class="filterknapp" type="button" role="tab" aria-selected="false" data-gfilter="motor">Motor &amp; diagnose <span class="tnum">(3)</span></button>
+        <button class="filterknapp" type="button" role="tab" aria-selected="false" data-gfilter="bil">Bil &amp; finish <span class="tnum">(2)</span></button>
+      </div>
+
+      <div class="galleri" data-galleri>
+        <figure class="galleri__kort galleri__kort--bred reveal" data-gkat="verksted">
+          <button class="galleri__utloser" type="button" data-lightbox-index="0" aria-label="Åpne bilde: Hvit sportsbil i mørkt bilmiljø">
+            <img src="img/galleri-verksted.jpg" alt="Hvit sportsbil i et mørkt bilmiljø med løftebukker i bakgrunnen" width="1400" height="900" decoding="async">
+            <span class="galleri__overlegg">
+              <span class="galleri__tittel">Verkstedmiljø &amp; klargjort bil</span>
+              <span class="galleri__indeks tnum">01</span>
+            </span>
+          </button>
+        </figure>
+
+        <figure class="galleri__kort reveal" data-gkat="motor">
+          <button class="galleri__utloser" type="button" data-lightbox-index="1" aria-label="Åpne bilde: Hender som skrur på motor med fastnøkkel">
+            <img src="img/galleri-motor.jpg" alt="Hender som skrur på en motor med fastnøkkel" width="900" height="900" decoding="async">
+            <span class="galleri__overlegg">
+              <span class="galleri__tittel">Mekanisk presisjon i motorrom</span>
+              <span class="galleri__indeks tnum">02</span>
+            </span>
+          </button>
+        </figure>
+
+        <figure class="galleri__kort reveal" data-gkat="verksted">
+          <button class="galleri__utloser" type="button" data-lightbox-index="2" aria-label="Åpne bilde: Verktøyvegg med fastnøkler og piper">
+            <img src="img/galleri-verktoy.jpg" alt="Organisert verktøyvegg med fastnøkler og piper" width="900" height="1200" decoding="async">
+            <span class="galleri__overlegg">
+              <span class="galleri__tittel">Orden i verktøyet</span>
+              <span class="galleri__indeks tnum">03</span>
+            </span>
+          </button>
+        </figure>
+
+        <figure class="galleri__kort reveal" data-gkat="motor">
+          <button class="galleri__utloser" type="button" data-lightbox-index="3" aria-label="Åpne bilde: Reimer og hjul i motorrom">
+            <img src="img/tjeneste-tuning.jpg" alt="Nærbilde av reimer og hjul i et motorrom" width="1100" height="760" decoding="async">
+            <span class="galleri__overlegg">
+              <span class="galleri__tittel">Drivlinje og motordetaljer</span>
+              <span class="galleri__indeks tnum">04</span>
+            </span>
+          </button>
+        </figure>
+
+        <figure class="galleri__kort reveal" data-gkat="verksted">
+          <button class="galleri__utloser" type="button" data-lightbox-index="4" aria-label="Åpne bilde: Mekaniker monterer hjul på bil">
+            <img src="img/galleri-felg.jpg" alt="Mekaniker monterer et hjul på en bil" width="900" height="900" decoding="async">
+            <span class="galleri__overlegg">
+              <span class="galleri__tittel">Felg, dekk og understell</span>
+              <span class="galleri__indeks tnum">05</span>
+            </span>
+          </button>
+        </figure>
+
+        <figure class="galleri__kort reveal" data-gkat="motor">
+          <button class="galleri__utloser" type="button" data-lightbox-index="5" aria-label="Åpne bilde: Mekaniker med diagnoselampe i motorrommet">
+            <img src="img/tjeneste-diagnose.jpg" alt="Mekaniker med diagnoselampe i motorrommet" width="1100" height="760" decoding="async">
+            <span class="galleri__overlegg">
+              <span class="galleri__tittel">Feilsøking og motorinspeksjon</span>
+              <span class="galleri__indeks tnum">06</span>
+            </span>
+          </button>
+        </figure>
+
+        <figure class="galleri__kort galleri__kort--bred reveal" data-gkat="bil">
+          <button class="galleri__utloser" type="button" data-lightbox-index="6" aria-label="Åpne bilde: Blå sportsbil på grusvei i solnedgang">
+            <img src="img/galleri-bil.jpg" alt="Blå sportsbil på grusvei i solnedgang" width="1200" height="800" decoding="async">
+            <span class="galleri__overlegg">
+              <span class="galleri__tittel">Klar for veien</span>
+              <span class="galleri__indeks tnum">07</span>
+            </span>
+          </button>
+        </figure>
+
+        <figure class="galleri__kort reveal" data-gkat="verksted">
+          <button class="galleri__utloser" type="button" data-lightbox-index="7" aria-label="Åpne bilde: Bil på løftebukk i verksted">
+            <img src="img/tjeneste-ombygging.jpg" alt="Bil løftet på bukk i et verksted" width="1100" height="760" decoding="async">
+            <span class="galleri__overlegg">
+              <span class="galleri__tittel">Ombygging på bukk</span>
+              <span class="galleri__indeks tnum">08</span>
+            </span>
+          </button>
+        </figure>
+
+        <figure class="galleri__kort reveal" data-gkat="bil">
+          <button class="galleri__utloser" type="button" data-lightbox-index="8" aria-label="Åpne bilde: Bil vaskes og poleres for hånd">
+            <img src="img/tjeneste-kosmetisk.jpg" alt="Bil som vaskes og poleres for hånd" width="1100" height="760" decoding="async">
+            <span class="galleri__overlegg">
+              <span class="galleri__tittel">Kosmetisk etterarbeid</span>
+              <span class="galleri__indeks tnum">09</span>
+            </span>
+          </button>
+        </figure>
+      </div>
+
+      <p class="galleri__note">Illustrasjonsfoto — se full oversikt i <a href="kilder.txt">kilder.txt</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VERKSTEDTIMEN — 4-STEGS BOOKING
+       ============================================================ -->
+  <section class="seksjon seksjon--elevated" id="verkstedtimen">
     <div class="wrap verkstedtimen">
       <div class="vt__tekst reveal">
-        <p class="merkelapp">Verkstedtimen</p>
+        <p class="eyebrow">Verkstedtimen</p>
         <h2>Bestill en tid som passer.</h2>
-        <p>
-          Velg tjeneste, dag og ledig tid. Du får en oppsummering før du bekrefter,
-          og kan sende reservasjonen til verkstedet etterpå. Ingenting sendes før du gjør det selv.
+        <p class="vt__ingress">
+          Velg tjeneste, dag og ledig tidspunkt. Du får en ryddig oppsummering med referansenummer
+          og kan sende forespørselen direkte til verkstedet eller legge timen i egen kalender.
         </p>
+
         <dl class="vt__info">
           <div>
             <dt>Åpningstider</dt>
-            <dd>Man–fre 08–16</dd>
+            <dd class="tnum">Man–fre 08–16</dd>
           </div>
           <div>
             <dt>Helg</dt>
             <dd>Etter avtale</dd>
           </div>
           <div>
-            <dt>Verksted</dt>
-            <dd>Fartvegen 8, 2324</dd>
+            <dt>Adresse</dt>
+            <dd>Fartvegen 8, 2324 Vang</dd>
           </div>
           <div>
             <dt>Telefon</dt>
-            <dd><a href="tel:+4741313159">41 31 31 59</a></dd>
+            <dd class="tnum"><a href="tel:+4741313159">41 31 31 59</a></dd>
           </div>
         </dl>
       </div>
 
       <div class="booking reveal" data-booking>
         <div class="booking__topp">
-          <span class="booking__status"><span class="booking__prikk" aria-hidden="true"></span>Verkstedtime</span>
-          <span class="booking__kode">DT / TIME</span>
+          <span class="booking__status">Timebestilling</span>
+          <span class="booking__kode tnum">DT // BOOKING</span>
         </div>
 
         <ol class="booking__steg" aria-label="Steg i bestillingen">
-          <li><button class="booking__stegknapp" type="button" data-til-steg="1" aria-current="step"><span>01</span>Tjeneste</button></li>
-          <li><button class="booking__stegknapp" type="button" data-til-steg="2" disabled><span>02</span>Dag</button></li>
-          <li><button class="booking__stegknapp" type="button" data-til-steg="3" disabled><span>03</span>Tid</button></li>
-          <li><button class="booking__stegknapp" type="button" data-til-steg="4" disabled><span>04</span>Bekreft</button></li>
+          <li><button class="booking__stegknapp" type="button" data-til-steg="1" aria-current="step"><span class="tnum">01</span>Tjeneste</button></li>
+          <li><button class="booking__stegknapp" type="button" data-til-steg="2" disabled><span class="tnum">02</span>Dag</button></li>
+          <li><button class="booking__stegknapp" type="button" data-til-steg="3" disabled><span class="tnum">03</span>Tid</button></li>
+          <li><button class="booking__stegknapp" type="button" data-til-steg="4" disabled><span class="tnum">04</span>Bekreft</button></li>
         </ol>
 
         <div class="booking__flate">
           <section class="booking__trinn" data-trinn="1" aria-labelledby="booking-sporsmal-1">
             <h3 class="booking__sporsmal" id="booking-sporsmal-1" tabindex="-1">Hva gjelder det?</h3>
-            <p class="booking__hjelp">Velg tjenesten som passer best. Du kan endre valget senere.</p>
+            <p class="booking__hjelp">Velg tjenesten som passer best. Du kan alltid endre valget underveis.</p>
             <div class="booking__valg" role="group" aria-label="Velg tjeneste">
-              <button class="booking__valgknapp" type="button" data-tjeneste="diagnose" aria-pressed="false"><span class="booking__valgnr">01</span><span>Diagnose og feilsøking</span></button>
-              <button class="booking__valgknapp" type="button" data-tjeneste="tuning" aria-pressed="false"><span class="booking__valgnr">02</span><span>Tuning og motoroptimalisering</span></button>
-              <button class="booking__valgknapp" type="button" data-tjeneste="ombygging" aria-pressed="false"><span class="booking__valgnr">03</span><span>Ombygging og tilpasning</span></button>
-              <button class="booking__valgknapp" type="button" data-tjeneste="kosmetisk" aria-pressed="false"><span class="booking__valgnr">04</span><span>Elektrisk og kosmetisk arbeid</span></button>
+              <button class="booking__valgknapp" type="button" data-tjeneste="tuning" aria-pressed="false">
+                <span class="booking__valgnr tnum">01</span>
+                <span><strong>Tuning og motoroptimalisering</strong><small>ECU-kalibrering, steg 1, øko og tilpasning</small></span>
+              </button>
+              <button class="booking__valgknapp" type="button" data-tjeneste="diagnose" aria-pressed="false">
+                <span class="booking__valgnr tnum">02</span>
+                <span><strong>Diagnose og feilsøking</strong><small>Feilkoder, bilteknikk og elektriske systemer</small></span>
+              </button>
+              <button class="booking__valgknapp" type="button" data-tjeneste="ombygging" aria-pressed="false">
+                <span class="booking__valgnr tnum">03</span>
+                <span><strong>Ombygging og tilpasning</strong><small>Mekanisk arbeid, reparasjon og ombygging</small></span>
+              </button>
+              <button class="booking__valgknapp" type="button" data-tjeneste="kosmetisk" aria-pressed="false">
+                <span class="booking__valgnr tnum">04</span>
+                <span><strong>Elektrisk og kosmetisk arbeid</strong><small>Elektrisk arbeid og kosmetisk etterarbeid</small></span>
+              </button>
             </div>
           </section>
 
           <section class="booking__trinn" data-trinn="2" aria-labelledby="booking-sporsmal-2" hidden>
             <h3 class="booking__sporsmal" id="booking-sporsmal-2" tabindex="-1">Hvilken dag passer?</h3>
-            <p class="booking__hjelp">Vi tar imot mandag til fredag. Velg en dag, så viser vi ledige tider.</p>
+            <p class="booking__hjelp">Ordinær drift mandag til fredag 08–16. Helg avtales direkte på telefon.</p>
             <div class="booking__dager" data-dager role="group" aria-label="Velg dag"></div>
           </section>
 
           <section class="booking__trinn" data-trinn="3" aria-labelledby="booking-sporsmal-3" hidden>
             <h3 class="booking__sporsmal" id="booking-sporsmal-3" tabindex="-1">Velg ledig tid</h3>
-            <p class="booking__hjelp">Tidene er veiledende. Vi bekrefter timen på telefon eller e-post.</p>
+            <p class="booking__hjelp">Tidene er veiledende. Vi bekrefter endelig tidspunkt på telefon eller e-post.</p>
             <div class="booking__tider" data-tider role="group" aria-label="Velg tid"></div>
           </section>
 
           <section class="booking__trinn" data-trinn="4" aria-labelledby="booking-sporsmal-4" hidden>
-            <h3 class="booking__sporsmal" id="booking-sporsmal-4" tabindex="-1">Bekreft reservasjonen</h3>
+            <h3 class="booking__sporsmal" id="booking-sporsmal-4" tabindex="-1">Bekreft forespørselen</h3>
             <p class="booking__hjelp">Se over valgene og legg igjen kontaktinformasjon.</p>
             <dl class="booking__oppsummering" data-oppsummering></dl>
             <form class="booking__skjema" data-booking-skjema novalidate>
@@ -372,111 +668,159 @@
                 <label class="felt">Telefon
                   <input type="tel" name="telefon" autocomplete="tel" required placeholder="00 00 00 00">
                 </label>
-                <label class="felt felt--full">Registreringsnummer <span aria-hidden="true">(valgfritt)</span>
+                <label class="felt">Registreringsnummer <span class="felt__valgfritt">(valgfritt)</span>
                   <input type="text" name="regnummer" autocomplete="off" placeholder="F.eks. AB 12345">
+                </label>
+                <label class="felt">Bil / notat <span class="felt__valgfritt">(valgfritt)</span>
+                  <input type="text" name="notat" autocomplete="off" placeholder="F.eks. motor, ønske eller symptom">
                 </label>
               </div>
               <p class="booking__feil" data-booking-feil role="alert" hidden></p>
-              <button class="knapp knapp--full" type="submit">Bekreft reservasjon</button>
+              <button class="knapp knapp--full" type="submit">Opprett reservasjon</button>
             </form>
           </section>
 
           <section class="booking__trinn" data-trinn="5" aria-labelledby="booking-sporsmal-5" hidden>
             <div class="booking__kvittering" data-kvittering>
-              <h3 class="booking__sporsmal" id="booking-sporsmal-5" tabindex="-1">Reservasjonen er registrert</h3>
-              <p class="booking__hjelp">Reservasjonen ligger bare i denne nettleseren. Send den til verkstedet for å gjøre den bindende.</p>
-              <p class="booking__ref" data-booking-ref></p>
+              <h3 class="booking__sporsmal" id="booking-sporsmal-5" tabindex="-1">Reservasjonen er klargjort</h3>
+              <p class="booking__hjelp">Ingenting er sendt automatisk. Send oppsummeringen til verkstedet for å bekrefte timen.</p>
+              <p class="booking__ref tnum" data-booking-ref></p>
               <dl class="booking__oppsummering" data-kvittering-detaljer></dl>
               <div class="booking__handlinger">
                 <a class="knapp" data-booking-send href="mailto:post@digitaltuning.no">Send til verkstedet</a>
-                <button class="knapp knapp--stille" type="button" data-booking-kalender>Legg i kalender</button>
-                <button class="knapp knapp--stille" type="button" data-booking-ny>Ny reservasjon</button>
+                <button class="knapp knapp--stille" type="button" data-booking-kalender>Legg i kalender (.ics)</button>
+                <button class="knapp knapp--stille" type="button" data-booking-kopier>Kopier tekst</button>
+                <button class="knapp knapp--stille" type="button" data-booking-ny>Ny bestilling</button>
               </div>
+              <p class="booking__kopistatus" data-booking-kopistatus aria-live="polite"></p>
             </div>
           </section>
         </div>
 
         <div class="booking__bunn">
-          <span>Ingen data lagres på server</span>
+          <span>Ingen data lagres på ekstern server</span>
           <button type="button" data-booking-nullstill>Nullstill</button>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="seksjon" id="galleri">
-    <div class="wrap">
-      <header class="seksjonshode reveal">
-        <div>
-          <p class="merkelapp">Verkstedet</p>
-          <h2>Detaljene teller.</h2>
-        </div>
-        <p class="seksjonshode__ingress">
-          Verktøy, felger, motorrom og biler som er klare for veien. Et bilverksted handler
-          like mye om presisjon som om delene som byttes.
+  <!-- ============================================================
+       FAQ-TREKKSPILL
+       ============================================================ -->
+  <section class="seksjon" id="faq">
+    <div class="wrap faq-layout">
+      <div class="faq-layout__hode reveal">
+        <p class="eyebrow">Ofte stilte spørsmål</p>
+        <h2>Kort og konkret før du kommer inn.</h2>
+        <p class="faq-layout__ingress">
+          Lurer du på noe om din konkrete bilmodell eller et spesifikt problem?
+          Ring oss gjerne direkte på <a href="tel:+4741313159">41 31 31 59</a>.
         </p>
-      </header>
-
-      <div class="galleri">
-        <figure class="galleri__bilde reveal">
-          <img src="img/galleri-verksted.jpg" alt="Hvit sportsbil i et mørkt bilmiljø" width="1400" height="900" loading="lazy" decoding="async">
-          <figcaption class="galleri__tekst"><span>Biler</span><span>01</span></figcaption>
-        </figure>
-        <figure class="galleri__bilde reveal">
-          <img src="img/galleri-verktoy.jpg" alt="Verktøyvegg med fastnøkler og piper" width="900" height="1200" loading="lazy" decoding="async">
-          <figcaption class="galleri__tekst"><span>Verktøyvegg</span><span>02</span></figcaption>
-        </figure>
-        <figure class="galleri__bilde reveal">
-          <img src="img/galleri-felg.jpg" alt="Mekaniker monterer et hjul på en bil" width="900" height="900" loading="lazy" decoding="async">
-          <figcaption class="galleri__tekst"><span>Felg og dekk</span><span>03</span></figcaption>
-        </figure>
-        <figure class="galleri__bilde reveal">
-          <img src="img/galleri-motor.jpg" alt="Hender som skrur på en motor med fastnøkkel" width="900" height="900" loading="lazy" decoding="async">
-          <figcaption class="galleri__tekst"><span>Motorrom</span><span>04</span></figcaption>
-        </figure>
-        <figure class="galleri__bilde reveal">
-          <img src="img/galleri-bil.jpg" alt="Blå sportsbil på grusvei i solnedgang" width="1200" height="800" loading="lazy" decoding="async">
-          <figcaption class="galleri__tekst"><span>Klar for veien</span><span>05</span></figcaption>
-        </figure>
       </div>
-      <p class="galleri__note">Illustrasjonsfoto.</p>
+
+      <div class="faq reveal" data-faq>
+        <div class="faq__item">
+          <h3>
+            <button class="faq__knapp" type="button" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+              <span>Kan bilen tilbakestilles til original programvare senere?</span>
+              <span class="faq__ikon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+            <p>Ja. Før vi gjør endringer i motorstyringen (ECU), lagrer vi en fullstendig sikkerhetskopi av bilens originale programvare. Dermed kan bilen tilbakestilles ved behov.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <h3>
+            <button class="faq__knapp" type="button" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+              <span>Hva skjer før dere starter på selve optimaliseringen?</span>
+              <span class="faq__ikon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+            <p>Vi starter alltid med en prat om bilen og en teknisk diagnose på verkstedet. Eventuelle feilkoder eller avvik avdekkes først, slik at vi vet at motoren er frisk før noe endres.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <h3>
+            <button class="faq__knapp" type="button" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+              <span>Hva bør jeg oppgi når jeg tar kontakt eller bestiller time?</span>
+              <span class="faq__ikon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+            <p>Registreringsnummer eller bilmodell/motor, samt hva du ønsker gjort — eller hvilke symptomer du merker dersom det gjelder feilsøking. Da kan vi gi deg en tydelig avtale raskere.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <h3>
+            <button class="faq__knapp" type="button" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+              <span>Må jeg bestille time på forhånd, eller kan jeg stikke innom?</span>
+              <span class="faq__ikon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+            <p>Vi har ordinær åpningstid mandag til fredag kl. 08–16, og tar imot i helgen etter avtale. Bestill gjerne time på forhånd eller ring oss, så er du sikker på at vi har satt av tid til bilen din.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <h3>
+            <button class="faq__knapp" type="button" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+              <span>Utfører dere også vanlig bilteknikk, ombygging og kosmetisk arbeid?</span>
+              <span class="faq__ikon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" hidden>
+            <p>Ja. I tillegg til tuning og diagnose jobber vi med reparasjon og vedlikehold av motorvogner, ombygging og tilpasning, samt elektrisk og kosmetisk etterarbeid i Fartvegen 8 på Vang på Hedmarken.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="seksjon seksjon--kontakt" id="kontakt">
+  <!-- ============================================================
+       KONTAKT
+       ============================================================ -->
+  <section class="seksjon seksjon--elevated seksjon--kontakt" id="kontakt">
     <div class="wrap kontakt">
       <div class="kontakt__info reveal">
-        <p class="merkelapp">Kontakt</p>
+        <p class="eyebrow">Kontakt</p>
         <h2>Tar du bilen inn?</h2>
-        <p>
-          Ring, send en henvendelse eller stikk innom i åpningstiden. Vi tar en prat
-          om hva bilen trenger, og hva som er neste steg.
+        <p class="kontakt__ingress">
+          Ring, send en forespørsel eller kom innom verkstedet i Fartvegen 8.
+          Vi tar en uforpliktende prat om bilen din og hva som er neste steg.
         </p>
-        <div class="kontakt__linjer">
+
+        <dl class="kontakt__linjer">
           <div class="kontakt__linje">
-            <span class="kontakt__lbl">Telefon</span>
-            <a class="kontakt__verdi" href="tel:+4741313159">41 31 31 59</a>
+            <dt>Telefon</dt>
+            <dd class="tnum"><a href="tel:+4741313159">41 31 31 59</a></dd>
           </div>
           <div class="kontakt__linje">
-            <span class="kontakt__lbl">E-post</span>
-            <a class="kontakt__verdi" href="mailto:post@digitaltuning.no">post@digitaltuning.no</a>
+            <dt>E-post</dt>
+            <dd><a href="mailto:post@digitaltuning.no">post@digitaltuning.no</a></dd>
           </div>
           <div class="kontakt__linje">
-            <span class="kontakt__lbl">Adresse</span>
-            <span class="kontakt__verdi">Fartvegen 8, 2324 Vang på Hedmarken</span>
+            <dt>Adresse</dt>
+            <dd>Fartvegen 8, 2324 Vang på Hedmarken</dd>
           </div>
           <div class="kontakt__linje">
-            <span class="kontakt__lbl">Åpningstider</span>
-            <span class="kontakt__verdi">Man–fre 08–16 · Lør–søn etter avtale</span>
+            <dt>Åpningstider</dt>
+            <dd class="tnum">Man–fre 08–16 · Lør–søn etter avtale</dd>
           </div>
           <div class="kontakt__linje">
-            <span class="kontakt__lbl">Org.nr</span>
-            <span class="kontakt__verdi">934 576 608 · MVA</span>
+            <dt>Selskap</dt>
+            <dd class="tnum">DIGITAL TUNING AS · Org.nr 934 576 608 · MVA</dd>
           </div>
-        </div>
+        </dl>
       </div>
 
-      <form class="kontakt__skjema reveal" data-contact-form data-mailto="post@digitaltuning.no" data-subject="Henvendelse fra nettsiden — Digital Tuning">
+      <form class="kontakt__skjema reveal" data-contact-form data-mailto="post@digitaltuning.no" data-subject="Henvendelse fra nettsiden — Digital Tuning" novalidate>
         <div class="skjema__rad">
           <label class="felt">Navn
             <input type="text" name="navn" autocomplete="name" required placeholder="Fornavn og etternavn">
@@ -485,35 +829,49 @@
             <input type="tel" name="telefon" autocomplete="tel" required placeholder="00 00 00 00">
           </label>
         </div>
-        <label class="felt">E-post
-          <input type="email" name="epost" autocomplete="email" placeholder="navn@epost.no">
-        </label>
+
+        <div class="skjema__rad">
+          <label class="felt">E-post <span class="felt__valgfritt">(valgfritt)</span>
+            <input type="email" name="epost" autocomplete="email" placeholder="navn@epost.no">
+          </label>
+          <label class="felt">Reg.nr / bil <span class="felt__valgfritt">(valgfritt)</span>
+            <input type="text" name="bil" autocomplete="off" placeholder="F.eks. AB 12345">
+          </label>
+        </div>
+
         <label class="felt">Hva gjelder det?
           <select name="type">
-            <option>Diagnose og feilsøking</option>
             <option>Tuning og motoroptimalisering</option>
+            <option>Diagnose og feilsøking</option>
             <option>Ombygging og tilpasning</option>
             <option>Elektrisk og kosmetisk arbeid</option>
             <option>Annet</option>
           </select>
         </label>
+
         <label class="felt">Kort om bilen og jobben
-          <textarea name="melding" rows="4" placeholder="Hva skal gjøres? Hvilken bil gjelder det? Omtrent når?"></textarea>
+          <textarea name="melding" rows="4" required placeholder="Hva skal gjøres? Hvilken bil gjelder det? Omtrent når passer det?"></textarea>
         </label>
-        <button class="knapp knapp--full" type="submit">Send henvendelse</button>
-        <p class="skjema__notat" data-form-note>Skjemaet åpner e-postprogrammet ditt. Du kan også ringe 41 31 31 59.</p>
+
+        <p class="skjema__status" data-form-status role="alert" hidden></p>
+
+        <button class="knapp knapp--full" type="submit">Send forespørsel</button>
+        <p class="skjema__notat" data-form-note>Skjemaet klargjør og åpner e-postprogrammet ditt. Du kan også ringe <a href="tel:+4741313159">41 31 31 59</a>.</p>
       </form>
     </div>
   </section>
 
+  <!-- ============================================================
+       AI PROGRAM-STRIPE (BEVART FRA ORIGINAL)
+       ============================================================ -->
   <aside class="systemstripe" aria-label="AI Program">
     <div class="wrap systemstripe__indre">
       <div>
-        <p class="merkelapp">AI Program</p>
+        <p class="eyebrow">AI Program</p>
         <h3>Se systemet som tar regnskapet.</h3>
         <p>Automatiser regnskapet og slipp å føre alt manuelt. AI Program samler det som må følges opp, slik at du kan bruke tiden på bilene.</p>
       </div>
-      <a class="knapp systemstripe__knapp" href="https://aiprogram.no/demo?firma=digital-tuning" data-system-link target="_blank" rel="noopener">Se systemet</a>
+      <a class="knapp knapp--stille systemstripe__knapp" href="https://aiprogram.no/demo?firma=digital-tuning" data-system-link target="_blank" rel="noopener">Se systemet <span aria-hidden="true">→</span></a>
     </div>
   </aside>
 
@@ -529,12 +887,12 @@
           <small>Verksted · Innlandet</small>
         </span>
       </a>
-      <p>Bilverksted på Vang på Hedmarken. Bilteknikk, ombygging, tuning og elektrisk og kosmetisk arbeid.</p>
+      <p>Bilverksted på Vang på Hedmarken. Bilteknikk, ECU-tuning, diagnose, ombygging samt elektrisk og kosmetisk arbeid.</p>
     </div>
 
     <div class="bunn__kolonne">
       <h3 class="bunn__tittel">Kontakt</h3>
-      <a href="tel:+4741313159">41 31 31 59</a>
+      <a class="tnum" href="tel:+4741313159">41 31 31 59</a>
       <a href="mailto:post@digitaltuning.no">post@digitaltuning.no</a>
     </div>
 
@@ -542,14 +900,14 @@
       <h3 class="bunn__tittel">Besøk</h3>
       <p>Fartvegen 8</p>
       <p>2324 Vang på Hedmarken</p>
-      <p>Man–fre 08–16</p>
+      <p class="tnum">Man–fre 08–16</p>
       <p>Lør–søn etter avtale</p>
     </div>
 
     <div class="bunn__kolonne">
       <h3 class="bunn__tittel">Selskap</h3>
       <p>DIGITAL TUNING AS</p>
-      <p>Org.nr 934 576 608</p>
+      <p class="tnum">Org.nr 934 576 608</p>
       <p>MVA-registrert</p>
       <p>Daglig leder: Patric Udensi Vangen</p>
     </div>
@@ -562,7 +920,27 @@
   </div>
 </footer>
 
-<script src="../kit/app.js" defer></script>
+<!-- ============================================================
+     LIGHTBOX MODAL FOR GALLERI
+     ============================================================ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-tittel" hidden>
+  <div class="lightbox__bakteppe" data-lightbox-lukk></div>
+  <div class="lightbox__ramme">
+    <div class="lightbox__topp">
+      <span class="lightbox__teller tnum" data-lightbox-teller>01 / 09</span>
+      <button class="lightbox__lukk" type="button" data-lightbox-lukk aria-label="Lukk bildevisning">Lukk ×</button>
+    </div>
+    <figure class="lightbox__scene">
+      <img src="img/galleri-verksted.jpg" alt="" data-lightbox-bilde>
+      <figcaption id="lightbox-tittel" class="lightbox__tekst" data-lightbox-tekst></figcaption>
+    </figure>
+    <div class="lightbox__nav">
+      <button class="knapp knapp--stille knapp--liten" type="button" data-lightbox-forrige aria-label="Forrige bilde">← Forrige</button>
+      <button class="knapp knapp--stille knapp--liten" type="button" data-lightbox-neste aria-label="Neste bilde">Neste →</button>
+    </div>
+  </div>
+</div>
+
 <script src="app.js" defer></script>
 </body>
 </html>

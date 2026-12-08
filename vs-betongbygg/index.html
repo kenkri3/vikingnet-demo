@@ -1,446 +1,814 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="nb">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="light">
-<title>VS Betongbygg AS — betongarbeid og kjerneboring i Ottestad</title>
-<meta name="description" content="VS Betongbygg AS utfører betongarbeid, kjerneboring og tømrerarbeid fra Ottestad i Stange. Fem ansatte, også oppdrag for større entreprenører. Be om anbud.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="VS Betongbygg AS — vi støper, borer og bygger">
-<meta property="og:description" content="Betongarbeid, kjerneboring og tømrerarbeid fra Ottestad i Stange. Også oppdrag for større entreprenører.">
-<meta property="og:image" content="https://kenkri3.github.io/vikingnet-demo/vs-betongbygg/img/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="nb_NO">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kit/base.css">
-<link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101112'/%3E%3Cpath d='M16 5l10 5.7v11.4L16 27.8 6 22.1V10.7z' fill='%23e8541f'/%3E%3Cpath d='M6 10.7l10 5.7 10-5.7M16 16.4v11.4' fill='none' stroke='%23101112' stroke-width='1.6'/%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>VS Betongbygg AS — Betongarbeid, kjerneboring og tømrerfag i Ottestad</title>
+  <meta name="description" content="VS Betongbygg AS utfører betongarbeid, kjerneboring og tømrerarbeid fra Ottestad i Stange. Fem egne ansatte, også oppdrag for større entreprenører. Bestill befaring eller be om anbud.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VS Betongbygg AS — Betongarbeid, kjerneboring og tømrerfag">
+  <meta property="og:description" content="Betongarbeid, kjerneboring og tømrerarbeid fra Ottestad i Stange. Både små og store prosjekter — også som underentreprenør.">
+  <meta property="og:image" content="https://kenkri3.github.io/vikingnet-demo/vs-betongbygg/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="nb_NO">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121416'/%3E%3Cpath d='M16 5l10 5.7v11.4L16 27.8 6 22.1V10.7z' fill='%23c44d1d'/%3E%3Cpath d='M6 10.7l10 5.7 10-5.7M16 16.4v11.4' fill='none' stroke='%23121416' stroke-width='1.8'/%3E%3C/svg%3E">
 </head>
 <body id="topp">
+  <a class="skip-link" href="#hovedinnhold">Hopp til hovedinnhold</a>
 
-<header class="topp">
-  <div class="wrap topp__inner">
-    <a class="merke" href="#topp" aria-label="VS Betongbygg, til toppen av siden">
-      <svg class="merke__ikon" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
-        <path d="M15 3 27 9.5v11L15 27 3 20.5v-11z" fill="none" stroke="currentColor" stroke-width="2"/>
-        <path d="M3 9.5 15 16l12-6.5M15 16v11" fill="none" stroke="currentColor" stroke-width="2"/>
-      </svg>
-      <span class="merke__tekst">VS <em>Betongbygg</em></span>
-    </a>
+  <header class="site-header" data-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#topp" aria-label="VS Betongbygg AS, til toppen av siden">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 3.5 28 10v12L16 28.5 4 22V10z" fill="none" stroke="#f2f0eb" stroke-width="2"/>
+          <path d="M4 10 16 16.5 28 10M16 16.5v12" fill="none" stroke="#e06a3b" stroke-width="2"/>
+        </svg>
+        <span class="brand__text">VS <span>Betongbygg</span></span>
+      </a>
 
-    <nav class="nav meny" id="hovedmeny" data-nav hidden aria-label="Hovedmeny">
-      <a href="#tjenester">Tjenester</a>
-      <a href="#entreprenorer">Entreprenører</a>
-      <a href="#metode">Slik jobber vi</a>
-      <a href="#anbud">Anbud</a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="#tjenester">Tjenester</a>
+        <a href="#entreprenorer">Entreprenører</a>
+        <a href="#galleri">Galleri</a>
+        <a href="#prosess">Prosess</a>
+        <a href="#faq">Spørsmål</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+4797537799">97 53 77 99</a>
+        <a class="btn btn--primary btn--sm header-cta" href="#anbud">Bestill befaring</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobilmeny" aria-label="Åpne menyen">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobilmeny" data-mobile-drawer hidden>
+    <nav class="mobile-drawer__nav" aria-label="Mobilmeny">
+      <a href="#tjenester" data-mobile-link>Tjenester <span>01</span></a>
+      <a href="#entreprenorer" data-mobile-link>Entreprenører <span>02</span></a>
+      <a href="#galleri" data-mobile-link>Faggalleri <span>03</span></a>
+      <a href="#prosess" data-mobile-link>Prosess <span>04</span></a>
+      <a href="#anbud" data-mobile-link>Be om anbud <span>05</span></a>
+      <a href="#faq" data-mobile-link>Spørsmål og svar <span>06</span></a>
+      <a href="#kontakt" data-mobile-link>Kontakt <span>07</span></a>
     </nav>
-
-    <div class="topp__handling">
-      <a class="knapp header__cta" href="tel:+4797537799">Ring 97 53 77 99</a>
-      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="hovedmeny" aria-label="Åpne menyen">
-        <span></span><span></span><span></span>
-      </button>
+    <div class="mobile-drawer__foot">
+      <a class="btn btn--primary btn--full" href="#anbud" data-mobile-link>Bestill befaring</a>
+      <a class="btn btn--ghost-light btn--full" href="tel:+4797537799">Ring 97 53 77 99</a>
+      <p class="mobile-drawer__meta">VS Betongbygg AS · Gina Harboes veg 6, 2312 Ottestad</p>
     </div>
   </div>
-</header>
 
-<main>
+  <main id="hovedinnhold">
 
-  <section class="helt">
-    <div class="wrap helt__rutenett">
-      <div class="helt__tekst">
-        <p class="merkelapp">Ottestad · siden 2019</p>
-        <h1 class="helt__tittel">Vi støper,<br>borer og<br>bygger.</h1>
-        <p class="helt__ingress">VS Betongbygg AS tar på oss alt innen betongarbeid og kjerneboring, og en del tømrerarbeid — både små og store prosjekter, og jobber for større entreprenører.</p>
-        <div class="helt__knapper">
-          <a class="knapp knapp--stor" href="#anbud">Be om anbud</a>
-          <a class="knapp knapp--stor knapp--stille" href="tel:+4797537799">Ring 97 53 77 99</a>
+    <!-- HERO -->
+    <section class="hero" aria-label="Introduksjon">
+      <div class="hero__media" aria-hidden="true">
+        <img src="img/entreprenor.jpg" alt="" width="1200" height="800" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="wrap hero__content">
+        <p class="eyebrow">Ottestad, Stange · Etablert 2019</p>
+        <h1 class="hero__title">Vi støper, borer og bygger solid.</h1>
+        <p class="hero__lead">VS Betongbygg AS utfører alt innen betongarbeid og kjerneboring, samt utvalgt tømrerarbeid — fra enkeltstående privatoppdrag til faste leveranser for større entreprenører i Innlandet.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#anbud">Bestill befaring / få tilbud</a>
+          <a class="btn btn--ghost-light btn--lg" href="tel:+4797537799">Ring 97 53 77 99</a>
         </div>
       </div>
 
-      <div class="helt__scene">
-        <div class="scene" data-scene aria-hidden="true">
-          <div class="blokk">
-            <div class="vegg vegg--venstre"></div>
-            <div class="vegg vegg--hoyre"></div>
+      <div class="hero-stats" aria-label="Nøkkeltall om VS Betongbygg AS">
+        <dl class="wrap hero-stats__grid">
+          <div class="hero-stats__item">
+            <dt>Egne ansatte</dt>
+            <dd>5 fagfolk</dd>
           </div>
+          <div class="hero-stats__item">
+            <dt>Etablert</dt>
+            <dd>Siden 2019</dd>
+          </div>
+          <div class="hero-stats__item">
+            <dt>Base</dt>
+            <dd>Ottestad, Stange</dd>
+          </div>
+          <div class="hero-stats__item">
+            <dt>Org.nr (MVA-reg.)</dt>
+            <dd>922 985 413</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-          <div class="lokk">
-            <div class="lokk__flate"></div>
-            <span class="lokk__hull"></span>
-            <span class="ring"></span>
-            <span class="ring ring--2"></span>
-            <span class="ring ring--3"></span>
+    <!-- 01: INTERAKTIV TJENESTEVELGER -->
+    <section class="section" id="tjenester">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-head__num">01 / Tjenester</span>
+          <div class="section-head__body">
+            <h2>Fagområdene vi tar på oss</h2>
+            <p class="section-head__lead">Utfør arbeidet med egne, faste ansatte og tydelige avtaler. Velg tjeneste under for å se hva vi leverer — eller gå rett til forhåndsutfylt tilbudsforespørsel.</p>
           </div>
+        </header>
 
-          <div class="bor">
-            <div class="bor__kropp">
-              <span class="bor__stang"></span>
-              <span class="bor__krone"></span>
-              <span class="bor__topp"></span>
-            </div>
-          </div>
+        <div class="service-tabs reveal" role="tablist" aria-label="Velg tjenesteområde">
+          <button class="service-tab" type="button" role="tab" id="tab-betong" aria-selected="true" aria-controls="panel-betong" data-service-tab="betong">
+            <span class="service-tab__num">01</span>
+            <span class="service-tab__label">Betongarbeid</span>
+          </button>
+          <button class="service-tab" type="button" role="tab" id="tab-boring" aria-selected="false" aria-controls="panel-boring" data-service-tab="boring" tabindex="-1">
+            <span class="service-tab__num">02</span>
+            <span class="service-tab__label">Kjerneboring</span>
+          </button>
+          <button class="service-tab" type="button" role="tab" id="tab-tomrer" aria-selected="false" aria-controls="panel-tomrer" data-service-tab="tomrer" tabindex="-1">
+            <span class="service-tab__num">03</span>
+            <span class="service-tab__label">Tømrerarbeid</span>
+          </button>
+          <button class="service-tab" type="button" role="tab" id="tab-entreprenor" aria-selected="false" aria-controls="panel-entreprenor" data-service-tab="entreprenor" tabindex="-1">
+            <span class="service-tab__num">04</span>
+            <span class="service-tab__label">For entreprenører</span>
+          </button>
         </div>
-        <p class="scene__tekst">Kjerneboring i betong · illustrasjon</p>
-      </div>
-    </div>
-  </section>
 
-  <section class="band" aria-label="Fakta om bedriften">
-    <dl class="wrap band__inner">
-      <div class="band__en">
-        <dt>Ansatte</dt>
-        <dd>5</dd>
-      </div>
-      <div class="band__en">
-        <dt>Siden</dt>
-        <dd>2019</dd>
-      </div>
-      <div class="band__en">
-        <dt>Holder til</dt>
-        <dd>Ottestad</dd>
-      </div>
-      <div class="band__en">
-        <dt>Org.nr</dt>
-        <dd class="band__nr">922 985 413</dd>
-      </div>
-    </dl>
-  </section>
-
-  <section class="seksjon" id="tjenester">
-    <div class="wrap">
-      <header class="hode">
-        <span class="hode__nr">01</span>
-        <div class="hode__tekst">
-          <h2>Det vi tar på oss</h2>
-          <p class="hode__ingress">Betong, boring og tømrerarbeid, utført av egne ansatte. Vi tar små og store jobber — og vi sier hva vi ikke gjør.</p>
-        </div>
-      </header>
-
-      <div class="tjenester">
-        <article class="tjeneste">
-          <div class="tjeneste__bilde">
-            <img src="img/betongarbeid.jpg" alt="Støpte betongbjelker med trekledning rundt forskalingen" width="1100" height="733" loading="lazy" decoding="async">
+        <!-- Panel 1: Betongarbeid -->
+        <article class="service-panel reveal" id="panel-betong" role="tabpanel" aria-labelledby="tab-betong" data-service-panel="betong">
+          <div class="service-panel__media">
+            <img src="img/betongarbeid.jpg" alt="Støpte betongbjelker med trekledning rundt forskalingen på anlegg" width="1100" height="733" decoding="async">
+            <span class="service-panel__tag">Fagområde 01 · Betong</span>
           </div>
-          <div class="tjeneste__hode">
-            <span class="tjeneste__nr">01</span>
+          <div class="service-panel__body">
+            <span class="service-panel__kicker">Konstruksjon og støp</span>
             <h3>Betongarbeid</h3>
+            <p class="service-panel__desc">Såler, fundamenter, støttemurer, vegger og dekker — forskalt, armert og støpt der det skal stå. Vi jobber presist etter arbeidstegninger eller blir enige om riktig løsning på befaring.</p>
+            <ul class="service-list">
+              <li>Fundamenter, ringmurer og støpte såler for bolig, garasje og næring</li>
+              <li>Betongvegger, dekker, bjelker og konstruksjonsstøp</li>
+              <li>Forskaling og armering utført av egne ansatte</li>
+              <li>Tydelig skriftlig omfang før oppstart — ingen skjulte overraskelser</li>
+            </ul>
+            <div class="service-panel__actions">
+              <a class="btn btn--dark" href="#anbud" data-pick-service="Betongarbeid">Be om tilbud på betongarbeid</a>
+              <span class="service-panel__note">Små og store oppdrag</span>
+            </div>
           </div>
-          <p class="tjeneste__tekst">Såler, fundamenter, vegger og dekker, støpt der det skal stå. Vi jobber etter tegning eller blir enige om omfanget på stedet.</p>
-          <a class="tjeneste__lenke" href="#anbud">Be om anbud <span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="tjeneste">
-          <div class="tjeneste__bilde">
-            <img src="img/kjerneboring.jpg" alt="To håndverkere borer hull i en betongvegg med diamantkrone" width="1200" height="800" loading="lazy" decoding="async">
+        <!-- Panel 2: Kjerneboring -->
+        <article class="service-panel" id="panel-boring" role="tabpanel" aria-labelledby="tab-boring" data-service-panel="boring" hidden>
+          <div class="service-panel__media">
+            <img src="img/kjerneboring.jpg" alt="To håndverkere borer presise hull i en betongvegg med diamantkrone" width="1200" height="800" decoding="async">
+            <span class="service-panel__tag">Fagområde 02 · Diamantboring</span>
           </div>
-          <div class="tjeneste__hode">
-            <span class="tjeneste__nr">02</span>
-            <h3>Kjerneboring</h3>
+          <div class="service-panel__body">
+            <span class="service-panel__kicker">Presise gjennomføringer</span>
+            <h3>Kjerneboring i betong</h3>
+            <p class="service-panel__desc">Rene, vibrasjonsfrie hull i betong med diamantkrone for rør, ventilasjonskanaler, kabler og tekniske gjennomføringer. Vi tar ett enkelt hull eller større serier på byggeplass.</p>
+            <ul class="service-list">
+              <li>Kjerneboring i vegg, dekke og grunnmur med tilpasset diameter</li>
+              <li>Gjennomføringer for VVS, ventilasjon, elektro og drenering</li>
+              <li>Skånsom boring som bevarer omkringliggende konstruksjon</li>
+              <li>Rask mobilisering for både private og tekniske fag på byggeplass</li>
+            </ul>
+            <div class="service-panel__actions">
+              <a class="btn btn--dark" href="#anbud" data-pick-service="Kjerneboring">Be om tilbud på kjerneboring</a>
+              <span class="service-panel__note">Ett hull eller hele serier</span>
+            </div>
           </div>
-          <p class="tjeneste__tekst">Hull i betong med diamantkrone, for rør, kanaler og gjennomføringer. Vi tar ett hull eller mange, og tilpasser diameteren til det som skal gjennom.</p>
-          <a class="tjeneste__lenke" href="#anbud">Be om anbud <span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="tjeneste">
-          <div class="tjeneste__bilde">
-            <img src="img/tomrerarbeid.jpg" alt="Reisverk i tre med gavltak og stillas under oppføring" width="1100" height="733" loading="lazy" decoding="async">
+        <!-- Panel 3: Tømrerarbeid -->
+        <article class="service-panel" id="panel-tomrer" role="tabpanel" aria-labelledby="tab-tomrer" data-service-panel="tomrer" hidden>
+          <div class="service-panel__media">
+            <img src="img/tomrerarbeid.jpg" alt="Reisverk i tre med gavltak og stillas under oppføring" width="1100" height="733" decoding="async">
+            <span class="service-panel__tag">Fagområde 03 · Tømrerfag</span>
           </div>
-          <div class="tjeneste__hode">
-            <span class="tjeneste__nr">03</span>
+          <div class="service-panel__body">
+            <span class="service-panel__kicker">Trekonstruksjon og tilpasning</span>
             <h3>Tømrerarbeid</h3>
+            <p class="service-panel__desc">Vi utfører også en del tømrerarbeid — enten i direkte forlengelse av betongjobben for en sømløs overgang, eller som et selvstendig oppdrag der det passer.</p>
+            <ul class="service-list">
+              <li>Reisverk, kledning og konstruktivt trearbeid</li>
+              <li>Innfesting mot betong, sviller og overgangsdetaljer</li>
+              <li>Praktisk én-leverandør-løsning når betong og tre møtes</li>
+              <li>Ærlig vurdering av omfang — vi sier tydelig hva vi tar på oss</li>
+            </ul>
+            <div class="service-panel__actions">
+              <a class="btn btn--dark" href="#anbud" data-pick-service="Tømrerarbeid">Be om tilbud på tømrerarbeid</a>
+              <span class="service-panel__note">Kombinert eller separat jobb</span>
+            </div>
           </div>
-          <p class="tjeneste__tekst">Reisverk, kledning og innfesting i tre. En del tømrerarbeid kommer i tillegg til betongen, eller som en egen jobb.</p>
-          <a class="tjeneste__lenke" href="#anbud">Be om anbud <span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="tjeneste">
-          <div class="tjeneste__bilde">
-            <img src="img/entreprenor.jpg" alt="Arbeider støper betong rundt armeringen på et større anlegg" width="1200" height="800" loading="lazy" decoding="async">
+        <!-- Panel 4: Oppdrag for entreprenører -->
+        <article class="service-panel" id="panel-entreprenor" role="tabpanel" aria-labelledby="tab-entreprenor" data-service-panel="entreprenor" hidden>
+          <div class="service-panel__media">
+            <img src="img/entreprenor.jpg" alt="Arbeider støper betong rundt armeringen på et større anlegg" width="1200" height="800" decoding="async">
+            <span class="service-panel__tag">Fagområde 04 · Underentreprenør</span>
           </div>
-          <div class="tjeneste__hode">
-            <span class="tjeneste__nr">04</span>
-            <h3>Oppdrag for entreprenører</h3>
+          <div class="service-panel__body">
+            <span class="service-panel__kicker">For hovedentreprenører</span>
+            <h3>Oppdrag for større entreprenører</h3>
+            <p class="service-panel__desc">Vi går inn som underentreprenør på større prosjekter der hovedentreprenøren styrer fremdriftsplanen. Eget mannskap og utstyr stilles på anlegget etter avtale.</p>
+            <ul class="service-list">
+              <li>Kapasitetsforsterkning på betongarbeid og kjerneboring</li>
+              <li>Faste egne ansatte — kjent på anlegg og ryddige i utførelsen</li>
+              <li>Holder oss til avtalt omfang, tegninger og fremdrift</li>
+              <li>MVA-registrert aksjeselskap med ryddig regnskap og dokumentasjon</li>
+            </ul>
+            <div class="service-panel__actions">
+              <a class="btn btn--dark" href="#anbud" data-pick-service="Oppdrag for entreprenører">Send forespørsel for anlegg</a>
+              <span class="service-panel__note">Direkte linje til daglig leder</span>
+            </div>
           </div>
-          <p class="tjeneste__tekst">Vi går inn på jobber der en større entreprenør styrer fremdriften. Mannskap og utstyr stilles på anlegget etter avtale.</p>
-          <a class="tjeneste__lenke" href="#anbud">Be om anbud <span aria-hidden="true">→</span></a>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="seksjon seksjon--mork" id="entreprenorer">
-    <div class="wrap">
-      <div class="entreprenor">
-        <div class="entreprenor__tekst">
-          <span class="seksjonsnr">02 — For større entreprenører</span>
-          <h2 class="utdrag">«Vi tar også på oss jobber for større entreprenører.»</h2>
-          <p class="utdrag__kilde">VS Betongbygg AS, egen beskrivelse</p>
-          <p class="entreprenor__avsnitt">Vi går inn som underentreprenør på jobber der andre styrer fremdriften, og holder oss til omfanget som er avtalt. Betongarbeid og kjerneboring er det vi gjør mest av.</p>
+    <!-- 02: FOR STØRRE ENTREPRENØRER & TILLIT -->
+    <section class="section section--dark" id="entreprenorer">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-head__num">02 / Samarbeid og tillit</span>
+          <div class="section-head__body">
+            <h2>Bygget for ryddig samarbeid på anlegg</h2>
+            <p class="section-head__lead">Når fremdriften skal holdes, teller pålitelighet like mye som håndverket. Vi stiller med egne folk, eget utstyr og klar kommunikasjon fra første befaring.</p>
+          </div>
+        </header>
 
-          <dl class="opplysninger opplysninger--mork">
-            <div>
-              <dt>Organisasjon</dt>
-              <dd>VS Betongbygg AS<br>Org.nr 922 985 413 · MVA-registrert</dd>
+        <div class="contractor-grid">
+          <div class="reveal">
+            <blockquote class="contractor-quote">«Vi tar også på oss jobber for større entreprenører.»</blockquote>
+            <p class="contractor-quote__source">VS Betongbygg AS — egen beskrivelse</p>
+            <p class="contractor-copy">Vi går inn som underentreprenør på jobber der andre styrer fremdriften, og holder oss stramt til omfanget som er avtalt. Betongarbeid og kjerneboring er kjerneområdene vi gjør mest av.</p>
+
+            <div class="trust-points">
+              <div class="trust-point">
+                <h3>Egne faste ansatte</h3>
+                <p>Fem ansatte i eget aksjeselskap. Du møter fagfolk som faktisk utfører jobben på byggeplassen.</p>
+              </div>
+              <div class="trust-point">
+                <h3>Klare grenseflater</h3>
+                <p>Skriftlig anbud med tydelig spesifisering av hva som er med og hva som ikke er med — færre misforståelser underveis.</p>
+              </div>
+              <div class="trust-point">
+                <h3>Lokal forankring i Innlandet</h3>
+                <p>Base i Ottestad i Stange kommune siden 2019, med kort vei til oppdrag i Hamar-regionen og Innlandet.</p>
+              </div>
             </div>
-            <div>
-              <dt>Næring</dt>
-              <dd>Spesialisert byggevirksomhet<br>Næringskode 43.420</dd>
-            </div>
-            <div>
-              <dt>Daglig leder</dt>
-              <dd>Kristoffer Bjørnbakken Vangen</dd>
-            </div>
-            <div>
-              <dt>Regnskapsfører</dt>
-              <dd>Hedemarken Regnskap AS</dd>
-            </div>
-          </dl>
+
+            <a class="btn btn--primary" href="#anbud" data-pick-service="Oppdrag for entreprenører">Forespør kapasitet som underentreprenør</a>
+          </div>
+
+          <div class="reveal">
+            <figure class="contractor-media">
+              <div class="contractor-media__frame">
+                <img src="img/anlegg.jpg" alt="Armeringskurv i stål montert på en anleggsplass" width="1200" height="675" decoding="async">
+              </div>
+              <figcaption>Illustrasjonsfoto · Armering og anleggsarbeid</figcaption>
+            </figure>
+
+            <dl class="spec-sheet" aria-label="Selskapsopplysninger for VS Betongbygg AS">
+              <div>
+                <dt>Selskap</dt>
+                <dd>VS Betongbygg AS<br>Org.nr 922 985 413 · MVA-registrert</dd>
+              </div>
+              <div>
+                <dt>Næringskode</dt>
+                <dd>Spesialisert byggevirksomhet<br>Kode 43.420</dd>
+              </div>
+              <div>
+                <dt>Daglig leder</dt>
+                <dd>Kristoffer Bjørnbakken Vangen</dd>
+              </div>
+              <div>
+                <dt>Regnskapsfører</dt>
+                <dd>Hedemarken Regnskap AS</dd>
+              </div>
+              <div>
+                <dt>Forretningsadresse</dt>
+                <dd>Gina Harboes veg 6, 2312 Ottestad</dd>
+              </div>
+              <div>
+                <dt>Kommune / region</dt>
+                <dd>Stange kommune · Innlandet</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: VISUELT GALLERI MED LIGHTBOX -->
+    <section class="section" id="galleri">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-head__num">03 / Faggalleri</span>
+          <div class="section-head__body">
+            <h2>Innblikk i fagområdene</h2>
+            <p class="section-head__lead">Klikk på et bilde for detaljvisning. Bildene illustrerer arbeidsmetodene innen betong, armering, kjerneboring og trekonstruksjon.</p>
+          </div>
+        </header>
+
+        <div class="gallery-grid reveal">
+          <button class="gallery-card gallery-card--wide" type="button" data-lightbox-index="0" aria-label="Åpne bilde: Betongarbeid og forskaling">
+            <img src="img/betongarbeid.jpg" alt="Støpte betongbjelker med trekledning rundt forskalingen" width="1100" height="733" decoding="async">
+            <span class="gallery-card__overlay">
+              <span>
+                <span class="gallery-card__cat">Betongarbeid</span>
+                <span class="gallery-card__title">Forskaling og støpte betongbjelker</span>
+              </span>
+              <span class="gallery-card__zoom" aria-hidden="true">+</span>
+            </span>
+          </button>
+
+          <button class="gallery-card gallery-card--wide" type="button" data-lightbox-index="1" aria-label="Åpne bilde: Kjerneboring med diamantkrone">
+            <img src="img/kjerneboring.jpg" alt="To håndverkere borer hull i en betongvegg med diamantkrone" width="1200" height="800" decoding="async">
+            <span class="gallery-card__overlay">
+              <span>
+                <span class="gallery-card__cat">Kjerneboring</span>
+                <span class="gallery-card__title">Presis diamantboring i betongvegg</span>
+              </span>
+              <span class="gallery-card__zoom" aria-hidden="true">+</span>
+            </span>
+          </button>
+
+          <button class="gallery-card gallery-card--third" type="button" data-lightbox-index="2" aria-label="Åpne bilde: Armeringskurv på anlegg">
+            <img src="img/anlegg.jpg" alt="Armeringskurv i stål montert på en anleggsplass" width="1200" height="675" decoding="async">
+            <span class="gallery-card__overlay">
+              <span>
+                <span class="gallery-card__cat">Armering</span>
+                <span class="gallery-card__title">Stålarmering for tyngre anlegg</span>
+              </span>
+              <span class="gallery-card__zoom" aria-hidden="true">+</span>
+            </span>
+          </button>
+
+          <button class="gallery-card gallery-card--third" type="button" data-lightbox-index="3" aria-label="Åpne bilde: Betongstøp på større anlegg">
+            <img src="img/entreprenor.jpg" alt="Arbeider støper betong rundt armeringen på et større anlegg" width="1200" height="800" decoding="async">
+            <span class="gallery-card__overlay">
+              <span>
+                <span class="gallery-card__cat">Entreprenør</span>
+                <span class="gallery-card__title">Støpearbeid på større byggeplass</span>
+              </span>
+              <span class="gallery-card__zoom" aria-hidden="true">+</span>
+            </span>
+          </button>
+
+          <button class="gallery-card gallery-card--third" type="button" data-lightbox-index="4" aria-label="Åpne bilde: Reisverk og tømrerarbeid">
+            <img src="img/tomrerarbeid.jpg" alt="Reisverk i tre med gavltak og stillas under oppføring" width="1100" height="733" decoding="async">
+            <span class="gallery-card__overlay">
+              <span>
+                <span class="gallery-card__cat">Tømrerarbeid</span>
+                <span class="gallery-card__title">Reisverk og konstruksjon i tre</span>
+              </span>
+              <span class="gallery-card__zoom" aria-hidden="true">+</span>
+            </span>
+          </button>
         </div>
 
-        <figure class="entreprenor__bilde">
-          <img src="img/anlegg.jpg" alt="Armeringskurv i stål montert på en anleggsplass" width="1200" height="675" loading="lazy" decoding="async">
-          <figcaption>Armering · anleggsarbeid</figcaption>
-        </figure>
+        <p class="gallery-disclaimer">Merk: Bildene viser representative betong-, bore- og tømrerarbeider (illustrative fagbilder fra Wikimedia Commons, ikke VS Betongbyggs egne referanseprosjekter). Se full kreditering i <a href="kilder.txt">kilder.txt</a>.</p>
+      </div>
+    </section>
+
+    <!-- 04: PROSESS -->
+    <section class="section section--alt" id="prosess">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-head__num">04 / Arbeidsmetode</span>
+          <div class="section-head__body">
+            <h2>Fra befaring til ferdig levert</h2>
+            <p class="section-head__lead">Fire oversiktlige steg. Du vet hva som skal skje, hvem som gjør jobben og når arbeidet er ferdig.</p>
+          </div>
+        </header>
+
+        <ol class="process-list reveal">
+          <li class="process-step">
+            <span class="process-step__num">01</span>
+            <h3>Befaring og oppmåling</h3>
+            <p>Vi ser på jobben på stedet eller går gjennom tegninger, måler opp og avklarer adkomst, underlag og omfang.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-step__num">02</span>
+            <h3>Skriftlig anbud</h3>
+            <p>Du får et tydelig skriftlig anbud som beskriver pris, tidsplan, hva som er inkludert og eventuelle forbehold.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-step__num">03</span>
+            <h3>Presis utførelse</h3>
+            <p>Våre egne ansatte utfører arbeidet etter avtalen — og sier fra tidlig dersom noe på stedet krever avklaring.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-step__num">04</span>
+            <h3>Kontroll og overlevering</h3>
+            <p>Vi går gjennom ferdig resultat sammen med deg, rydder etter oss og overleverer en jobb vi står inne for.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 05: INTERAKTIV BEFARINGS- OG ANBUDSVEIVISER -->
+    <section class="section" id="anbud">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-head__num">05 / Be om anbud</span>
+          <div class="section-head__body">
+            <h2>Start forespørselen på under ett minutt</h2>
+            <p class="section-head__lead">Tre korte steg: velg arbeidstype, oppgi omtrentlig omfang og legg inn kontaktinfo. Du ser hele oppsummeringen før du sender.</p>
+          </div>
+        </header>
+
+        <div class="wizard-layout reveal">
+          <aside class="wizard-aside">
+            <p class="wizard-aside__text">Forespørselen settes sammen lokalt i nettleseren din uten sporing eller skjult lagring. Du kan sende direkte via e-postprogrammet ditt eller kopiere den ferdige teksten med ett klikk.</p>
+            <div class="wizard-aside__box">
+              <p>Haster det, eller vil du heller diskutere jobben direkte?</p>
+              <a class="wizard-aside__phone" href="tel:+4797537799">Ring 97 53 77 99</a>
+            </div>
+          </aside>
+
+          <form class="wizard-card" id="anbudSkjema" data-anbud novalidate>
+            <div class="wizard-progress">
+              <ol class="wizard-progress__steps">
+                <li class="wizard-progress__step is-active" data-fremdrift-steg="1" aria-current="step">
+                  <span>01</span>Arbeidstype
+                </li>
+                <li class="wizard-progress__step" data-fremdrift-steg="2">
+                  <span>02</span>Omfang
+                </li>
+                <li class="wizard-progress__step" data-fremdrift-steg="3">
+                  <span>03</span>Kontakt
+                </li>
+              </ol>
+              <div class="wizard-progress__bar" aria-hidden="true">
+                <span class="wizard-progress__fill" data-fremdrift-fyll></span>
+              </div>
+            </div>
+
+            <!-- Steg 1 -->
+            <div class="wizard-step" data-steg="1">
+              <h3 class="wizard-step__title" tabindex="-1">Hva slags arbeid trenger du hjelp til?</h3>
+              <fieldset class="choice-grid">
+                <legend class="sr-only">Velg arbeidstype</legend>
+                <label class="choice-item">
+                  <input type="radio" name="type" value="Betongarbeid">
+                  <span class="choice-item__card">
+                    <strong>Betongarbeid</strong>
+                    <small>Såler, fundamenter, vegger og dekker</small>
+                  </span>
+                </label>
+                <label class="choice-item">
+                  <input type="radio" name="type" value="Kjerneboring">
+                  <span class="choice-item__card">
+                    <strong>Kjerneboring</strong>
+                    <small>Diamantboring for rør, kanaler og gjennomføringer</small>
+                  </span>
+                </label>
+                <label class="choice-item">
+                  <input type="radio" name="type" value="Tømrerarbeid">
+                  <span class="choice-item__card">
+                    <strong>Tømrerarbeid</strong>
+                    <small>Reisverk, kledning og trearbeid</small>
+                  </span>
+                </label>
+                <label class="choice-item">
+                  <input type="radio" name="type" value="Oppdrag for entreprenører">
+                  <span class="choice-item__card">
+                    <strong>Oppdrag for entreprenører</strong>
+                    <small>Underentreprenør på større anlegg</small>
+                  </span>
+                </label>
+              </fieldset>
+              <p class="form-error" data-feil role="alert" hidden>Velg én arbeidstype før du går videre.</p>
+              <div class="wizard-actions">
+                <button class="btn btn--primary" type="button" data-neste>Neste steg →</button>
+              </div>
+            </div>
+
+            <!-- Steg 2 -->
+            <div class="wizard-step" data-steg="2" hidden>
+              <h3 class="wizard-step__title" tabindex="-1">Beskriv omfang og sted</h3>
+              <div class="field">
+                <label for="a-mengde">Mengde eller omtrentlig omfang</label>
+                <input id="a-mengde" name="mengde" type="text" placeholder="F.eks. 40 m² såle, 18 m ringmur eller 6 hull Ø160 mm" autocomplete="off">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="a-sted">Sted / kommune <span class="field__opt">(valgfritt)</span></label>
+                  <input id="a-sted" name="sted" type="text" placeholder="F.eks. Ottestad, Hamar, Stange">
+                </div>
+                <div class="field">
+                  <label for="a-tid">Ønsket oppstart <span class="field__opt">(valgfritt)</span></label>
+                  <select id="a-tid" name="tid">
+                    <option value="">Ikke avklart ennå</option>
+                    <option value="Så snart som mulig">Så snart som mulig</option>
+                    <option value="Innen 1–2 måneder">Innen 1–2 måneder</option>
+                    <option value="Senere i sesongen">Senere i sesongen</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="a-notat">Kort om jobben <span class="field__opt">(valgfritt)</span></label>
+                <textarea id="a-notat" name="notat" rows="3" placeholder="Tegninger tilgjengelig, adkomst, underlag eller andre detaljer"></textarea>
+              </div>
+              <p class="form-error" data-feil role="alert" hidden>Skriv kort omtrent hvor mye jobben dreier seg om.</p>
+              <div class="wizard-actions">
+                <button class="btn btn--ghost-dark" type="button" data-tilbake>← Tilbake</button>
+                <button class="btn btn--primary" type="button" data-neste>Neste steg →</button>
+              </div>
+            </div>
+
+            <!-- Steg 3 -->
+            <div class="wizard-step" data-steg="3" hidden>
+              <h3 class="wizard-step__title" tabindex="-1">Hvem skal vi kontakte?</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="a-navn">Navn (eller firma)</label>
+                  <input id="a-navn" name="navn" type="text" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="a-telefon">Telefon</label>
+                  <input id="a-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="8 siffer">
+                </div>
+              </div>
+              <div class="field">
+                <label for="a-epost">E-post <span class="field__opt">(valgfritt)</span></label>
+                <input id="a-epost" name="epost" type="email" autocomplete="email">
+              </div>
+
+              <div class="summary-box">
+                <p class="summary-box__title">Oppsummering av forespørselen</p>
+                <dl class="summary-list" data-oppsummering aria-live="polite"></dl>
+              </div>
+
+              <p class="form-error" data-feil role="alert" hidden>Fyll inn navn og et gyldig telefonnummer (minst 8 siffer).</p>
+
+              <div class="form-success" data-anbud-bekreftelse role="status" hidden>
+                <strong>Forespørselen er klargjort!</strong>
+                <p>E-postprogrammet ditt åpnes nå med hele forespørselen utfylt til <strong>vs.betongbygg.sagen@gmail.com</strong>. Bruker du nettmail, kan du også kopiere teksten under og lime den inn.</p>
+              </div>
+
+              <div class="wizard-actions">
+                <button class="btn btn--ghost-dark" type="button" data-tilbake>← Tilbake</button>
+                <button class="btn btn--primary" type="submit" data-send-anbud>Send anbudsforespørsel</button>
+                <button class="btn btn--ghost-dark" type="button" data-kopier-anbud>Kopier tekst</button>
+              </div>
+              <p class="form-note" data-kopier-status aria-live="polite">E-postadressen er vs.betongbygg.sagen@gmail.com. Ingenting sendes før du godkjenner.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: FAQ-TREKKSPILL -->
+    <section class="section section--alt" id="faq">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-head__num">06 / Spørsmål og svar</span>
+          <div class="section-head__body">
+            <h2>Ofte stilte spørsmål</h2>
+            <p class="section-head__lead">Korte og konkrete svar på det oppdragsgivere og entreprenører oftest lurer på før de tar kontakt.</p>
+          </div>
+        </header>
+
+        <div class="faq-list reveal" data-faq>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
+              <span>Hvor utfører VS Betongbygg AS oppdrag?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1" hidden>
+              <p>Vi holder til i Gina Harboes veg 6 i Ottestad (Stange kommune, Innlandet). Herfra tar vi på oss både lokale oppdrag i nærområdet og større prosjekter for entreprenører etter nærmere avtale.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+              <span>Tar dere både små og store jobber?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>Ja. Vi utfører alt fra enkeltstående kjerneboringer og mindre støpearbeider til større fundamenter, betongkonstruksjoner og underentrepriser på anlegg. Vi gir alltid en ærlig tilbakemelding på om oppdraget passer kapasiteten vår.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+              <span>Hva trenger dere å vite før dere gir anbud på kjerneboring?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>Oppgi gjerne antall hull, ønsket diameter, omtrentlig vegg- eller dekketykkelse, og om det er enkel tilgang til strøm og vann på stedet. Usikker på detaljene? Vi avklarer det raskt på telefon eller befaring.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
+              <span>Hvordan fungerer samarbeid med større entreprenører?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>Vi går inn som underentreprenør der hovedentreprenøren styrer fremdriften. Vi stiller med egne faste ansatte og utstyr etter avtale, og leverer innenfor avtalt omfang og tidsplan. VS Betongbygg AS er MVA-registrert (org.nr 922 985 413).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
+              <span>Får jeg skriftlig pris før arbeidet starter?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5" hidden>
+              <p>Ja. Etter befaring eller gjennomgang av tegninger sender vi et skriftlig anbud som tydelig viser hva som er med og hva som ikke er med, slik at begge parter har et ryddig utgangspunkt før oppstart.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI PROGRAM SYSTEMSTRIPE -->
+    <section class="system-band" aria-label="AI Program arbeidsflate">
+      <div class="wrap system-band__inner">
+        <div>
+          <span class="system-band__kicker">AI Program · Systemdemo</span>
+          <h2>Regnskapet kan automatiseres</h2>
+          <p>Vi har satt opp en arbeidsflate for VS Betongbygg der bilag, timer og fakturaer samles på ett sted — og der assistenten svarer med kilder fra egen bedrift.</p>
+        </div>
+        <a class="btn btn--primary btn--lg" href="https://aiprogram.no/demo?firma=vs-betongbygg" data-system-link rel="noopener" target="_blank">Se systemet →</a>
+      </div>
+    </section>
+
+    <!-- 07: KONTAKT -->
+    <section class="section" id="kontakt">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-head__num">07 / Kontakt</span>
+          <div class="section-head__body">
+            <h2>Ta kontakt for befaring eller prat</h2>
+            <p class="section-head__lead">Ring direkte eller send en kort melding. Vi svarer så raskt vi er tilbake fra byggeplassen, og gir deg et konkret svar.</p>
+          </div>
+        </header>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info">
+            <dl class="contact-dl">
+              <div>
+                <dt>Telefon</dt>
+                <dd><a class="contact-phone-big" href="tel:+4797537799">97 53 77 99</a></dd>
+              </div>
+              <div>
+                <dt>E-post</dt>
+                <dd><a href="mailto:vs.betongbygg.sagen@gmail.com">vs.betongbygg.sagen@gmail.com</a></dd>
+              </div>
+              <div>
+                <dt>Adresse</dt>
+                <dd>Gina Harboes veg 6<br>2312 Ottestad</dd>
+              </div>
+              <div>
+                <dt>Kommune og fylke</dt>
+                <dd>Stange kommune<br>Innlandet</dd>
+              </div>
+              <div>
+                <dt>Organisasjon</dt>
+                <dd>VS Betongbygg AS<br>Org.nr 922 985 413 · MVA-registrert</dd>
+              </div>
+              <div>
+                <dt>Daglig leder</dt>
+                <dd>Kristoffer Bjørnbakken Vangen</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="contact-form" id="kontaktSkjema" data-contact-form data-mailto="vs.betongbygg.sagen@gmail.com" data-subject="Henvendelse fra nettsiden" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="k-navn">Navn</label>
+                <input id="k-navn" name="Navn" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="k-telefon">Telefon</label>
+                <input id="k-telefon" name="Telefon" type="tel" inputmode="tel" autocomplete="tel" required>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="k-epost">E-post <span class="field__opt">(valgfritt)</span></label>
+                <input id="k-epost" name="E-post" type="email" autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="k-type">Hva gjelder det?</label>
+                <select id="k-type" name="Gjelder">
+                  <option value="Betongarbeid">Betongarbeid</option>
+                  <option value="Kjerneboring">Kjerneboring</option>
+                  <option value="Tømrerarbeid">Tømrerarbeid</option>
+                  <option value="Oppdrag for entreprenører">Oppdrag for entreprenører</option>
+                  <option value="Annet">Annet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="k-melding">Kort om jobben</label>
+              <textarea id="k-melding" name="Melding" rows="4" placeholder="Beskriv kort hva du trenger hjelp til, adresse og ønsket tidspunkt" required></textarea>
+            </div>
+
+            <p class="form-error" data-contact-error role="alert" hidden></p>
+
+            <div class="form-success" data-contact-success role="status" hidden>
+              <strong>Henvendelsen er klar til utsending</strong>
+              <p>E-postprogrammet ditt åpnes med opplysningene ferdig utfylt til <strong>vs.betongbygg.sagen@gmail.com</strong>. Du kan også ringe oss direkte på 97 53 77 99.</p>
+            </div>
+
+            <button class="btn btn--primary btn--lg btn--full" type="submit">Send henvendelsen</button>
+            <p class="form-note">Skjemaet åpner e-postprogrammet ditt med teksten fylt ut — ingenting lagres på nettsiden.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#topp" aria-label="VS Betongbygg AS, til toppen">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="M16 3.5 28 10v12L16 28.5 4 22V10z" fill="none" stroke="#f2f0eb" stroke-width="2"/>
+              <path d="M4 10 16 16.5 28 10M16 16.5v12" fill="none" stroke="#e06a3b" stroke-width="2"/>
+            </svg>
+            <span class="brand__text">VS <span>Betongbygg</span></span>
+          </a>
+          <p>Betongarbeid, kjerneboring og tømrerarbeid fra Ottestad i Stange. Fem egne ansatte — også underentreprenør for større aktører.</p>
+        </div>
+
+        <div class="footer-col">
+          <h2>Navigasjon</h2>
+          <ul>
+            <li><a href="#tjenester">Tjenester</a></li>
+            <li><a href="#entreprenorer">For entreprenører</a></li>
+            <li><a href="#galleri">Faggalleri</a></li>
+            <li><a href="#prosess">Arbeidsmetode</a></li>
+            <li><a href="#anbud">Be om anbud</a></li>
+            <li><a href="#faq">Spørsmål og svar</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Selskap</h2>
+          <p>VS Betongbygg AS<br>Gina Harboes veg 6<br>2312 Ottestad<br>Stange · Innlandet<br>Org.nr 922 985 413</p>
+        </div>
+
+        <div class="footer-col">
+          <h2>Direkte kontakt</h2>
+          <ul>
+            <li><a href="tel:+4797537799">97 53 77 99</a></li>
+            <li><a href="mailto:vs.betongbygg.sagen@gmail.com">vs.betongbygg.sagen@gmail.com</a></li>
+            <li><a href="#kontakt">Kontaktskjema</a></li>
+            <li><a href="https://aiprogram.no/demo?firma=vs-betongbygg" data-system-link rel="noopener" target="_blank">Se AI Program-demo</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> VS Betongbygg AS</p>
+        <p>Nettside levert av <a href="https://vikingnet.no" rel="noopener" target="_blank">Vikingnet</a></p>
+        <p class="footer-credits">Illustrative fagfoto: Ermell, August Geyler, Josef Mager (CC BY-SA 4.0) · Halu Stell (CC0 1.0) · <a href="kilder.txt">Se full bildekreditering (kilder.txt)</a></p>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <section class="seksjon seksjon--dyp" id="metode">
-    <div class="wrap">
-      <header class="hode">
-        <span class="hode__nr">03</span>
-        <div class="hode__tekst">
-          <h2>Fra befaring til overlevering</h2>
-          <p class="hode__ingress">Fire steg. Du vet hva som skal skje, hvem som gjør det og når det er ferdig.</p>
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" data-lightbox role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox__dialog">
+      <div class="lightbox__bar">
+        <span class="lightbox__count" data-lightbox-count>1 / 5</span>
+        <div class="lightbox__controls">
+          <button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Forrige bilde">← Forrige</button>
+          <button class="lightbox__btn" type="button" data-lightbox-next aria-label="Neste bilde">Neste →</button>
+          <button class="lightbox__btn" type="button" data-lightbox-close aria-label="Lukk bildevisning">Lukk ✕</button>
         </div>
-      </header>
-
-      <ol class="steg">
-        <li class="steg__punkt">
-          <span class="steg__nr">01</span>
-          <h3>Befaring og mengde</h3>
-          <p>Vi ser på jobben, måler opp og blir enige om hva som skal gjøres.</p>
-        </li>
-        <li class="steg__punkt">
-          <span class="steg__nr">02</span>
-          <h3>Skriftlig anbud</h3>
-          <p>Du får et anbud på skrift, med hva som er med og hva som ikke er med.</p>
-        </li>
-        <li class="steg__punkt">
-          <span class="steg__nr">03</span>
-          <h3>Utførelse</h3>
-          <p>Vi utfører etter avtalen, og sier fra tidlig hvis noe viser seg å være annerledes.</p>
-        </li>
-        <li class="steg__punkt">
-          <span class="steg__nr">04</span>
-          <h3>Overlevering</h3>
-          <p>Vi går gjennom jobben sammen med deg og rydder etter oss.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="seksjon" id="anbud">
-    <div class="wrap">
-      <header class="hode">
-        <span class="hode__nr">04</span>
-        <div class="hode__tekst">
-          <h2>Be om anbud</h2>
-          <p class="hode__ingress">Tre steg: velg arbeidstype, beskriv omfanget, legg igjen kontaktinfo. Du ser hele forespørselen før du sender den.</p>
-        </div>
-      </header>
-
-      <div class="anbud">
-        <div class="anbud__side">
-          <p class="anbud__forklaring">Forespørselen settes sammen i nettleseren din. Vi lagrer ingenting, og du kan lese og endre alt før det sendes.</p>
-          <p class="anbud__forklaring anbud__forklaring--stille">Vil du heller snakke? Ring <a href="tel:+4797537799">97 53 77 99</a>.</p>
-        </div>
-
-        <form class="anbud__flate" id="anbudSkjema" data-anbud novalidate>
-          <div class="fremdrift">
-            <ol class="fremdrift__liste" data-fremdrift>
-              <li class="fremdrift__steg er-aktiv" data-fremdrift-steg="1" aria-current="step"><span>01</span>Arbeidstype</li>
-              <li class="fremdrift__steg" data-fremdrift-steg="2"><span>02</span>Omfang</li>
-              <li class="fremdrift__steg" data-fremdrift-steg="3"><span>03</span>Kontakt</li>
-            </ol>
-            <div class="fremdrift__linje" aria-hidden="true"><span class="fremdrift__fyll" data-fremdrift-fyll></span></div>
-          </div>
-
-          <div class="anbud__steg" data-steg="1">
-            <h3 class="anbud__sporsmal" tabindex="-1">Hva skal gjøres?</h3>
-            <fieldset class="valg">
-              <legend class="visually-hidden">Arbeidstype</legend>
-              <label class="valg__en"><input type="radio" name="type" value="Betongarbeid"><span>Betongarbeid</span></label>
-              <label class="valg__en"><input type="radio" name="type" value="Kjerneboring"><span>Kjerneboring</span></label>
-              <label class="valg__en"><input type="radio" name="type" value="Tømrerarbeid"><span>Tømrerarbeid</span></label>
-              <label class="valg__en"><input type="radio" name="type" value="Oppdrag for entreprenører"><span>Entreprenøroppdrag</span></label>
-            </fieldset>
-            <p class="anbud__feil" data-feil hidden>Velg én arbeidstype før du går videre.</p>
-            <div class="anbud__knapper">
-              <button class="knapp" type="button" data-neste>Neste</button>
-            </div>
-          </div>
-
-          <div class="anbud__steg" data-steg="2" hidden>
-            <h3 class="anbud__sporsmal" tabindex="-1">Hvor mye dreier det seg om?</h3>
-            <div class="felt">
-              <label for="a-mengde">Mengde eller omfang</label>
-              <input id="a-mengde" name="mengde" type="text" placeholder="12 hull · 40 m² · 18 m såle" autocomplete="off">
-            </div>
-            <div class="felt">
-              <label for="a-notat">Kort om jobben <span class="stille">(valgfritt)</span></label>
-              <textarea id="a-notat" name="notat" rows="3" placeholder="Adresse, underlag, når du vil starte"></textarea>
-            </div>
-            <p class="anbud__feil" data-feil hidden>Skriv omtrent hvor mye det dreier seg om.</p>
-            <div class="anbud__knapper">
-              <button class="knapp knapp--stille" type="button" data-tilbake>Tilbake</button>
-              <button class="knapp" type="button" data-neste>Neste</button>
-            </div>
-          </div>
-
-          <div class="anbud__steg" data-steg="3" hidden>
-            <h3 class="anbud__sporsmal" tabindex="-1">Hvem skal vi svare?</h3>
-            <div class="felt">
-              <label for="a-navn">Navn</label>
-              <input id="a-navn" name="navn" type="text" autocomplete="name">
-            </div>
-            <div class="felt">
-              <label for="a-telefon">Telefon</label>
-              <input id="a-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel">
-            </div>
-            <div class="felt">
-              <label for="a-epost">E-post <span class="stille">(valgfritt)</span></label>
-              <input id="a-epost" name="epost" type="email" autocomplete="email">
-            </div>
-            <p class="anbud__feil" data-feil hidden>Fyll inn navn og telefon.</p>
-
-            <div class="oppsummering">
-              <p class="oppsummering__tittel">Slik blir forespørselen</p>
-              <dl class="oppsummering__liste" data-oppsummering aria-live="polite"></dl>
-            </div>
-
-            <div class="anbud__knapper">
-              <button class="knapp knapp--stille" type="button" data-tilbake>Tilbake</button>
-              <a class="knapp" href="#kontakt" data-send>Send forespørselen</a>
-            </div>
-            <p class="anbud__merknad">Knappen åpner e-postprogrammet ditt med teksten fylt ut. Du kan lese og endre den før du sender.</p>
-          </div>
-        </form>
       </div>
-    </div>
-  </section>
-
-  <section class="system">
-    <div class="wrap system__inner">
-      <div>
-        <span class="seksjonsnr seksjonsnr--lys">AI Program</span>
-        <h2>Regnskapet kan automatiseres</h2>
-        <p class="system__tekst">Vi har satt opp en arbeidsflate for VS Betongbygg der bilag, timer og fakturaer samles på ett sted — og der assistenten svarer med kilder fra egen bedrift.</p>
+      <div class="lightbox__stage">
+        <img src="img/betongarbeid.jpg" alt="" data-lightbox-img>
       </div>
-      <a class="knapp knapp--stor knapp--signal" href="https://aiprogram.no/demo?firma=vs-betongbygg" data-system-link rel="noopener" target="_blank">Se systemet</a>
-    </div>
-  </section>
-
-  <section class="seksjon" id="kontakt">
-    <div class="wrap">
-      <header class="hode">
-        <span class="hode__nr">05</span>
-        <div class="hode__tekst">
-          <h2>Ta kontakt</h2>
-          <p class="hode__ingress">Ring, eller skriv noen ord. Vi svarer så raskt vi kan, og du får et konkret svar.</p>
-        </div>
-      </header>
-
-      <div class="kontakt">
-        <div class="kontakt__info">
-          <dl class="opplysninger">
-            <div>
-              <dt>Telefon</dt>
-              <dd><a class="tel-lenke" href="tel:+4797537799">97 53 77 99</a></dd>
-            </div>
-            <div>
-              <dt>Adresse</dt>
-              <dd>Gina Harboes veg 6<br>2312 Ottestad</dd>
-            </div>
-            <div>
-              <dt>Organisasjon</dt>
-              <dd>VS Betongbygg AS<br>Org.nr 922 985 413<br>MVA-registrert</dd>
-            </div>
-            <div>
-              <dt>Kommunen</dt>
-              <dd>Stange kommune<br>Innlandet</dd>
-            </div>
-          </dl>
-        </div>
-
-        <form class="kontaktskjema" data-contact-form data-mailto="vs.betongbygg.sagen@gmail.com" data-subject="Henvendelse fra nettsiden">
-          <div class="felt">
-            <label for="k-navn">Navn</label>
-            <input id="k-navn" name="Navn" autocomplete="name" required>
-          </div>
-          <div class="felt">
-            <label for="k-telefon">Telefon</label>
-            <input id="k-telefon" name="Telefon" type="tel" inputmode="tel" autocomplete="tel" required>
-          </div>
-          <div class="felt felt--full">
-            <label for="k-epost">E-post <span class="stille">(valgfritt)</span></label>
-            <input id="k-epost" name="E-post" type="email" autocomplete="email">
-          </div>
-          <div class="felt felt--full">
-            <label for="k-type">Hva gjelder det?</label>
-            <select id="k-type" name="Gjelder">
-              <option>Betongarbeid</option>
-              <option>Kjerneboring</option>
-              <option>Tømrerarbeid</option>
-              <option>Oppdrag for entreprenører</option>
-              <option>Annet</option>
-            </select>
-          </div>
-          <div class="felt felt--full">
-            <label for="k-melding">Kort om jobben</label>
-            <textarea id="k-melding" name="Melding" rows="4" required></textarea>
-          </div>
-          <div class="felt felt--full">
-            <button class="knapp knapp--stor knapp--full" type="submit">Send henvendelsen</button>
-            <p class="anbud__merknad" data-form-note>Skjemaet åpner e-postprogrammet ditt med opplysningene fylt ut.</p>
-          </div>
-        </form>
+      <div class="lightbox__meta">
+        <p class="lightbox__caption" id="lightbox-caption" data-lightbox-caption></p>
+        <p class="lightbox__credit" data-lightbox-credit></p>
       </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="bunn">
-  <div class="wrap bunn__inner">
-    <div class="bunn__merke">
-      <span class="merke__tekst">VS <em>Betongbygg</em></span>
-      <p class="small">Betongarbeid, kjerneboring og tømrerarbeid fra Ottestad i Stange.</p>
-    </div>
-    <div class="bunn__kolonne">
-      <h2 class="bunn__tittel">Firma</h2>
-      <p class="small">VS Betongbygg AS<br>Gina Harboes veg 6<br>2312 Ottestad<br>Org.nr 922 985 413</p>
-    </div>
-    <div class="bunn__kolonne">
-      <h2 class="bunn__tittel">Kontakt</h2>
-      <p class="small"><a href="tel:+4797537799">97 53 77 99</a><br><a href="#kontakt">Kontaktskjema</a><br><a href="https://aiprogram.no/demo?firma=vs-betongbygg" data-system-link rel="noopener" target="_blank">Se systemet</a></p>
     </div>
   </div>
-  <div class="wrap bunn__slutt">
-    <p class="small">© <span data-year>2026</span> VS Betongbygg AS</p>
-    <p class="small">Nettside levert av <a href="https://vikingnet.no" rel="noopener" target="_blank">Vikingnet</a></p>
-    <p class="small bunn__kreditt">Foto: Ermell, August Geyler, Josef Mager (CC BY-SA 4.0) · Halu Stell (CC0) · <a href="kilder.txt">kilder</a></p>
-  </div>
-</footer>
 
-<script src="../kit/app.js" defer></script>
-<script src="app.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
