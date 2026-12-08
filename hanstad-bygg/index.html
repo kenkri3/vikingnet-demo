@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light">
-  <title>Hanstad Bygg AS — Tømrer, snekker og byggmester i Elverum</title>
-  <meta name="description" content="Hanstad Bygg AS fører opp bygninger og utfører tømrer- og snekkerarbeid i Elverum og omegn. 6 ansatte, ett ansvar fra grunnmur til ferdig bygg. Bestill uforpliktende befaring.">
+  <title>Hanstad Bygg AS — Byggmester, tømrer og snekker i Elverum</title>
+  <meta name="description" content="Hanstad Bygg AS fører opp bygninger og utfører tømrer- og snekkerarbeid i Elverum og omegn. 6 fagarbeidere, ett ansvar fra grunnmur til ferdig bygg. Planlegg prosjektet og bestill uforpliktende befaring.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Hanstad Bygg AS — Tømrer, snekker og byggmester i Elverum">
-  <meta property="og:description" content="Nybygg, tilbygg, rehabilitering, tak og snekkerarbeid i Elverum og omegn. Bestill uforpliktende befaring.">
-  <meta property="og:image" content="https://kenkri3.github.io/vikingnet-demo/hanstad-bygg/img/reisverk.jpg">
+  <meta property="og:title" content="Hanstad Bygg AS — Byggmester, tømrer og snekker i Elverum">
+  <meta property="og:description" content="Nybygg, tilbygg, rehabilitering, tak og skreddersydd snekkerarbeid i Elverum og omegn. Bestill uforpliktende befaring.">
+  <meta property="og:image" content="https://kenkri3.github.io/vikingnet-demo/hanstad-bygg/img/hero-nordisk.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23172720'/%3E%3Cpath d='M6 24V12l10-6 10 6v12' fill='none' stroke='%23c48846' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230d1813'/%3E%3Cpath d='M6 24V12l10-6 10 6v12' fill='none' stroke='%23c99252' stroke-width='2.4'/%3E%3C/svg%3E">
 </head>
 <body>
   <a class="skip-link" href="#innhold">Hopp til hovedinnhold</a>
@@ -31,19 +31,19 @@
         <span class="brand__name">Hanstad <em>Bygg</em></span>
       </a>
 
-      <nav class="nav" id="hovedmeny" aria-label="Hovedmeny">
-        <a href="#tjenester">Tjenester</a>
-        <a href="#galleri">Håndverk</a>
+      <nav class="nav" aria-label="Hovedmeny">
+        <a href="#planlegger">Byggeplanlegger</a>
+        <a href="#handverk">Håndverk</a>
+        <a href="#galleri">Galleri</a>
         <a href="#prosess">Slik jobber vi</a>
-        <a href="#kvalitet">Kvalitet</a>
         <a href="#sporsmal">Spørsmål</a>
-        <a href="#befaring">Kontakt</a>
+        <a href="#befaring">Befaring</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--ghost" href="tel:+4795186011">Ring 951 86 011</a>
-        <a class="btn" href="#befaring">Bestill befaring</a>
-        <button class="nav-toggle" id="menyBryter" type="button" aria-expanded="false" aria-controls="hovedmeny" aria-label="Åpne menyen">
+        <a class="header-phone" href="tel:+4795186011">951 86 011</a>
+        <a class="btn header-cta" href="#befaring">Bestill befaring</a>
+        <button class="nav-toggle" id="menyBryter" type="button" aria-expanded="false" aria-controls="mobilMeny" aria-label="Åpne menyen">
           <span></span>
           <span></span>
         </button>
@@ -51,275 +51,307 @@
     </div>
   </header>
 
+  <div class="mobile-drawer" id="mobilMeny" aria-hidden="true">
+    <a class="mobile-link" href="#planlegger">Byggeplanlegger</a>
+    <a class="mobile-link" href="#handverk">Håndverk</a>
+    <a class="mobile-link" href="#galleri">Galleri</a>
+    <a class="mobile-link" href="#prosess">Slik jobber vi</a>
+    <a class="mobile-link" href="#sporsmal">Spørsmål</a>
+    <a class="mobile-link" href="#befaring">Befaring</a>
+    <div class="mobile-drawer__foot">
+      <a class="btn btn--lg btn--full" href="#befaring">Bestill uforpliktende befaring</a>
+      <a class="btn btn--lg btn--ghost-light btn--full" href="tel:+4795186011">Ring 951 86 011</a>
+    </div>
+  </div>
+
   <main id="innhold">
-    <!-- Hero -->
+    <!-- Full-bleed arkitektonisk hero -->
     <section class="hero" id="top">
-      <div class="wrap hero__grid">
-        <div class="hero__content">
-          <p class="eyebrow">Elverum og omegn · Byggmester &amp; tømrer</p>
-          <h1 class="hero__title">Vi reiser bygget<br><span class="hero__accent">og står i det.</span></h1>
-          <p class="lead hero__lead">Hanstad Bygg AS fører opp bygninger og utfører tømrer- og snekkerarbeid i Elverum og omegn. Seks ansatte, én tydelig kontaktperson og ansvar for hele løpet — fra første målestokk til siste list.</p>
+      <div class="hero__bg" aria-hidden="true">
+        <img src="img/hero-nordisk.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--lys">Elverum &amp; omegn · Byggmester og tømrer</p>
+          <h1 class="hero__title">Vi reiser bygget<br><em>og står i det.</em></h1>
+          <p class="hero__lead">Hanstad Bygg AS fører opp bygninger og utfører tømrer- og snekkerarbeid med egne fagarbeidere i Elverum og omegn. Ett tydelig ansvar fra første målestokk til siste list.</p>
           <div class="hero__actions">
-            <a class="btn btn--lg" href="#befaring">Bestill uforpliktende befaring</a>
-            <a class="btn btn--lg btn--ghost" href="#tjenester">Velg prosjekttype</a>
+            <a class="btn btn--lg" href="#planlegger">Planlegg ditt prosjekt <span aria-hidden="true">→</span></a>
+            <a class="btn btn--lg btn--ghost-light" href="#befaring">Bestill uforpliktende befaring</a>
           </div>
-          <dl class="hero__facts">
-            <div>
-              <dt>Ansatte</dt>
+        </div>
+      </div>
+
+      <div class="hero-bar" role="region" aria-label="Nøkkeltall om Hanstad Bygg AS">
+        <div class="wrap">
+          <dl class="hero-bar__grid">
+            <div class="hero-bar__item">
+              <dt>Egne fagfolk</dt>
               <dd>6 fagarbeidere</dd>
             </div>
-            <div>
+            <div class="hero-bar__item">
               <dt>Etablert</dt>
-              <dd>2024</dd>
+              <dd>2024 · Elverum</dd>
             </div>
-            <div>
-              <dt>Arbeidsområde</dt>
-              <dd>Elverum</dd>
+            <div class="hero-bar__item">
+              <dt>Adresse</dt>
+              <dd>Industrigata 17</dd>
+            </div>
+            <div class="hero-bar__item">
+              <dt>Registrering</dt>
+              <dd>Org.nr 932 901 544</dd>
             </div>
           </dl>
         </div>
-
-        <div class="hero__visual">
-          <figure class="hero__frame">
-            <img src="img/reisverk.jpg" alt="Reisverk i tre under oppføring med presise stendere og bærende bjelker" width="900" height="1200" fetchpriority="high" decoding="async">
-            <figcaption class="hero__caption">
-              <span>Oppføring av bygninger og snekkerarbeid</span>
-              <span>Org.nr 932 901 544</span>
-            </figcaption>
-          </figure>
-        </div>
       </div>
     </section>
 
-    <!-- Nøkkelbånd -->
-    <div class="trust-strip" role="region" aria-label="Nøkkelinformasjon">
-      <div class="wrap trust-strip__inner">
-        <span>Oppføring av bygninger</span>
-        <span class="trust-strip__sep" aria-hidden="true">·</span>
-        <span>Innvendig &amp; utvendig snekkerarbeid</span>
-        <span class="trust-strip__sep" aria-hidden="true">·</span>
-        <span>Industrigata 17, 2406 Elverum</span>
-        <span class="trust-strip__sep" aria-hidden="true">·</span>
-        <span>MVA-registrert</span>
-      </div>
-    </div>
-
-    <!-- Interaktiv prosjekt- og tjenestevelger -->
-    <section class="section" id="tjenester">
+    <!-- 01 Interaktiv Byggeplanlegger -->
+    <section class="section" id="planlegger">
       <div class="wrap">
         <header class="section-head section-head--split reveal">
           <div>
-            <p class="eyebrow">01 — Prosjekt- og tjenestevelger</p>
-            <h2>Velg hva du skal bygge,<br>så viser vi hvordan vi løser det.</h2>
+            <p class="eyebrow">01 — Byggeplanlegger</p>
+            <h2>Sett opp prosjektet ditt,<br>se veiledende løp og bemanning.</h2>
           </div>
-          <p class="lead">Vi tar oppdragene vi kan stå inne for når bygget står ferdig. Klikk på prosjekttypen under for å se omfanget og gå rett til ferdig utfylt befaringsskjema.</p>
+          <p class="lead">Velg prosjekttype, omtrentlig størrelse og utførelse under. Planleggeren gir deg et realistisk bilde av byggetid og leveranse — og kan overføres rett til befaringsskjemaet med ett klikk.</p>
         </header>
 
-        <div class="service-tabs reveal" role="tablist" aria-label="Prosjekttyper">
-          <button class="service-tab" type="button" role="tab" id="tab-nybygg" aria-selected="true" aria-controls="panel-nybygg" data-service-tab="nybygg">
-            <span class="service-tab__num">01</span> Nybygg
-          </button>
-          <button class="service-tab" type="button" role="tab" id="tab-tilbygg" aria-selected="false" aria-controls="panel-tilbygg" tabindex="-1" data-service-tab="tilbygg">
-            <span class="service-tab__num">02</span> Tilbygg
-          </button>
-          <button class="service-tab" type="button" role="tab" id="tab-rehabilitering" aria-selected="false" aria-controls="panel-rehabilitering" tabindex="-1" data-service-tab="rehabilitering">
-            <span class="service-tab__num">03</span> Rehabilitering
-          </button>
-          <button class="service-tab" type="button" role="tab" id="tab-tak" aria-selected="false" aria-controls="panel-tak" tabindex="-1" data-service-tab="tak">
-            <span class="service-tab__num">04</span> Tak og fasade
-          </button>
-          <button class="service-tab" type="button" role="tab" id="tab-snekker" aria-selected="false" aria-controls="panel-snekker" tabindex="-1" data-service-tab="snekker">
-            <span class="service-tab__num">05</span> Innvendig snekkerarbeid
-          </button>
-        </div>
-
-        <div class="service-panels reveal">
-          <article class="service-panel" id="panel-nybygg" role="tabpanel" aria-labelledby="tab-nybygg" data-service-panel="nybygg">
-            <div class="service-panel__media">
-              <img src="img/fasade.jpg" alt="Nytt bolighus i trekonstruksjon reist på støpt såle" width="1600" height="900" decoding="async">
-            </div>
-            <div class="service-panel__body">
-              <p class="eyebrow">Oppføring fra grunn</p>
-              <h3>Nybygg</h3>
-              <p class="service-panel__desc">Vi reiser eneboliger, garasjer og fritidsbygg fra grunnmur til ferdig tett og innredet bygg. Med egne folk på byggeplassen får du forutsigbar fremdrift og ett kontaktpunkt hele veien.</p>
-              <ul class="service-panel__list">
-                <li>Komplett reisverk, bjelkelag, vindtetting og isolasjon</li>
-                <li>Tett bygg, vinduer, dører og utvendig kledning</li>
-                <li>Innvendig kledning, gulv, lister og sluttkontroll</li>
-              </ul>
-              <div class="service-panel__footer">
-                <button class="btn" type="button" data-select-service="Nybygg">Velg Nybygg og bestill befaring <span aria-hidden="true">→</span></button>
-                <span class="service-panel__meta">Kostnadsfri befaring i Elverum og omegn</span>
+        <div class="planner reveal">
+          <div class="planner__controls">
+            <div class="planner-step">
+              <div class="planner-step__head">
+                <span class="planner-step__label">01 / Prosjekttype</span>
+                <span class="planner-step__value" id="valgtTypeLabel">Nybygg</span>
+              </div>
+              <div class="type-grid" role="group" aria-label="Velg prosjekttype">
+                <button class="type-chip" type="button" data-plan-type="nybygg" aria-pressed="true">
+                  <span class="type-chip__num">01</span>
+                  <span class="type-chip__title">Nybygg</span>
+                </button>
+                <button class="type-chip" type="button" data-plan-type="tilbygg" aria-pressed="false">
+                  <span class="type-chip__num">02</span>
+                  <span class="type-chip__title">Tilbygg &amp; påbygg</span>
+                </button>
+                <button class="type-chip" type="button" data-plan-type="rehabilitering" aria-pressed="false">
+                  <span class="type-chip__num">03</span>
+                  <span class="type-chip__title">Rehabilitering</span>
+                </button>
+                <button class="type-chip" type="button" data-plan-type="tak" aria-pressed="false">
+                  <span class="type-chip__num">04</span>
+                  <span class="type-chip__title">Tak &amp; fasade</span>
+                </button>
+                <button class="type-chip" type="button" data-plan-type="snekker" aria-pressed="false">
+                  <span class="type-chip__num">05</span>
+                  <span class="type-chip__title">Innvendig snekker</span>
+                </button>
               </div>
             </div>
-          </article>
 
-          <article class="service-panel" id="panel-tilbygg" role="tabpanel" aria-labelledby="tab-tilbygg" data-service-panel="tilbygg" hidden>
-            <div class="service-panel__media">
-              <img src="img/reisverk.jpg" alt="Trekonstruksjon og bærende reisverk for tilbygg" width="900" height="1200" decoding="async">
-            </div>
-            <div class="service-panel__body">
-              <p class="eyebrow">Mer plass i eksisterende bolig</p>
-              <h3>Tilbygg og påbygg</h3>
-              <p class="service-panel__desc">Enten du trenger større stue, nytt inngangsparti eller en ekstra etasje, sørger vi for at tilbygget føyer seg naturlig sammen med det eksisterende huset — teknisk og visuelt.</p>
-              <ul class="service-panel__list">
-                <li>Presis sammenføying mot eksisterende konstruksjon og tak</li>
-                <li>Gjennomtenkte overganger for fukt- og varmetapssikring</li>
-                <li>Ryddig byggeplass mens du bor i boligen</li>
-              </ul>
-              <div class="service-panel__footer">
-                <button class="btn" type="button" data-select-service="Tilbygg og påbygg">Velg Tilbygg og bestill befaring <span aria-hidden="true">→</span></button>
-                <span class="service-panel__meta">Tydelig skriftlig tilbud før oppstart</span>
+            <div class="planner-step">
+              <div class="planner-step__head">
+                <label class="planner-step__label" for="arealSlider">02 / Omtrentlig areal eller omfang</label>
+                <span class="planner-step__value" id="arealVerdi">120 m²</span>
+              </div>
+              <div class="range-wrap">
+                <input class="range-input" id="arealSlider" type="range" min="15" max="260" step="5" value="120" aria-describedby="arealVerdi">
+                <div class="range-scale">
+                  <span>15 m²</span>
+                  <span>80 m²</span>
+                  <span>160 m²</span>
+                  <span>260 m²</span>
+                </div>
               </div>
             </div>
-          </article>
 
-          <article class="service-panel" id="panel-rehabilitering" role="tabpanel" aria-labelledby="tab-rehabilitering" data-service-panel="rehabilitering" hidden>
-            <div class="service-panel__media">
-              <img src="img/stendere.jpg" alt="Detalj av stendere, svill og bærende avstiving i treverk" width="900" height="900" decoding="async">
-            </div>
-            <div class="service-panel__body">
-              <p class="eyebrow">Oppgradering med respekt for bygget</p>
-              <h3>Rehabilitering og ombygging</h3>
-              <p class="service-panel__desc">Eldre boliger har ofte god kjerne, men trenger oppdatert isolasjon, nye vinduer eller bedre planløsning. Vi åpner opp, sjekker tilstanden og bygger opp igjen slik at det holder i tiår.</p>
-              <ul class="service-panel__list">
-                <li>Etterisolering, ny vindsperre og utskifting av vinduer og dører</li>
-                <li>Endring av rominndeling og bærende konstruksjoner</li>
-                <li>Ærlig tilbakemelding dersom vi avdekker skjulte forhold</li>
-              </ul>
-              <div class="service-panel__footer">
-                <button class="btn" type="button" data-select-service="Rehabilitering">Velg Rehabilitering og bestill befaring <span aria-hidden="true">→</span></button>
-                <span class="service-panel__meta">Vi ser på boligen sammen før pris gis</span>
+            <div class="planner-step">
+              <div class="planner-step__head">
+                <span class="planner-step__label">03 / Utførelse og materialnivå</span>
+                <span class="planner-step__value" id="standardLabel">Komplett standard</span>
+              </div>
+              <div class="seg-grid" role="group" aria-label="Velg utførelse">
+                <button class="seg-btn" type="button" data-plan-level="rabygg" aria-pressed="false">Råbygg / tett bygg</button>
+                <button class="seg-btn" type="button" data-plan-level="komplett" aria-pressed="true">Komplett standard</button>
+                <button class="seg-btn" type="button" data-plan-level="skreddersom" aria-pressed="false">Skreddersøm &amp; heltre</button>
               </div>
             </div>
-          </article>
 
-          <article class="service-panel" id="panel-tak" role="tabpanel" aria-labelledby="tab-tak" data-service-panel="tak" hidden>
-            <div class="service-panel__media">
-              <img src="img/takstol.jpg" alt="Takstoler, sperrer og utstikk mot blå himmel" width="900" height="900" decoding="async">
-            </div>
-            <div class="service-panel__body">
-              <p class="eyebrow">Vern mot vær og snølast</p>
-              <h3>Tak og fasade</h3>
-              <p class="service-panel__desc">Taket og klimaskallet avgjør om bygget er tørt om ti og tjue år. Vi legger vekt på riktige luftespalter, tette gjennomføringer og skikkelig beslag tilpasset innlandsklimaet i Elverum.</p>
-              <ul class="service-panel__list">
-                <li>Takstoler, undertak, lekter og omlegging av tak</li>
-                <li>Skifte av utvendig kledning, vindsperre og omramminger</li>
-                <li>Kontroll av lufting, overganger og fuktsikring</li>
-              </ul>
-              <div class="service-panel__footer">
-                <button class="btn" type="button" data-select-service="Tak og fasade">Velg Tak og fasade og bestill befaring <span aria-hidden="true">→</span></button>
-                <span class="service-panel__meta">Dimensjonert for kalde vintre og snølast</span>
+            <div class="planner-step">
+              <div class="planner-step__head">
+                <span class="planner-step__label">04 / Ønsket oppstart</span>
+                <span class="planner-step__value" id="oppstartLabel">Vår / Sommer</span>
+              </div>
+              <div class="seg-grid seg-grid--4" role="group" aria-label="Velg ønsket oppstart">
+                <button class="seg-btn" type="button" data-plan-start="Snarest mulig" aria-pressed="false">Snarest</button>
+                <button class="seg-btn" type="button" data-plan-start="Vår / Sommer" aria-pressed="true">Vår / Sommer</button>
+                <button class="seg-btn" type="button" data-plan-start="Høst / Vinter" aria-pressed="false">Høst / Vinter</button>
+                <button class="seg-btn" type="button" data-plan-start="Fleksibel" aria-pressed="false">Fleksibel</button>
               </div>
             </div>
-          </article>
+          </div>
 
-          <article class="service-panel" id="panel-snekker" role="tabpanel" aria-labelledby="tab-snekker" data-service-panel="snekker" hidden>
-            <div class="service-panel__media">
-              <img src="img/materials.jpg" alt="Nøye utvalgte og stablede treplanker klare til snekkerarbeid" width="900" height="900" decoding="async">
-            </div>
-            <div class="service-panel__body">
-              <p class="eyebrow">Detaljene du ser hver dag</p>
-              <h3>Innvendig snekkerarbeid</h3>
-              <p class="service-panel__desc">Godt snekkerarbeid merkes i gjæringer som møtes tett, dører som lukker stille og gulv uten knirk. Vi utfører alt innvendig tømrerarbeid med samme nøyaktighet som på råbygget.</p>
-              <ul class="service-panel__list">
-                <li>Innvendige vegger, himlinger, panel og plater</li>
-                <li>Montering av innerdører, vindusforinger og listverk</li>
-                <li>Gulvlegging, trapper, plassbygde løsninger og innfesting</li>
-              </ul>
-              <div class="service-panel__footer">
-                <button class="btn" type="button" data-select-service="Innvendig snekkerarbeid">Velg Snekkerarbeid og bestill befaring <span aria-hidden="true">→</span></button>
-                <span class="service-panel__meta">Presisjon helt inn til siste list</span>
+          <aside class="spec-card" aria-live="polite">
+            <p class="spec-card__eyebrow">Veiledende prosjektoversikt</p>
+            <h3 class="spec-card__title" id="specTittel">Nybygg · ca. 120 m²</h3>
+            <p class="spec-card__desc" id="specBeskrivelse">Komplett oppføring fra grunnmur til ferdig bolig eller fritidsbygg, utført av egne fagarbeidere med fast byggeleder.</p>
+
+            <dl class="spec-metrics">
+              <div>
+                <dt>Estimert byggetid</dt>
+                <dd id="specTid">16–22 uker</dd>
               </div>
-            </div>
-          </article>
+              <div>
+                <dt>Anbefalt lag</dt>
+                <dd id="specLag">3–4 fagarbeidere</dd>
+              </div>
+            </dl>
+
+            <ul class="spec-list" id="specListe">
+              <li>Komplett reisverk, bjelkelag, vindtetting og isolasjon</li>
+              <li>Tett bygg med vinduer, dører og utvendig kledning</li>
+              <li>Innvendig kledning, gulv, listverk og sluttkontroll</li>
+            </ul>
+
+            <button class="btn btn--lg btn--full" type="button" id="overforPlanBtn">
+              Overfør oppsett til befaring <span aria-hidden="true">→</span>
+            </button>
+            <p class="spec-card__note">Veiledende tidsramme før befaring. Fast og skriftlig tilbud gis etter gjennomgang på stedet.</p>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Håndverksgalleri med Lightbox -->
+    <!-- 02 Mørk arkitektonisk håndverksseksjon -->
+    <section class="section section--forest" id="handverk">
+      <div class="wrap craft-grid reveal">
+        <figure class="craft-media">
+          <img src="img/interior-handverk.jpg" alt="Plassbygd eiketrapp, presist trepanel og vindusomramming med utsikt mot granskog" width="1400" height="1050" decoding="async">
+          <figcaption>
+            <span>Innvendig snekkerarbeid &amp; heltre</span>
+            <span>Elverum · Innlandsklima</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <p class="eyebrow eyebrow--lys">02 — Kvalitet og presisjon</p>
+          <h2>Bygget for kalde vintre<br>og nære blikk.</h2>
+          <p class="lead" style="margin-top: 1.1rem;">Forskjellen mellom et greit bygg og et bygg du er stolt av om tjue år ligger i overgangene du sjelden ser etter at veggen er lukket — og i gjæringene du ser hver eneste dag.</p>
+
+          <div class="craft-pillars" id="craftPillars">
+            <div class="craft-pillar">
+              <button class="craft-pillar__btn" type="button" aria-expanded="true" aria-controls="pillar-1">
+                <span class="craft-pillar__title"><span class="craft-pillar__num">01</span> Dimensjonert for innlandsklimaet</span>
+                <span class="craft-pillar__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="craft-pillar__body" id="pillar-1">
+                Vintrene i Elverum krever riktig dimensjonerte takstoler, kontinuerlig vindsperre, korrekte luftespalter og skikkelige beslagsløsninger som tåler både snølast og store temperatursvingninger.
+              </div>
+            </div>
+
+            <div class="craft-pillar">
+              <button class="craft-pillar__btn" type="button" aria-expanded="false" aria-controls="pillar-2">
+                <span class="craft-pillar__title"><span class="craft-pillar__num">02</span> Egne fagarbeidere på plass</span>
+                <span class="craft-pillar__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="craft-pillar__body" id="pillar-2" hidden>
+                Med seks faste ansatte vet du hvem som låser opp byggeplassen om morgenen. Samme folk som reiser konstruksjonen følger bygget helt inn til sluttkontroll og overlevering.
+              </div>
+            </div>
+
+            <div class="craft-pillar">
+              <button class="craft-pillar__btn" type="button" aria-expanded="false" aria-controls="pillar-3">
+                <span class="craft-pillar__title"><span class="craft-pillar__num">03</span> Presisjon i siste millimeter</span>
+                <span class="craft-pillar__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="craft-pillar__body" id="pillar-3" hidden>
+                Dører som lukker stille, vindusforinger som møtes stramt og gulv uten knirk. Vi bruker like mye omsorg på innvendig snekkerarbeid og listverk som på det bærende reisverket.
+              </div>
+            </div>
+
+            <div class="craft-pillar">
+              <button class="craft-pillar__btn" type="button" aria-expanded="false" aria-controls="pillar-4">
+                <span class="craft-pillar__title"><span class="craft-pillar__num">04</span> Ærlig dialog underveis</span>
+                <span class="craft-pillar__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="craft-pillar__body" id="pillar-4" hidden>
+                Ved rehabilitering og ombygging kan det dukke opp skjulte forhold bak eldre vegger. Da ringer vi med én gang, viser deg hva vi har funnet og avtaler løsning før vi går videre.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Redaksjonelt galleri med Lightbox -->
     <section class="section section--alt" id="galleri">
       <div class="wrap">
         <header class="section-head section-head--split reveal">
           <div>
-            <p class="eyebrow">02 — Håndverksgalleri</p>
+            <p class="eyebrow">03 — Håndverksgalleri</p>
             <h2>Treverk, konstruksjon<br>og rene linjer.</h2>
           </div>
-          <p class="lead">Et nærbilde av fagfeltet vårt — fra bærende reisverk og takstoler til materialvalg. Klikk på et bilde for detaljvisning.</p>
+          <p class="lead">Fra bærende reisverk og takstoler til ferdig innvendig snekkerarbeid. Klikk på et bilde for fullskjermsvisning.</p>
         </header>
 
         <div class="gallery-grid reveal">
-          <figure class="gallery-card gallery-card--wide">
-            <button class="gallery-card__trigger" type="button" data-lightbox-index="0" aria-label="Åpne bilde i detaljvisning: Helhetlig reisverk på støpt såle">
-              <div class="gallery-card__img-wrap">
-                <img src="img/fasade.jpg" alt="Reisverk i tre reist på støpt såle, sett fra siden mot blå himmel" width="1600" height="900" decoding="async">
+          <figure class="gallery-item gallery-item--wide">
+            <button class="gallery-trigger" type="button" data-gallery-idx="0">
+              <div class="gallery-img-wrap">
+                <img src="img/fasade.jpg" alt="Nytt bolighus i trekonstruksjon reist på støpt såle" width="1600" height="900" decoding="async">
               </div>
-              <figcaption class="gallery-card__caption">
-                <span>
-                  <span class="gallery-card__title">Helhetlig reisverk på støpt såle</span>
-                  <span class="gallery-card__sub">Nybygg · Bærende konstruksjon og etasjeskille</span>
-                </span>
-                <span class="gallery-card__zoom">Forstørr</span>
+              <figcaption class="gallery-meta">
+                <span class="gallery-meta__title">Helhetlig reisverk på støpt såle</span>
+                <span class="gallery-meta__tag">Nybygg</span>
               </figcaption>
             </button>
           </figure>
 
-          <figure class="gallery-card gallery-card--tall">
-            <button class="gallery-card__trigger" type="button" data-lightbox-index="1" aria-label="Åpne bilde i detaljvisning: Presist bindingsverk i to etasjer">
-              <div class="gallery-card__img-wrap">
+          <figure class="gallery-item gallery-item--wide">
+            <button class="gallery-trigger" type="button" data-gallery-idx="1">
+              <div class="gallery-img-wrap">
+                <img src="img/interior-handverk.jpg" alt="Plassbygd eiketrapp og presist trepanel i moderne bolig" width="1400" height="1050" decoding="async">
+              </div>
+              <figcaption class="gallery-meta">
+                <span class="gallery-meta__title">Plassbygd trapp og heltrepanel</span>
+                <span class="gallery-meta__tag">Snekker</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item">
+            <button class="gallery-trigger" type="button" data-gallery-idx="2">
+              <div class="gallery-img-wrap">
                 <img src="img/reisverk.jpg" alt="Reisverk i tre under oppføring i to etasjer" width="900" height="1200" decoding="async">
               </div>
-              <figcaption class="gallery-card__caption">
-                <span>
-                  <span class="gallery-card__title">Bindingsverk i to etasjer</span>
-                  <span class="gallery-card__sub">Oppføring · Avstiving og dragere</span>
-                </span>
-                <span class="gallery-card__zoom">Forstørr</span>
+              <figcaption class="gallery-meta">
+                <span class="gallery-meta__title">Bærende reisverk</span>
+                <span class="gallery-meta__tag">Tilbygg</span>
               </figcaption>
             </button>
           </figure>
 
-          <figure class="gallery-card gallery-card--third">
-            <button class="gallery-card__trigger" type="button" data-lightbox-index="2" aria-label="Åpne bilde i detaljvisning: Stendere, svill og vindusåpninger">
-              <div class="gallery-card__img-wrap">
-                <img src="img/stendere.jpg" alt="Nærbilde av stendere, svill og innfesting i trekonstruksjon" width="900" height="900" decoding="async">
-              </div>
-              <figcaption class="gallery-card__caption">
-                <span>
-                  <span class="gallery-card__title">Stendere og bærelinjer</span>
-                  <span class="gallery-card__sub">Konstruksjon · Nøyaktige mål</span>
-                </span>
-                <span class="gallery-card__zoom">Forstørr</span>
-              </figcaption>
-            </button>
-          </figure>
-
-          <figure class="gallery-card gallery-card--third">
-            <button class="gallery-card__trigger" type="button" data-lightbox-index="3" aria-label="Åpne bilde i detaljvisning: Takstoler og sperrer">
-              <div class="gallery-card__img-wrap">
+          <figure class="gallery-item">
+            <button class="gallery-trigger" type="button" data-gallery-idx="3">
+              <div class="gallery-img-wrap">
                 <img src="img/takstol.jpg" alt="Takstoler, sperrer og takutstikk under montering" width="900" height="900" decoding="async">
               </div>
-              <figcaption class="gallery-card__caption">
-                <span>
-                  <span class="gallery-card__title">Takstoler og sperrer</span>
-                  <span class="gallery-card__sub">Tak · Dimensjonert for snølast</span>
-                </span>
-                <span class="gallery-card__zoom">Forstørr</span>
+              <figcaption class="gallery-meta">
+                <span class="gallery-meta__title">Takstoler og sperrer</span>
+                <span class="gallery-meta__tag">Tak</span>
               </figcaption>
             </button>
           </figure>
 
-          <figure class="gallery-card gallery-card--third">
-            <button class="gallery-card__trigger" type="button" data-lightbox-index="4" aria-label="Åpne bilde i detaljvisning: Utvalgte trematerialer">
-              <div class="gallery-card__img-wrap">
-                <img src="img/materials.jpg" alt="Stablede treplanker i varmt, naturlig lys" width="900" height="900" decoding="async">
+          <figure class="gallery-item">
+            <button class="gallery-trigger" type="button" data-gallery-idx="4">
+              <div class="gallery-img-wrap">
+                <img src="img/stendere.jpg" alt="Nærbilde av stendere, svill og avstiving i trekonstruksjon" width="900" height="900" decoding="async">
               </div>
-              <figcaption class="gallery-card__caption">
-                <span>
-                  <span class="gallery-card__title">Kontrollerte materialer</span>
-                  <span class="gallery-card__sub">Innkjøp · Egen mottakskontroll</span>
-                </span>
-                <span class="gallery-card__zoom">Forstørr</span>
+              <figcaption class="gallery-meta">
+                <span class="gallery-meta__title">Stendere og avstiving</span>
+                <span class="gallery-meta__tag">Konstruksjon</span>
               </figcaption>
             </button>
           </figure>
@@ -327,179 +359,125 @@
       </div>
     </section>
 
-    <!-- Slik jobber vi -->
-    <section class="section section--forest" id="prosess">
+    <!-- 04 Slik jobber vi -->
+    <section class="section" id="prosess">
       <div class="wrap">
-        <header class="section-head reveal">
-          <p class="eyebrow eyebrow--lys">03 — Slik jobber vi</p>
-          <h2>Fire tydelige steg,<br>ingen overraskelser.</h2>
-          <p class="lead">Et godt byggeprosjekt starter lenge før første planke kappes. Slik tar vi deg fra idé til nøkkelferdig levering.</p>
+        <header class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow">04 — Slik jobber vi</p>
+            <h2>Fire ryddige steg fra første<br>samtale til nøkkel i hånden.</h2>
+          </div>
+          <p class="lead">Du skal aldri lure på hva som skjer neste uke eller hva som er avtalt. Slik legger vi opp løpet fra befaring til ferdig levert bygg.</p>
         </header>
 
-        <ol class="process-list reveal">
-          <li class="process-step">
-            <span class="process-step__num">01</span>
+        <div class="process-grid reveal">
+          <article class="process-card">
+            <span class="process-card__step">STEG 01</span>
             <h3>Uforpliktende befaring</h3>
-            <p>Vi kommer ut til tomta eller boligen din i Elverum og omegn, måler opp, ser på forholdene og lytter til hva du faktisk trenger. Helt uten kostnad.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step__num">02</span>
-            <h3>Skriftlig tilbud</h3>
-            <p>Du får et ryddig, skriftlig tilbud som tydelig viser hva som er inkludert, hva som eventuelt holdes utenfor, og når vi kan starte arbeidet.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step__num">03</span>
-            <h3>Ryddig utførelse</h3>
-            <p>Våre egne fagarbeidere følger avtalt fremdrift, holder byggeplassen ordentlig og gir beskjed tidlig dersom noe uforutsett dukker opp.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step__num">04</span>
-            <h3>Felles overlevering</h3>
-            <p>Når jobben er ferdig går vi gjennom resultatet sammen med deg, rydder skikkelig etter oss og tar med overskuddsmaterialer.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Kvalitet og ansvar -->
-    <section class="section" id="kvalitet">
-      <div class="wrap quality-grid">
-        <figure class="quality-media reveal">
-          <img src="img/materials.jpg" alt="Stablede treplanker sortert for bygging" width="900" height="900" decoding="async">
-          <figcaption>«Ett firma, ett ansvar. Når noe må rettes, retter vi det selv.»</figcaption>
-        </figure>
-
-        <div class="reveal">
-          <header class="section-head">
-            <p class="eyebrow">04 — Kvalitet og ansvar</p>
-            <h2>Bygget for å tåle<br>både bruk og klima.</h2>
-            <p class="lead">Som lokalt byggefirma i Elverum lever vi av ryktet vårt. Derfor legger vi like mye stolthet i det som skjules bak veggen som det du ser til daglig.</p>
-          </header>
-
-          <div class="quality-pillars">
-            <article class="pillar">
-              <h3>Egne ansatte og kort vei til svar</h3>
-              <p>Med seks ansatte i Hanstad Bygg AS møter du de samme folkene fra befaring til ferdigstillelse — uten unødvendige mellomledd.</p>
-            </article>
-            <article class="pillar">
-              <h3>Egen kontroll på materialer og innkjøp</h3>
-              <p>Vi bestiller, tar imot og kontrollerer trelast og byggevarer selv. Det gir riktig kvalitet, mindre svinn og færre forsinkelser på plassen.</p>
-            </article>
-            <article class="pillar">
-              <h3>Norsk byggeskikk og lovfestet reklamasjonsrett</h3>
-              <p>Alt arbeid utføres etter gjeldende tekniske krav, med ryddig skriftlig avtale og full reklamasjonsrett etter håndverkertjenesteloven og bustadoppføringslova.</p>
-            </article>
-          </div>
+            <p>Vi kommer ut til deg i Elverum og omegn, måler opp, går gjennom ønsker og ser på tekniske forutsetninger på stedet.</p>
+          </article>
+          <article class="process-card">
+            <span class="process-card__step">STEG 02</span>
+            <h3>Tydelig skriftlig tilbud</h3>
+            <p>Du får et oversiktlig tilbud som beskriver materialer, omfang og planlagt fremdrift — uten ubehagelige overraskelser.</p>
+          </article>
+          <article class="process-card">
+            <span class="process-card__step">STEG 03</span>
+            <h3>Egen utførelse</h3>
+            <p>Våre egne tømrere utfører arbeidet med ryddig byggeplass og jevnlige oppdateringer hele veien mot tett og ferdig bygg.</p>
+          </article>
+          <article class="process-card">
+            <span class="process-card__step">STEG 04</span>
+            <h3>Sluttkontroll &amp; overlevering</h3>
+            <p>Vi går gjennom hele resultatet sammen med deg, kontrollerer detaljer og sikrer at alt står slik vi lovet.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- FAQ-trekkspill -->
+    <!-- 05 Ofte stilte spørsmål -->
     <section class="section section--alt" id="sporsmal">
-      <div class="wrap faq-layout">
-        <header class="section-head reveal">
-          <p class="eyebrow">05 — Ofte stilte spørsmål</p>
-          <h2>Praktiske svar før<br>du tar kontakt.</h2>
-          <p class="lead">Lurer du på noe annet? Ring oss gjerne direkte på <a href="tel:+4795186011">951 86 011</a>, så tar vi en kort prat.</p>
-        </header>
+      <div class="wrap faq-layout reveal">
+        <div>
+          <p class="eyebrow">05 — Spørsmål</p>
+          <h2>Vanlige spørsmål<br>før byggestart.</h2>
+          <p class="lead" style="margin-top: 1rem;">Lurer du på noe annet? Ring oss direkte på <a href="tel:+4795186011" style="text-decoration: underline; text-underline-offset: 3px;">951 86 011</a>, eller legg inn spørsmålet i skjemaet under.</p>
+        </div>
 
-        <div class="faq-list reveal" id="faqListe">
+        <div class="faq-list" id="faqList">
           <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-btn-1">
-              <span>Hvor i området tar dere på dere oppdrag?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
+            <button class="faq-btn" type="button" aria-expanded="true" aria-controls="faq-1">
+              <span>Hvilke områder tar dere oppdrag i?</span>
+              <span class="faq-btn__plus" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1">
-              <p>Vi holder til i Industrigata 17 i Elverum og tar oppdrag i hele Elverum og omegn. Er du usikker på om prosjektet ditt ligger innenfor området vårt, er det bare å ta kontakt.</p>
+            <div class="faq-panel" id="faq-1">
+              Vi holder til i Industrigata 17 i Elverum og tar oppdrag i hele Elverum og nærliggende kommuner i Innlandet. Ta kontakt om du er usikker på om prosjektet ditt ligger innenfor området vårt.
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-2">
               <span>Koster det noe å få dere på befaring?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
+              <span class="faq-btn__plus" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
-              <p>Nei, befaringen er helt uforpliktende og kostnadsfri. Vi kommer innom, ser på jobben sammen med deg og sender et tydelig skriftlig tilbud i etterkant.</p>
+            <div class="faq-panel" id="faq-2" hidden>
+              Nei, befaring og et skriftlig pristilbud er helt uforpliktende. Det gir både deg og oss et trygt grunnlag før noe avtales.
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
-              <span>Tar dere både små snekkeroppdrag og større nybygg?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-3">
+              <span>Kan dere ta både små snekkerjobber og større nybygg?</span>
+              <span class="faq-btn__plus" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
-              <p>Ja. Vi fører opp nybygg og tilbygg fra grunn, men utfører også takarbeid, rehabilitering og innvendig eller utvendig snekkerarbeid som vinduer, dører, vegger og himling.</p>
+            <div class="faq-panel" id="faq-3" hidden>
+              Ja. Vi utfører alt fra oppføring av eneboliger, garasjer og tilbygg til skifte av tak, kledning, vinduer og innvendig snekkerarbeid.
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
-              <span>Hva inneholder et skriftlig tilbud fra Hanstad Bygg?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-4">
+              <span>Hva trenger jeg å ha klart før befaringen?</span>
+              <span class="faq-btn__plus" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden>
-              <p>Tilbudet beskriver nøyaktig hva som er inkludert i leveransen, hva som eventuelt ikke er med, estimert fremdrift og tidspunkt for oppstart — slik at begge parter vet hva som er avtalt.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
-              <span>Ordner dere materialer og leveranser?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5" hidden>
-              <p>Ja, vi bestiller, tar imot og kontrollerer materialene selv. Det sikrer at alt er på plass til rett tid, reduserer svinn og gjør gjennomføringen mer forutsigbar.</p>
+            <div class="faq-panel" id="faq-4" hidden>
+              Har du tegninger eller bilder er det supert, men en enkel skisse eller en prat om hva du ønsker å oppnå holder i massevis for første møte.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Befaring og kontaktskjema -->
+    <!-- 06 Befaring og kontakt -->
     <section class="section" id="befaring">
       <div class="wrap">
-        <header class="section-head reveal">
-          <p class="eyebrow">06 — Befaring og kontakt</p>
-          <h2>Fortell kort hva du planlegger.</h2>
-          <p class="lead">Fyll ut skjemaet under for å bestille uforpliktende befaring. Utkastet oppdateres fortløpende mens du skriver, slik at du har full oversikt før du sender.</p>
+        <header class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow">06 — Uforpliktende befaring</p>
+            <h2>Fortell oss kort om<br>prosjektet ditt.</h2>
+          </div>
+          <p class="lead">Fyll ut skjemaet under, så klargjøres forespørselen din til post@hanstad-bygg.no. Du ser hele teksten i forhåndsvisningen før noe sendes.</p>
         </header>
 
         <div class="inquiry-grid reveal">
           <form class="inquiry-form" id="befaringSkjema" novalidate>
-            <fieldset>
-              <legend>Hva gjelder prosjektet?</legend>
-              <div class="choice-group" role="radiogroup" aria-label="Prosjekttype">
-                <label class="choice"><input type="radio" name="type" value="Nybygg" checked><span>Nybygg</span></label>
-                <label class="choice"><input type="radio" name="type" value="Tilbygg og påbygg"><span>Tilbygg</span></label>
-                <label class="choice"><input type="radio" name="type" value="Rehabilitering"><span>Rehabilitering</span></label>
-                <label class="choice"><input type="radio" name="type" value="Tak og fasade"><span>Tak og fasade</span></label>
-                <label class="choice"><input type="radio" name="type" value="Innvendig snekkerarbeid"><span>Innvendig snekkerarbeid</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Omtrentlig omfang</legend>
-              <div class="choice-group" role="radiogroup" aria-label="Omtrentlig omfang">
-                <label class="choice"><input type="radio" name="storrelse" value="Under 20 m²" checked><span>Under 20 m²</span></label>
-                <label class="choice"><input type="radio" name="storrelse" value="20–60 m²"><span>20–60 m²</span></label>
-                <label class="choice"><input type="radio" name="storrelse" value="Over 60 m²"><span>Over 60 m²</span></label>
-                <label class="choice"><input type="radio" name="storrelse" value="Vet ikke ennå"><span>Vet ikke ennå</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Ønsket oppstart</legend>
-              <div class="choice-group" role="radiogroup" aria-label="Ønsket oppstart">
-                <label class="choice"><input type="radio" name="naar" value="Så snart som mulig" checked><span>Snarest</span></label>
-                <label class="choice"><input type="radio" name="naar" value="Innen 3 måneder"><span>Innen 3 mnd.</span></label>
-                <label class="choice"><input type="radio" name="naar" value="Neste år"><span>Neste år</span></label>
-                <label class="choice"><input type="radio" name="naar" value="Fleksibel"><span>Fleksibel</span></label>
-              </div>
-            </fieldset>
+            <div class="form-banner" id="planBanner" hidden>
+              <span id="planBannerTekst">Oppsett overført fra byggeplanleggeren.</span>
+              <button class="btn btn--ghost" type="button" id="nullstillPlan" style="padding: 0.35rem 0.7rem; font-size: 0.78rem;">Fjern</button>
+            </div>
 
             <div class="field-grid">
+              <div class="field field--full">
+                <label for="f-type">Prosjekttype</label>
+                <select id="f-type" name="type">
+                  <option value="Nybygg">Nybygg</option>
+                  <option value="Tilbygg og påbygg">Tilbygg og påbygg</option>
+                  <option value="Rehabilitering">Rehabilitering</option>
+                  <option value="Tak og fasade">Tak og fasade</option>
+                  <option value="Innvendig snekkerarbeid">Innvendig snekkerarbeid</option>
+                </select>
+              </div>
+
               <div class="field" data-field="navn">
                 <label for="f-navn">Navn *</label>
                 <input id="f-navn" name="navn" type="text" autocomplete="name" placeholder="Fornavn Etternavn" required>
@@ -533,15 +511,15 @@
 
             <div>
               <button class="btn btn--lg btn--full" type="submit">Send forespørsel om befaring</button>
-              <p class="small muted" style="margin-top: 0.65rem; margin-bottom: 0;">Ingen data lagres på nettsiden. Ved innsending klargjøres forespørselen din til post@hanstad-bygg.no.</p>
+              <p class="small muted" style="margin-top: 0.65rem;">Ingen data lagres på nettsiden. Ved innsending klargjøres forespørselen din til post@hanstad-bygg.no.</p>
             </div>
 
             <div class="form-status" id="skjemaStatus" role="status" aria-live="polite" hidden>
               <h3>Forespørselen din er klar</h3>
               <p id="skjemaStatusTekst">Takk! E-postprogrammet ditt åpnes med forespørselen ferdig utfylt. Du kan også kopiere teksten eller ringe oss direkte.</p>
               <div class="form-status__actions">
-                <a class="btn btn--forest" id="statusMailto" href="mailto:post@hanstad-bygg.no">Åpne i e-postprogram</a>
-                <button class="btn btn--ghost" type="button" id="statusKopier">Kopier forespørsel</button>
+                <a class="btn btn--light" id="statusMailto" href="mailto:post@hanstad-bygg.no">Åpne i e-postprogram</a>
+                <button class="btn btn--ghost-light" type="button" id="statusKopier">Kopier forespørsel</button>
               </div>
             </div>
           </form>
@@ -585,7 +563,7 @@
     <!-- Systemstripe -->
     <section class="system-band">
       <div class="wrap system-band__inner">
-        <div>
+        <div class="system-band__copy">
           <p class="eyebrow eyebrow--lys">For deg som driver</p>
           <h2>Regnskapet kan gjøre seg selv.</h2>
           <p>Vi har satt opp en arbeidsflate for Hanstad Bygg der bilag, timer og fakturaer samles på ett sted — og der assistenten svarer på spørsmål om egen bedrift med kilder. Du kan se den nå, uten forpliktelser.</p>
@@ -598,8 +576,8 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div class="footer-col">
-        <span class="brand__name">Hanstad <em>Bygg</em></span>
-        <p style="margin-top: 0.65rem; max-width: 34ch;">Oppføring av bygninger og tømrer- og snekkerarbeid i Elverum og omegn.</p>
+        <span class="brand__name" style="color: var(--paa-skog);">Hanstad <em>Bygg</em></span>
+        <p style="margin-top: 0.7rem; max-width: 34ch;">Oppføring av bygninger og tømrer- og snekkerarbeid i Elverum og omegn.</p>
       </div>
       <div class="footer-col">
         <h2 class="footer-col__title">Firma</h2>
@@ -612,12 +590,12 @@
     </div>
     <div class="wrap footer-bottom">
       <p>© <span data-year>2026</span> Hanstad Bygg AS</p>
-      <p>Foto: L Maule (CC BY-SA 4.0), Alex Jones (CC0) · <a href="kilder.txt">kilder</a></p>
+      <p>Foto: L Maule (CC BY-SA 4.0), Alex Jones (CC0) m.fl. · <a href="kilder.txt">kilder</a></p>
       <p>Nettside levert av <a href="https://vikingnet.no" rel="noopener" target="_blank">Vikingnet</a></p>
     </div>
   </footer>
 
-  <!-- Lightbox for håndverksgalleri -->
+  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTittel" hidden>
     <div class="lightbox__dialog">
       <div class="lightbox__bar">
