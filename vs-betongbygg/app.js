@@ -276,7 +276,7 @@
 
   if (wizard) {
     var META = {
-      epost: 'vs.betongbygg.sagen@gmail.com',
+      epost: 'vs.betongbygg.vangen@gmail.com',
       emne: 'Anbudsforespørsel fra nettsiden'
     };
 
@@ -552,7 +552,7 @@
         return;
       }
 
-      var to = contactForm.getAttribute('data-mailto') || 'vs.betongbygg.sagen@gmail.com';
+      var to = contactForm.getAttribute('data-mailto') || 'vs.betongbygg.vangen@gmail.com';
       var subject = contactForm.getAttribute('data-subject') || 'Henvendelse fra nettsiden';
       var formData = new FormData(contactForm);
       var lines = [];
