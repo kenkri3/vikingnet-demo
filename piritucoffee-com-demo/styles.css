@@ -81,8 +81,11 @@ strong { font-weight: 700; }
 }
 .demo-strip strong { color: #fff; }
 .demo-strip a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
   margin-left: 0.4rem;
+  padding: 0 0.25rem;
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 600;
@@ -132,7 +135,7 @@ strong { font-weight: 700; }
   gap: 1.25rem;
   padding: 0.85rem 0;
 }
-.brand { display: inline-flex; align-items: center; flex-shrink: 0; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; flex-shrink: 0; }
 .brand img { width: auto; height: 34px; }
 .desktop-nav { display: flex; align-items: center; gap: 0.25rem; }
 .nav-link {
@@ -594,7 +597,7 @@ strong { font-weight: 700; }
 .form-field textarea { min-height: 140px; resize: vertical; }
 .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--accent); outline: 3px solid rgba(158, 74, 46, 0.16); outline-offset: 1px; }
 .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.hp-field { display: none; }
 .form-feedback {
   display: none;
   margin-top: 1rem;
@@ -623,7 +626,7 @@ strong { font-weight: 700; }
   font-size: 1rem;
 }
 .info-list strong { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
-.info-list a { text-decoration: underline; text-underline-offset: 3px; }
+.info-list a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Footer */
 .site-footer { background: #231712; color: #D9C8B7; padding: 3.2rem 0 2rem; }
@@ -632,7 +635,7 @@ strong { font-weight: 700; }
 .footer-grid h3 { color: #F6F1E8; font-size: 0.95rem; margin-bottom: 0.85rem; font-weight: 600; }
 .footer-grid p { font-size: 0.9rem; max-width: 38ch; margin: 0; color: #C6B3A2; }
 .footer-links { display: grid; gap: 0.2rem; font-size: 0.9rem; }
-.footer-links a, .footer-links span { display: inline-flex; align-items: center; min-height: 36px; }
+.footer-links a, .footer-links span { display: inline-flex; align-items: center; min-height: 40px; }
 .footer-links a:hover { color: #E9B98F; }
 .footer-end {
   display: flex;
@@ -644,7 +647,7 @@ strong { font-weight: 700; }
   font-size: 0.82rem;
   color: #B8A493;
 }
-.footer-end a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-end a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Responsivt */
 @media (max-width: 1020px) {
