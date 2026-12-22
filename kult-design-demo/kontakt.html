@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt – Kult Byrå</title>
+  <meta name="description" content="Start et prosjekt eller bare si hei til Kult Byrå. E-post hei@kult.design, telefon +47 99 36 11 66, Akersbakken 12, 0172 Oslo.">
+  <meta name="theme-color" content="#efe4d6">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Hopp til hovedinnhold</a>
+  <div class="demo-strip" role="note">Forhåndsvisning utarbeidet for <strong>Kult Byrå</strong>. <a href="kontakt.html">Ønsker dere å gå videre med løsningen?</a></div>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="index.html" class="brand" aria-label="Kult Byrå – forsiden">
+        <img src="images/logo.svg" alt="" width="32" height="32">
+        <span class="brand-name">Kult Byrå</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Hovedmeny">
+        <a href="index.html" class="nav-link">Forside</a>
+        <a href="tjenester.html" class="nav-link">Tjenester</a>
+        <a href="om-oss.html" class="nav-link">Om oss</a>
+        <a href="kontakt.html" class="nav-link active" aria-current="page">Kontakt</a>
+      </nav>
+      <a href="kontakt.html" class="btn btn-primary header-cta">Start et prosjekt</a>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Åpne meny">Meny <span aria-hidden="true">☰</span></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobilmeny">
+      <a href="index.html">Forside</a>
+      <a href="tjenester.html">Tjenester</a>
+      <a href="om-oss.html">Om oss</a>
+      <a href="kontakt.html" aria-current="page">Kontakt</a>
+      <a href="personvern.html">Personvern</a>
+      <a href="kontakt.html" class="btn btn-primary">Start et prosjekt</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">Kontakt</span>
+        <h1>Start et prosjekt, eller bare si hei.</h1>
+        <p class="lead">Send en e-post, ring, eller fyll ut skjemaet under. Vi tar gjerne en prat om hva dere ønsker å få til.</p>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-label="Kontaktinformasjon og skjema">
+      <div class="wrap contact-grid">
+        <div class="contact-card">
+          <h2>Kult Byrå AS</h2>
+          <p>Designbyrå i Oslo for dem som tør å vise personlighet.</p>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">E-post</span>
+              <a href="mailto:hei@kult.design">hei@kult.design</a>
+            </li>
+            <li>
+              <span class="contact-label">Telefon</span>
+              <a href="tel:+4799361166">+47 99 36 11 66</a>
+            </li>
+            <li>
+              <span class="contact-label">Besøksadresse</span>
+              Akersbakken 12, 0172 Oslo
+            </li>
+            <li>
+              <span class="contact-label">Organisasjonsnummer</span>
+              917 397 198
+            </li>
+          </ul>
+          <p class="small-muted" style="margin-top:1.25rem">Hos Kult Byrå jobber ni kreative hybrider innen design, strategi og teknologi.</p>
+        </div>
+
+        <form class="demo-form" data-demo-form data-company="Kult Byrå" novalidate>
+          <h2 style="margin-bottom:0.25em">Send en henvendelse</h2>
+          <p class="form-note">Felt merket med * er påkrevd. Dette er en forhåndsvisning, så meldingen sendes ikke fra denne siden.</p>
+          <div class="form-row">
+            <div class="field">
+              <label for="navn">Navn *</label>
+              <input id="navn" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="epost">E-post *</label>
+              <input id="epost" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="telefon">Telefon</label>
+              <input id="telefon" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="tema">Hva gjelder det? *</label>
+              <select id="tema" name="subject" required>
+                <option value="">Velg et tema</option>
+                <option value="Nettside">Nettside</option>
+                <option value="Logo og designprofil">Logo og designprofil</option>
+                <option value="Verktøykasse for markedsføring">Verktøykasse for markedsføring</option>
+                <option value="Smarte digitale løsninger">Smarte digitale løsninger</option>
+                <option value="Annet">Annet</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="melding">Litt om prosjektet ditt *</label>
+            <textarea id="melding" name="message" required></textarea>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="website_url">Nettside</label>
+            <input id="website_url" name="website_url" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primary">Send</button>
+          <p class="form-feedback" data-form-feedback role="status" aria-live="polite"></p>
+          <p class="form-note">Vi bruker informasjonen i skjemaet til å kontakte deg. Les mer i <a href="personvern.html">personvernerklæringen</a> for denne forhåndsvisningen.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="hva-skjer-tittel">
+      <div class="wrap split">
+        <div class="split-media">
+          <img src="images/workshop.webp" alt="Sigurd, daglig leder i Kult Byrå, sitter i en workshop og følger med" width="900" height="900" decoding="async">
+        </div>
+        <div>
+          <span class="eyebrow">Slik tar vi imot deg</span>
+          <h2 id="hva-skjer-tittel">Først en prat, så finner vi formen.</h2>
+          <p>Fortell oss litt om prosjektet eller utfordringen deres. Vi svarer gjerne på spørsmål om hvordan vi jobber, og hva vi kan bidra med.</p>
+          <ul class="check-list">
+            <li>Nettsider som er enkle å oppdatere</li>
+            <li>Logo og designprofil</li>
+            <li>Verktøykasse for markedsføring</li>
+            <li>Smarte digitale løsninger</li>
+          </ul>
+          <p style="margin-top:1.5rem"><a href="tjenester.html" class="btn btn-secondary">Se hva vi gjør</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="Kult Byrå – forsiden">
+            <img src="images/logo.svg" alt="" width="32" height="32">
+            <span class="brand-name">Kult Byrå</span>
+          </a>
+          <p>Designbyrå i Oslo. Vi lager visuelle identiteter, nettsider og smarte digitale løsninger for nytenkende folk.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Sider</h2>
+          <ul>
+            <li><a href="index.html">Forside</a></li>
+            <li><a href="tjenester.html">Tjenester</a></li>
+            <li><a href="om-oss.html">Om oss</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="personvern.html">Personvern</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h2>Kontakt</h2>
+          <p><a href="mailto:hei@kult.design">hei@kult.design</a></p>
+          <p><a href="tel:+4799361166">+47 99 36 11 66</a></p>
+          <p>Akersbakken 12, 0172 Oslo</p>
+          <p>Org.nr. 917 397 198</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Kult Byrå AS · Forhåndsvisning utarbeidet for Kult Byrå</span>
+        <a href="personvern.html">Personvern</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
