@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="theme-color" content="#c2a58b">
+<title>Prosjekter – Svane Kjøkkenet Tønsberg</title>
+<meta name="description" content="Prosjekter og arbeid fra Svane Kjøkkenet Tønsberg.">
+<meta property="og:title" content="Prosjekter – Svane Kjøkkenet Tønsberg">
+<meta property="og:description" content="Prosjekter og arbeid fra Svane Kjøkkenet Tønsberg.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<a class="hopp" href="#innhold">Gå til innholdet</a>
+<header class="topp">
+  <div class="topp__indre">
+    <a class="merke" href="index.html">Svane Kjøkkenet Tønsberg</a>
+    <details class="mobilmeny">
+      <summary aria-label="Meny"><span></span><span></span><span></span></summary>
+      <nav class="mobilmeny__liste"><a href="index.html">Forside</a><a href="tjenester.html">Tjenester</a><a href="prosjekter.html" aria-current="page">Prosjekter</a><a href="panel.html">Panel</a><a href="om-oss.html">Om oss</a><a href="kontakt.html">Kontakt</a></nav>
+    </details>
+    <nav class="meny"><a href="index.html">Forside</a><a href="tjenester.html">Tjenester</a><a href="prosjekter.html" aria-current="page">Prosjekter</a><a href="panel.html">Panel</a><a href="om-oss.html">Om oss</a><a href="kontakt.html">Kontakt</a></nav>
+    <a class="knapp knapp--liten" href="kontakt.html">Ta kontakt</a>
+  </div>
+</header>
+<main id="innhold">
+<section class="sidehode">
+  <p class="merkelapp">Tønsberg</p>
+  <h1>Slik jobber vi</h1>
+  <p class="sidehode__ingress">Slik ser det ut når vi er i gang — bytt gjerne bildene med deres egne.</p>
+</section>
+<section class="seksjon">
+  <p class="innledning">Svane Kjøkkenet Tønsberg holder til i Tønsberg og tar oppdrag innen kjøkken, bad, garderobe og oppbevaring, designbesøk hjemme hos deg, møte i butikken i tønsberg og prosjekt og bedrift. </p>
+  <div class="rutenett rutenett--3"><article class="kort">
+      
+      <span class="kort__nr">01</span>
+      <h3>Kjøkken</h3>
+      <p>Ikke bare et kjøkken, men et Svane – kjøkken tegnet av arkitekter, der form, funksjon og estetikk passer perfekt sammen, fra start til slutt.</p>
+      <a class="tekstlenke" href="kontakt.html">Be om tilbud →</a>
+    </article><article class="kort">
+      
+      <span class="kort__nr">02</span>
+      <h3>Bad</h3>
+      <p>Svane Kjøkkenet tilbyr også løsninger for bad, med gjennomtenkte løsninger, materialer og kvalitet som holder i det lange løp.</p>
+      <a class="tekstlenke" href="kontakt.html">Be om tilbud →</a>
+    </article><article class="kort">
+      
+      <span class="kort__nr">03</span>
+      <h3>Garderobe og oppbevaring</h3>
+      <p>Spesialtilpassede løsninger for garderobe og oppbevaring, tilpasset rommet ditt og hverdagen din.</p>
+      <a class="tekstlenke" href="kontakt.html">Be om tilbud →</a>
+    </article></div>
+       <p class="seksjon__mer">Hvert oppdrag starter med en samtale om hva som skal gjøres, hva det koster og når det skjer. Ta kontakt, så går vi gjennom ditt prosjekt.</p>
+</section>
+<section class="cta">
+  <h2>Vil du se noe lignende?</h2>
+  <p>Fortell hva du trenger, så viser vi relevante prosjekter.</p>
+  <a class="knapp" href="kontakt.html">Ta kontakt</a>
+</section>
+</main>
+<footer class="bunn">
+  <div class="bunn__indre">
+    <div>
+      <p class="bunn__navn">Svane Kjøkkenet Tønsberg</p>
+      <p class="bunn__tekst">Tønsberg · 33 31 91 30 · post@svanetonsberg.no</p>
+    </div>
+    <nav class="bunn__meny"><a href="index.html">Forside</a><a href="tjenester.html">Tjenester</a><a href="prosjekter.html">Prosjekter</a><a href="panel.html">Panel</a><a href="om-oss.html">Om oss</a><a href="kontakt.html">Kontakt</a></nav>
+    <p class="bunn__krav">© 2026 Svane Kjøkkenet Tønsberg</p>
+  </div>
+</footer>
+<script>
+  (function () {
+    var seksjoner = document.querySelectorAll('main .seksjon, main .drom, main .cta');
+    if (!('IntersectionObserver' in window)) { return; }
+    var io = new IntersectionObserver(function (oppf) {
+      oppf.forEach(function (o) { if (o.isIntersecting) { o.target.classList.add('vis'); io.unobserve(o.target); } });
+    }, { rootMargin: '-60px 0px' });
+    seksjoner.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+  })();
+</script>
+</body>
+</html>
