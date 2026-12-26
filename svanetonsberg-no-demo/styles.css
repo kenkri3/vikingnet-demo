@@ -196,3 +196,12 @@ p{margin:0 0 1em}
 .bunn__meny a{text-decoration:none}
 .bunn__meny a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:no-preference){.kort,.galleri__bilde,.tjeneste{transition:transform .2s ease}.kort:hover,.galleri__bilde:hover{transform:translateY(-2px)}}
+
+/* Mobilfiks 26.12.2026 (Natsu): langt H1-ord sprengte bredden på telefon.
+   Ingen horisontal overflyt på noen skjermtype. */
+html,body{overflow-x:clip}
+.helt__tekst h1,.helt h1{overflow-wrap:break-word}
+@media (max-width:480px){
+  .helt__tekst h1,.helt h1{font-size:2.05rem;line-height:1.02}
+  .helt__ingress{font-size:1.02rem}
+}

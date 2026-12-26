@@ -1,7 +1,7 @@
 :root{
-  --bak:#100d0b;--blekk:#f6f2ef;--aksent:#96806b;
-  --dempet:color-mix(in srgb, #f6f2ef 58%, #100d0b);
-  --kant:color-mix(in srgb, #f6f2ef 15%, #100d0b);
+  --bak:#f8f6f5;--blekk:#271f17;--aksent:#8a6f52;
+  --dempet:color-mix(in srgb, #271f17 58%, #f8f6f5);
+  --kant:color-mix(in srgb, #271f17 15%, #f8f6f5);
   --max:1180px;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
