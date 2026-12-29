@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>AWS Bygg og Bolig AS — Snekker og byggmester på Nøtterøy | Demo</title>
+<meta name="description" content="Demo-nettside for AWS Bygg og Bolig AS, Nøtterøy. Nybygg, tilbygg, rehabilitering og snekkerarbeid i Færder og Tønsberg.">
+<style>
+  :root{
+    --wood:#b4713a; --wood-dark:#8f5527; --ink:#1d1a16; --ink2:#2a251f;
+    --cream:#faf6f0; --sand:#f0e7da; --line:#e3d8c8; --muted:#6f6455;
+    --radius:16px; --shadow:0 18px 40px rgba(29,26,22,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  img{max-width:100%}
+  .demo-badge{position:fixed;top:14px;left:14px;z-index:200;background:#c0392b;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;padding:7px 12px;border-radius:999px;box-shadow:var(--shadow)}
+  header{position:sticky;top:0;z-index:100;background:rgba(250,246,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .logo-mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--wood),var(--wood-dark));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;letter-spacing:.03em}
+  .logo-text{line-height:1.15}
+  .logo-text strong{display:block;font-size:17px}
+  .logo-text span{font-size:12px;color:var(--muted)}
+  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+  .nav-links a:hover{color:var(--wood-dark)}
+  .btn{display:inline-block;background:var(--wood);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;border:none;cursor:pointer;font-size:15px;transition:.2s}
+  .btn:hover{background:var(--wood-dark)}
+  .btn.dark{background:var(--ink)}
+  .btn.dark:hover{background:#000}
+  .btn.light{background:#fff;color:var(--ink)}
+  @media(max-width:760px){.nav-links a{display:none}}
+  .hero{background:linear-gradient(120deg,#241c14 0%,#3a2a1a 55%,#5a3d22 100%);color:#fff;padding:84px 20px 76px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(180,113,58,.5),transparent 70%)}
+  .hero-inner{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+  .hero .kicker{color:#e8b07d;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:14px}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;max-width:720px;margin-bottom:18px}
+  .hero p{max-width:600px;font-size:18px;color:#f3e9dc;margin-bottom:28px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-points{display:flex;gap:26px;flex-wrap:wrap;margin-top:38px;font-size:14px;color:#e9dcc9}
+  .hero-points span::before{content:"✓ ";color:#e8b07d;font-weight:800}
+  section{padding:72px 20px}
+  .wrap{max-width:1120px;margin:0 auto}
+  .sec-head{max-width:640px;margin-bottom:36px}
+  .sec-head .kicker{color:var(--wood-dark);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:10px}
+  .sec-head h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin-bottom:10px}
+  .sec-head p{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 4px 14px rgba(29,26,22,.05)}
+  .card .icon{width:48px;height:48px;border-radius:12px;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .band{background:var(--ink);color:#fff}
+  .band .sec-head p{color:#cfc4b2}
+  .band .sec-head .kicker{color:#e8b07d}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:step}
+  .step{border:1px solid #3d362c;border-radius:var(--radius);padding:24px;background:var(--ink2)}
+  .step .num{width:36px;height:36px;border-radius:50%;background:var(--wood);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .step h3{font-size:17px;margin-bottom:6px}
+  .step p{color:#cfc4b2;font-size:15px}
+  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+  @media(max-width:820px){.about{grid-template-columns:1fr}}
+  .about-box{background:linear-gradient(140deg,var(--sand),#e7d9c3);border-radius:var(--radius);padding:32px}
+  .about-box h3{margin-bottom:10px}
+  .about-box ul{list-style:none}
+  .about-box li{padding:7px 0;border-bottom:1px dashed var(--line)}
+  .about-box li:last-child{border-bottom:none}
+  .about-box li::before{content:"▸ ";color:var(--wood-dark);font-weight:800}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+  .contact-info{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .contact-info h3{margin-bottom:14px}
+  .contact-info p{margin-bottom:10px;color:var(--muted)}
+  .contact-info strong{color:var(--ink)}
+  .contact-info a{color:var(--wood-dark);font-weight:700;text-decoration:none}
+  form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:14px}
+  form label{font-size:14px;font-weight:600}
+  form input,form select,form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--cream)}
+  form textarea{min-height:110px;resize:vertical}
+  .form-note{font-size:13px;color:var(--muted)}
+  .form-ok{display:none;background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;padding:14px;border-radius:10px;font-weight:600}
+  footer{background:var(--ink);color:#cfc4b2;padding:44px 20px 90px}
+  .foot{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer strong{color:#fff}
+  footer a{color:#e8b07d;text-decoration:none}
+  .foot small{display:block;margin-top:14px;color:#8d8172}
+  /* Chat-demo */
+  .chat-fab{position:fixed;right:20px;bottom:20px;z-index:300;background:var(--wood);color:#fff;border:none;border-radius:999px;padding:14px 20px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
+  .chat-fab:hover{background:var(--wood-dark)}
+  .chat-window{position:fixed;right:20px;bottom:84px;z-index:300;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);display:none;flex-direction:column;overflow:hidden}
+  .chat-window.open{display:flex}
+  .chat-head{background:var(--ink);color:#fff;padding:16px 18px}
+  .chat-head strong{display:block;font-size:16px}
+  .chat-head span{font-size:13px;color:#cfc4b2}
+  .chat-body{padding:16px;display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto;background:var(--cream)}
+  .msg{padding:10px 14px;border-radius:14px;font-size:14px;max-width:88%}
+  .msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+  .msg.user{background:var(--wood);color:#fff;align-self:flex-end}
+  .chat-chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px;background:var(--cream)}
+  .chip{border:1px solid var(--wood);color:var(--wood-dark);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  .chip:hover{background:var(--sand)}
+  .chat-input{display:flex;border-top:1px solid var(--line)}
+  .chat-input input{flex:1;border:none;padding:13px 14px;font:inherit}
+  .chat-input input:focus{outline:none}
+  .chat-input button{background:var(--wood);color:#fff;border:none;padding:0 18px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="demo-badge">DEMO — KUN FOR INTERN TEST</div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#">
+      <span class="logo-mark">AWS</span>
+      <span class="logo-text"><strong>AWS Bygg og Bolig AS</strong><span>Snekker · Nøtterøy / Færder</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#tjenester">Tjenester</a>
+      <a href="#slik">Slik jobber vi</a>
+      <a href="#om">Om oss</a>
+      <a class="btn" href="#kontakt">Be om befaring</a>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Byggmester på Nøtterøy</div>
+    <h1>Vi bygger, bygger om og tar vare på boligen din</h1>
+    <p>AWS Bygg og Bolig AS hjelper boligeiere i Færder og Tønsberg med nybygg, tilbygg, rehabilitering og snekkerarbeid — med én fast kontaktperson fra befaring til ferdig jobb.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#kontakt">Be om gratis befaring</a>
+      <a class="btn light" href="tel:+4799299911">Ring 99 29 99 11</a>
+    </div>
+    <div class="hero-points">
+      <span>Lokal bedrift på Nøtterøy</span>
+      <span>Fast pris før vi starter</span>
+      <span>Svar innen én virkedag</span>
+    </div>
+  </div>
+</div>
+
+<section id="tjenester">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Tjenester</div>
+      <h2>Dette kan vi hjelpe deg med</h2>
+      <p>Fra den lille reparasjonen til det store tilbygget. Usikker på hva jobben krever? Start med en befaring — så får du et konkret svar og en fast pris.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="icon">🏠</div><h3>Nybygg og tilbygg</h3><p>Garage, anneks, ekstra soverom eller en helt ny etasje. Vi tar byggingen fra grunnmur til nøkkelferdig.</p></div>
+      <div class="card"><div class="icon">🔨</div><h3>Rehabilitering</h3><p>Fasade, tak, vinduer og etterisolering. Vi gir eldre boliger nytt liv — og lavere strømregning.</p></div>
+      <div class="card"><div class="icon">🛁</div><h3>Bad og våtrom</h3><p>Totalrenovering av bad med godkjente våtromsløsninger og dokumentasjon du kan vise ved salg.</p></div>
+      <div class="card"><div class="icon">🪟</div><h3>Vinduer og dører</h3><p>Utskifting som tetter trekk, demper støy og løfter uttrykket på hele huset.</p></div>
+      <div class="card"><div class="icon">🌤️</div><h3>Terrasse og uteplass</h3><p>Terrasser, plattinger og levegger bygget for vestfoldvær — og for å vare i mange år.</p></div>
+      <div class="card"><div class="icon">🧰</div><h3>Snekker og reparasjon</h3><p>Småjobbene som aldri blir gjort: lister, gulv, kjøkkenmontering og reparasjoner etter skade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="slik">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Slik jobber vi</div>
+      <h2>Fra første telefon til ferdig jobb — i fire steg</h2>
+      <p>Ingen overraskelser underveis. Du vet alltid hva som skjer, hva det koster og når vi er ferdige.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Befaring</h3><p>Vi kommer hjem til deg, ser på jobben og snakker gjennom ønsker og muligheter. Helt uforpliktende.</p></div>
+      <div class="step"><div class="num">2</div><h3>Fast tilbud</h3><p>Du får et skriftlig tilbud med fast pris og tidsplan. Ingen tillegg uten at du har godkjent dem først.</p></div>
+      <div class="step"><div class="num">3</div><h3>Bygging</h3><p>Vi stiller til avtalt tid, holder det ryddig underveis og oppdaterer deg jevnlig om fremdriften.</p></div>
+      <div class="step"><div class="num">4</div><h3>Overlevering</h3><p>Vi går gjennom jobben sammen, rydder etter oss og leverer dokumentasjon på alt som er gjort.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="om">
+  <div class="wrap about">
+    <div>
+      <div class="sec-head" style="margin-bottom:16px">
+        <div class="kicker">Om oss</div>
+        <h2>Lokal snekkerbedrift med adresse på Nøtterøy</h2>
+      </div>
+      <p style="color:var(--muted)">AWS Bygg og Bolig AS holder til i Åkerveien 11 på Nøtterøy og tar oppdrag i hele Færder og Tønsberg-området. Vi er en liten, lokal bedrift — det betyr at du snakker med folkene som faktisk gjør jobben, og at ryktet vårt i nærmiljøet er det viktigste vi har.</p>
+      <p style="color:var(--muted);margin-top:12px">Daglig leder er Arild Wold Strand. Ring eller send en melding, så tar vi en prat om prosjektet ditt.</p>
+    </div>
+    <div class="about-box">
+      <h3>Kort om oss</h3>
+      <ul>
+        <li>Adresse: Åkerveien 11, 3120 Nøtterøy</li>
+        <li>Telefon: 99 29 99 11</li>
+        <li>E-post: post@aws-bygg.no</li>
+        <li>Org.nr.: 942 810 792</li>
+        <li>Område: Færder, Tønsberg og omegn</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Kontakt</div>
+      <h2>Be om befaring eller et uforpliktende tilbud</h2>
+      <p>Fortell kort hva du planlegger, så svarer vi innen én virkedag med forslag til neste steg.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Kontaktinformasjon</h3>
+        <p><strong>Telefon:</strong> <a href="tel:+4799299911">99 29 99 11</a></p>
+        <p><strong>E-post:</strong> <a href="mailto:post@aws-bygg.no">post@aws-bygg.no</a></p>
+        <p><strong>Adresse:</strong> Åkerveien 11, 3120 Nøtterøy</p>
+        <p><strong>Kontaktperson:</strong> Arild Wold Strand</p>
+        <p style="margin-top:16px">Foretrekker du å prate først? Assistenten nede til høyre svarer på vanlige spørsmål hele døgnet — og gir oss beskjed med en gang hvis du vil bli kontaktet.</p>
+      </div>
+      <form id="leadForm">
+        <div><label for="navn">Navn</label><input id="navn" required placeholder="Ditt navn"></div>
+        <div><label for="tlf">Telefon</label><input id="tlf" type="tel" required placeholder="Mobilnummer"></div>
+        <div><label for="type">Hva gjelder det?</label>
+          <select id="type">
+            <option>Nybygg / tilbygg</option><option>Rehabilitering</option>
+            <option>Bad / våtrom</option><option>Vinduer og dører</option>
+            <option>Terrasse / uteplass</option><option>Snekker / reparasjon</option><option>Annet</option>
+          </select></div>
+        <div><label for="melding">Melding</label><textarea id="melding" placeholder="Beskriv kort hva du ønsker å få gjort …"></textarea></div>
+        <button class="btn dark" type="submit">Send forespørsel</button>
+        <div class="form-ok" id="formOk">Takk! Forespørselen er registrert (demo) — i en ekte løsning hadde AWS fått den på e-post med en gang.</div>
+        <p class="form-note">Demo-skjema: ingenting sendes noe sted når du trykker send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <strong>AWS Bygg og Bolig AS</strong><br>
+      Åkerveien 11, 3120 Nøtterøy · Org.nr. 942 810 792<br>
+      <a href="tel:+4799299911">99 29 99 11</a> · <a href="mailto:post@aws-bygg.no">post@aws-bygg.no</a>
+      <small>Dette er en demo laget av VikingNet / AI Program for intern testing. Ikke kundens offisielle nettside.</small>
+    </div>
+    <div>
+      <strong>Snarveier</strong><br>
+      <a href="#tjenester">Tjenester</a><br>
+      <a href="#kontakt">Be om befaring</a><br>
+      <a href="https://opplevtonsberg.no/sted/aws-bygg-bolig-as">Se oss på Opplev Tønsberg</a>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-fab" id="chatFab">💬 Snakk med oss</button>
+<div class="chat-window" id="chatWindow" aria-live="polite">
+  <div class="chat-head"><strong>AWS-assistenten</strong><span>Demo · Svarer vanligvis med en gang</span></div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">Hei! Jeg er den digitale assistenten til AWS Bygg og Bolig (demo). Jeg kan svare på spørsmål om tjenester, priser på befaring og hvordan du bestiller — eller ta imot beskjeden din og gi Arild beskjed. Hva kan jeg hjelpe med?</div>
+  </div>
+  <div class="chat-chips">
+    <button class="chip" data-q="Hva koster en befaring?">Hva koster befaring?</button>
+    <button class="chip" data-q="Jeg vil ha tilbygg">Tilbygg</button>
+    <button class="chip" data-q="Hvor holder dere til?">Hvor holder dere til?</button>
+  </div>
+  <div class="chat-input">
+    <input id="chatText" placeholder="Skriv en melding …" autocomplete="off">
+    <button id="chatSend">Send</button>
+  </div>
+</div>
+
+<script>
+  const fab=document.getElementById('chatFab'), win=document.getElementById('chatWindow'),
+        body=document.getElementById('chatBody'), text=document.getElementById('chatText');
+  fab.addEventListener('click',()=>{win.classList.toggle('open'); if(win.classList.contains('open')) text.focus();});
+  function addMsg(cls,txt){const d=document.createElement('div');d.className='msg '+cls;d.textContent=txt;body.appendChild(d);body.scrollTop=body.scrollHeight;}
+  function answer(q){
+    const s=q.toLowerCase();
+    if(s.includes('befaring')||s.includes('pris')||s.includes('koster'))
+      return 'Befaring er gratis og helt uforpliktende. Vi kommer hjem til deg, ser på jobben og gir deg et skriftlig tilbud med fast pris før noe arbeid starter. Vil du at jeg tar imot navn og nummer, så ringer Arild deg for å avtale tid?';
+    if(s.includes('tilbygg')||s.includes('nybygg')||s.includes('garasje')||s.includes('anneks'))
+      return 'Tilbygg og nybygg er noe av det vi gjør mest av — fra garasje og anneks til ekstra soverom. Første steg er en gratis befaring der vi ser på tomt, tegninger og ønsker. Skal jeg registrere en forespørsel til deg?';
+    if(s.includes('bad')||s.includes('våtrom'))
+      return 'Vi totalrenoverer bad med godkjente våtromsløsninger og full dokumentasjon. Prisen avhenger av størrelse og standard — på befaringen får du en fast pris. Vil du bestille befaring?';
+    if(s.includes('hvor')||s.includes('adresse')||s.includes('til'))
+      return 'Vi holder til i Åkerveien 11 på Nøtterøy og tar oppdrag i hele Færder og Tønsberg-området. Telefonen vår er 99 29 99 11.';
+    if(s.includes('telefon')||s.includes('ring')||s.includes('kontakt'))
+      return 'Du når oss på 99 29 99 11 eller post@aws-bygg.no. Vil du heller bli oppringt, kan du legge igjen nummeret ditt her, så gir jeg beskjed videre med en gang.';
+    if(s.includes('terrasse')||s.includes('ute'))
+      return 'Terrasser og uteplasser bygger vi for vestfoldvær — riktig fundamentering og materialer som varer. Befaringen er gratis, og da måler vi opp og gir fast pris.';
+    return 'Det kan jeg ta videre til Arild. Kort fortalt: vi gjør nybygg, tilbygg, rehabilitering, bad, vinduer/dører og terrasser i Færder og Tønsberg — og befaring er alltid gratis. Vil du legge igjen navn og telefon, så blir du kontaktet innen én virkedag? (Demo: ingenting sendes videre.)';
+  }
+  function send(q){
+    const v=(q||text.value).trim(); if(!v) return;
+    addMsg('user',v); text.value='';
+    setTimeout(()=>addMsg('bot',answer(v)),450);
+  }
+  document.getElementById('chatSend').addEventListener('click',()=>send());
+  text.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>send(c.dataset.q)));
+  document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formOk').style.display='block';});
+</script>
+</body>
+</html>
