@@ -74,6 +74,63 @@ table.sheet td.num{font-weight:700;white-space:nowrap}
 .presets button:hover{border-color:var(--accent);color:var(--accent-dark)}
 footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 16px 30px;max-width:760px;margin:0 auto}
 .saved{font-size:.8rem;color:var(--sage);min-height:1.1em}
+
+.gauge-toggle{display:none}
+.photo-preview{display:none;max-width:100%;border-radius:12px;margin-top:10px}
+.photo-preview.show{display:block}
+.refimg{max-width:180px;border-radius:10px;display:block;margin:8px 0}
+.sheet-close{display:none}
+@media(max-width:640px){
+  header.hero{padding:14px 12px 10px}
+  header.hero .yarn{font-size:1.3rem;margin-bottom:2px}
+  header.hero h1{font-size:1.35rem}
+  header.hero p{display:none}
+  .wrap{padding:10px 10px 96px}
+  .gauge-bar{padding:12px;margin-bottom:10px}
+  .gauge-bar h2{font-size:.98rem}
+  .gauge-bar .hint,.gauge-bar .saved{display:none}
+  .gauge-toggle{display:block;width:100%;margin-top:8px;padding:10px;border:1.5px solid var(--line);background:var(--soft);border-radius:10px;font-weight:700;font-size:.92rem;min-height:44px;cursor:pointer}
+  .gauge-bar.collapsed .gauge-fields{display:none}
+  .grid.c3,.grid.c4{grid-template-columns:1fr 1fr}
+  .grid{gap:9px}
+  .field label{font-size:.76rem}
+  .field .unit{display:none}
+  .field input,.field select{padding:8px 10px;font-size:.95rem}
+  .card{padding:13px;margin-bottom:10px}
+  .card h2{font-size:1.08rem}
+  .card .lead{font-size:.86rem;margin-bottom:10px}
+  .presets button{padding:6px 10px;font-size:.8rem;min-height:36px}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;top:auto;background:#fff;border-top:1px solid var(--line);padding:8px 8px min(env(safe-area-inset-bottom),16px);z-index:60;box-shadow:0 -2px 12px rgba(80,55,30,.10)}
+  nav.tabs button{padding:8px 12px;font-size:.86rem;min-height:40px}
+  .pattern.sheet{position:fixed;inset:0;z-index:80;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fffdf7;margin:0;border:none;border-radius:0;padding:14px 14px 40px}
+  .pattern.sheet .sheet-close{display:block;position:sticky;top:0;width:100%;margin-bottom:10px;background:var(--accent);color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;font-size:1rem;min-height:48px;cursor:pointer;z-index:2}
+  .card .lead{display:none}
+  .presets{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .presets button{flex:0 0 auto}
+  .btnrow{grid-template-columns:1.35fr 1fr}
+  .btn{font-size:.9rem;padding:12px 8px}
+  .pattern.show:not(.sheet){display:none}
+  header.hero{padding:10px 12px 8px}
+  .gauge-bar h2{font-size:.92rem}
+  .card h2{font-size:.98rem}
+  .wrap{padding-bottom:64px}
+  footer{display:none}
+  #panel-bilde .note{display:none}
+  #panel-bilde h3{display:none}
+  .photo-preview{max-height:180px;object-fit:cover;width:100%}
+  .kpi b{font-size:1.15rem}
+  table.sheet{font-size:.86rem}
+}
+@media(max-width:640px) and (max-height:800px){
+  header.hero{padding:6px 10px}
+  header.hero .yarn{display:none}
+  header.hero h1{font-size:1.1rem;margin:0}
+  .field label{font-size:.72rem}
+  .field input,.field select{padding:7px 9px}
+  .gauge-bar{padding:10px}
+  .card{padding:11px}
+  .btn{min-height:44px}
+}
 @media print{
   header.hero,nav.tabs,.no-print,.gauge-bar{display:none!important}
   body{background:#fff}
@@ -95,8 +152,10 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 16px 3
 
   <!-- FELLES STRIKKEFASTHET -->
   <div class="gauge-bar" id="gaugeBar">
-    <h2>1. Strikkefastheten din (gjelder alle kalkulatorene)</h2>
+    <h2>1. Strikkefasthet — gjelder alle</h2>
     <p class="hint">Strikk en prøvelapp på minst 15 × 15 cm, vask og blokk den slik du vil behandle det ferdige plagget, og tell masker og pinner midt i lappen. Dette er det viktigste tallet i hele oppskriften — er strikkefastheten feil, blir plagget feil størrelse uansett hvor pent du strikker.</p>
+    <button type="button" class="gauge-toggle no-print" id="gaugeToggle" aria-expanded="true">Vis / skjul strikkefasthet</button>
+    <div class="gauge-fields">
     <div class="grid c4">
       <div class="field"><label for="gSts">Masker per 10 cm</label><input type="number" id="gSts" value="22" min="5" max="50" step="0.5" inputmode="decimal"><div class="unit">F.eks. 22 m = vanlig garn på pinne 4</div></div>
       <div class="field"><label for="gRows">Pinner/omganger per 10 cm</label><input type="number" id="gRows" value="30" min="5" max="60" step="0.5" inputmode="decimal"><div class="unit">Tell i høyden på prøvelappen</div></div>
@@ -109,6 +168,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 16px 3
       <div class="field"><label for="gProject">Prosjektnavn</label><input type="text" id="gProject" value="Mitt strikkeprosjekt" maxlength="60"></div>
     </div>
     <p class="saved" id="saveMsg">Alt du fyller inn lagres automatisk på denne enheten.</p>
+    </div>
   </div>
 
   <nav class="tabs no-print" role="tablist" aria-label="Kalkulatorer">
@@ -117,6 +177,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 16px 3
     <button data-tab="sokker">🧦 Sokker</button>
     <button data-tab="votter">🧤 Votter</button>
     <button data-tab="rektangel">🧣 Skjerf, sjal &amp; teppe</button>
+    <button data-tab="bilde">📷 Fra bilde</button>
     <button data-tab="omregner">🔄 Omregner</button>
     <button data-tab="hjelp">📖 Mål &amp; hjelp</button>
   </nav>
@@ -124,7 +185,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 16px 3
   <!-- ============ RAGLAN ============ -->
   <section class="panel active" id="panel-raglan">
     <div class="card">
-      <h2>Genser med raglan — strikket ovenfra og ned</h2>
+      <h2>Genser (raglan) — ovenfra og ned</h2>
       <p class="lead">Den enkleste genseren å tilpasse: du strikker hals, bærestykke, bol og ermer i ett, og kan prøve genseren på underveis. Fyll inn ferdige mål på genseren (ikke kroppsmål) — legg til 5–10 cm bevegelsesvidde over brystet for en vanlig passform.</p>
       <div class="presets no-print" aria-label="Størrelsesforslag">
         <button data-preset="raglan-barn4">Barn 4 år</button>
@@ -136,11 +197,11 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 16px 3
       </div>
       <div class="grid c3">
         <div class="field"><label for="rChest">Ferdig brystvidde (cm)</label><input type="number" id="rChest" value="100" min="40" max="180" step="1" inputmode="decimal"><div class="unit">Mål rundt det bredeste punktet + ønsket vidde</div></div>
-        <div class="field"><label for="rNeck">Halsåpningens omkrets (cm)</label><input type="number" id="rNeck" value="42" min="20" max="70" step="1" inputmode="decimal"><div class="unit">Rund hals: barn 30–36, dame 38–44, herre 42–48</div></div>
-        <div class="field"><label for="rArmTop">Ferdig overarmsvidde (cm)</label><input type="number" id="rArmTop" value="36" min="15" max="70" step="1" inputmode="decimal"><div class="unit">Ermets vidde øverst, etter deling</div></div>
-        <div class="field"><label for="rWrist">Ferdig håndleddsvidde (cm)</label><input type="number" id="rWrist" value="20" min="10" max="40" step="1" inputmode="decimal"></div>
-        <div class="field"><label for="rBodyLen">Bollengde fra under ermet (cm)</label><input type="number" id="rBodyLen" value="42" min="15" max="90" step="1" inputmode="decimal"><div class="unit">Utenom vrangbord nederst</div></div>
-        <div class="field"><label for="rSleeveLen">Ermelengde fra under ermet (cm)</label><input type="number" id="rSleeveLen" value="46" min="15" max="80" step="1" inputmode="decimal"><div class="unit">Utenom mansjett</div></div>
+        <div class="field"><label for="rNeck">Halsåpning (cm)</label><input type="number" id="rNeck" value="42" min="20" max="70" step="1" inputmode="decimal"><div class="unit">Rund hals: barn 30–36, dame 38–44, herre 42–48</div></div>
+        <div class="field"><label for="rArmTop">Overarmsvidde (cm)</label><input type="number" id="rArmTop" value="36" min="15" max="70" step="1" inputmode="decimal"><div class="unit">Ermets vidde øverst, etter deling</div></div>
+        <div class="field"><label for="rWrist">Håndleddsvidde (cm)</label><input type="number" id="rWrist" value="20" min="10" max="40" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="rBodyLen">Bollengde u/erme (cm)</label><input type="number" id="rBodyLen" value="42" min="15" max="90" step="1" inputmode="decimal"><div class="unit">Utenom vrangbord nederst</div></div>
+        <div class="field"><label for="rSleeveLen">Ermelengde u/erme (cm)</label><input type="number" id="rSleeveLen" value="46" min="15" max="80" step="1" inputmode="decimal"><div class="unit">Utenom mansjett</div></div>
         <div class="field"><label for="rUnderarm">Masker under ermet (cm)</label><input type="number" id="rUnderarm" value="3" min="0" max="8" step="0.5" inputmode="decimal"><div class="unit">Nye masker som legges opp ved deling</div></div>
         <div class="field"><label for="rRibBody">Vrangbord bol + hals (cm)</label><input type="number" id="rRibBody" value="5" min="0" max="15" step="0.5" inputmode="decimal"></div>
         <div class="field"><label for="rRibSleeve">Mansjett på erme (cm)</label><input type="number" id="rRibSleeve" value="5" min="0" max="15" step="0.5" inputmode="decimal"></div>
@@ -212,6 +273,55 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 16px 3
     </div>
   </section>
 
+  <!-- ============ FRA BILDE ============ -->
+  <section class="panel" id="panel-bilde">
+    <div class="card">
+      <h2>Lag oppskrift fra et bilde</h2>
+      <p class="lead">Sett inn et bilde av plagget du vil strikke — eller av prøvelappen din — velg størrelse og garn, så regner kalkulatoren ut oppskriften for deg. Bildet blir bare på denne enheten; det lastes ikke opp noe sted.</p>
+      <div class="field" style="margin-bottom:12px"><label for="pMode">Hva har du bilde av?</label>
+        <select id="pMode"><option value="A">Et plagg jeg vil strikke</option><option value="B">Prøvelappen min</option></select></div>
+      <div id="photoModeA">
+      <h3>Bilde av et plagg du vil strikke</h3>
+      <div class="field"><label for="pFile">Velg bilde av plagget</label><input type="file" id="pFile" accept="image/*"></div>
+      <img class="photo-preview" id="pPreview" alt="Bilde av plagget du vil strikke">
+      <div class="grid c3" style="margin-top:12px">
+        <div class="field"><label for="pType">Plaggtype</label>
+          <select id="pType">
+            <option value="raglan">Genser (raglan)</option>
+            <option value="lue">Lue</option>
+            <option value="sokker">Sokker</option>
+            <option value="votter">Votter</option>
+            <option value="rektangel">Skjerf / sjal / teppe</option>
+          </select></div>
+        <div class="field"><label for="pSize">Størrelse</label><select id="pSize"></select></div>
+        <div class="field"><label for="pYarn">Garntykkelse</label>
+          <select id="pYarn">
+            <option value="egen">Bruk strikkefastheten min (øverst)</option>
+            <option value="28,36">Tynt garn — 28 m / 10 cm (fingering)</option>
+            <option value="22,30" selected>Middels garn — 22 m / 10 cm (DK)</option>
+            <option value="18,24">Grovt garn — 18 m / 10 cm (worsted)</option>
+            <option value="14,18">Tjukt garn — 14 m / 10 cm (bulky)</option>
+            <option value="10,13">Ekstra tjukt — 10 m / 10 cm</option>
+          </select></div>
+      </div>
+      <div class="btnrow no-print"><button class="btn" id="pMake">Lag oppskriften fra bildet</button></div>
+      <div class="note">Kalkulatoren fyller inn standardmålene for størrelsen du velger og garnfastheten du velger — og lager hele oppskriften. Vil du finjustere (f.eks. lengre bol), gjør du det i kalkulatoren etterpå; bildet ditt følger med øverst i oppskriften som referanse.</div>
+      </div>
+      <div id="photoModeB" style="display:none">
+      <h3>Bilde av prøvelappen — regn ut strikkefastheten</h3>
+      <div class="field"><label for="pSwatchFile">Velg bilde av prøvelappen</label><input type="file" id="pSwatchFile" accept="image/*"></div>
+      <img class="photo-preview" id="pSwatchPreview" alt="Bilde av prøvelappen">
+      <div class="grid c3" style="margin-top:12px">
+        <div class="field"><label for="pSwCount">Masker du teller på bildet</label><input type="number" id="pSwCount" value="22" min="1" step="1" inputmode="numeric"><div class="unit">Tell V-ene over spennet du måler</div></div>
+        <div class="field"><label for="pSwCm">Spennet i virkeligheten (cm)</label><input type="number" id="pSwCm" value="10" min="1" step="0.5" inputmode="decimal"><div class="unit">Mål det samme spennet på selve lappen</div></div>
+        <div class="field"><label for="pSwRows">Pinner i samme høyde</label><input type="number" id="pSwRows" value="30" min="0" step="1" inputmode="numeric"><div class="unit">Valgfritt — 0 = behold nåværende</div></div>
+      </div>
+      <div class="btnrow no-print"><button class="btn secondary" id="pSwatchBtn">Bruk dette som strikkefasthet</button></div>
+      <p class="saved" id="pSwatchMsg"></p>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ OMREGNER ============ -->
   <section class="panel" id="panel-omregner">
     <div class="card">
@@ -278,6 +388,8 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 16px 3
 </footer>
 <script>
 "use strict";
+if("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
 const $ = id => document.getElementById(id);
 const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? 0 : v; };
 const rnd = (x, mult) => Math.max(mult, Math.round(x / mult) * mult);
@@ -303,7 +415,20 @@ function header(title){
   return `<h3>📋 ${title} — ${$("gProject").value || "Mitt strikkeprosjekt"}</h3>
   <p>Strikkefasthet: <b>${fmt(num("gSts"))} m × ${fmt(num("gRows"))} p = 10 × 10 cm</b> glattstrikk, målt etter vask/blokking. Strikk hele plagget med samme fasthet, og sjekk underveis at 10 cm fortsatt stemmer.</p>`;
 }
-function show(id, html){ const el = $(id); el.innerHTML = html; el.classList.add("show"); if(el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"nearest"}); }
+let refImgData = "";
+let sheetOK = false;
+function show(id, html){
+  const el = $(id);
+  if(refImgData) html = html.replace("</h3>", '</h3><img class="refimg" src="' + refImgData + '" alt="Referansebilde for prosjektet">');
+  el.innerHTML = '<button type="button" class="sheet-close">✕ Lukk oppskriften</button>' + html;
+  el.classList.add("show");
+  el.querySelector(".sheet-close").addEventListener("click", () => { el.classList.remove("sheet"); document.body.style.overflow = ""; });
+  if(window.innerWidth <= 640 && sheetOK){
+    el.classList.add("sheet"); el.scrollTop = 0; document.body.style.overflow = "hidden";
+  }
+  sheetOK = false;
+  // Bevisst ingen auto-scroll: brukeren skal alltid bli værende øverst.
+}
 
 /* ---------- RAGLAN ---------- */
 function calcRaglan(){
@@ -568,14 +693,14 @@ function calcOmregner(){
 
 /* ---------- KNAPPER, FANER, FORHÅNDSVALG, LAGRING ---------- */
 const calcs = { raglan: calcRaglan, lue: calcLue, sokker: calcSokker, votter: calcVotter, rektangel: calcRektangel, omregner: calcOmregner };
-document.querySelectorAll("[data-calc]").forEach(b => b.addEventListener("click", () => calcs[b.dataset.calc]()));
+document.querySelectorAll("[data-calc]").forEach(b => b.addEventListener("click", () => { sheetOK = true; calcs[b.dataset.calc](); }));
 document.querySelectorAll("[data-print]").forEach(b => b.addEventListener("click", () => window.print()));
 document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("nav.tabs button").forEach(x => x.classList.remove("active"));
   document.querySelectorAll("section.panel").forEach(x => x.classList.remove("active"));
   b.classList.add("active");
   $("panel-" + b.dataset.tab).classList.add("active");
-  window.scrollTo({top: $("gaugeBar").offsetTop, behavior:"smooth"});
+  window.scrollTo(0, 0);
 }));
 
 const presets = {
@@ -589,7 +714,7 @@ const presets = {
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
   const p = presets[b.dataset.preset]; if(!p) return;
   Object.entries(p).forEach(([k,v]) => { $(k).value = v; });
-  saveAll(); calcRaglan();
+  saveAll(); sheetOK = true; calcRaglan();
 }));
 
 const FIELDS = ["gSts","gRows","gSwatchW","gSwatchWeight","gSkeinWeight","gSkeinMeters","gProject",
@@ -608,8 +733,92 @@ function loadAll(){
   }catch(e){}
 }
 FIELDS.forEach(f => { const el = $(f); if(el) el.addEventListener("input", saveAll); });
-loadAll();
+const gaugeBar = $("gaugeBar"), gaugeToggle = $("gaugeToggle");
+function refreshGaugeToggle(){
+  gaugeToggle.textContent = (gaugeBar.classList.contains("collapsed") ? "▶ Vis strikkefasthet" : "▼ Skjul strikkefasthet") + " — nå: " + fmt(num("gSts")) + " m × " + fmt(num("gRows")) + " p per 10 cm";
+  gaugeToggle.setAttribute("aria-expanded", gaugeBar.classList.contains("collapsed") ? "false" : "true");
+}
+gaugeToggle.addEventListener("click", () => { gaugeBar.classList.toggle("collapsed"); refreshGaugeToggle(); });
+if(window.innerWidth <= 640) gaugeBar.classList.add("collapsed");
+refreshGaugeToggle();
+$("gSts").addEventListener("input", refreshGaugeToggle);
+$("gRows").addEventListener("input", refreshGaugeToggle);
+loadAll(); refreshGaugeToggle();
 $("cMine").textContent = fmt(num("gSts")); $("cMineR").textContent = fmt(num("gRows"));
+/* ---------- FRA BILDE ---------- */
+function readImage(input, imgEl, cb){
+  const f = input.files && input.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { imgEl.src = r.result; imgEl.classList.add("show"); if(cb) cb(r.result); };
+  r.readAsDataURL(f);
+}
+$("pFile").addEventListener("change", () => readImage($("pFile"), $("pPreview"), d => { refImgData = d; }));
+$("pSwatchFile").addEventListener("change", () => readImage($("pSwatchFile"), $("pSwatchPreview"), null));
+
+const sizeSets = {
+  raglan: [["Barn 2 år","raglan-barn2"],["Barn 4 år","raglan-barn4"],["Barn 6 år","raglan-barn6"],["Barn 8 år","raglan-barn8"],["Barn 10 år","raglan-barn10"],["Dame XS","raglan-dameXS"],["Dame S","raglan-dameS"],["Dame M","raglan-dameM"],["Dame L","raglan-dameL"],["Dame XL","raglan-dameXL"],["Herre S","raglan-herreS"],["Herre M","raglan-herreM"],["Herre L","raglan-herreL"],["Herre XL","raglan-herreXL"]],
+  lue: [["Barn 1–3 år (48 cm)","lue-barn"],["Barn 4–8 år (52 cm)","lue-barnstor"],["Dame (56 cm)","lue-dame"],["Herre (59 cm)","lue-herre"]],
+  sokker: [["Barn str. 28 (18 cm)","sok-barn"],["Str. 35 (22,5 cm)","sok-35"],["Str. 38 (24 cm)","sok-38"],["Str. 41 (26 cm)","sok-41"],["Str. 44 (27,5 cm)","sok-44"],["Str. 46 (28,5 cm)","sok-46"]],
+  votter: [["Barn 4–6 år (15 cm)","vot-barn"],["Barn 7–10 år (17 cm)","vot-barnstor"],["Dame (19 cm)","vot-dame"],["Herre (22 cm)","vot-herre"]],
+  rektangel: [["Skjerf 30 × 180 cm","rek-skjerf"],["Sjal 160 × 60 cm","rek-sjal"],["Babyteppe 80 × 100 cm","rek-baby"],["Teppe 120 × 160 cm","rek-teppe"],["Klut 25 × 25 cm","rek-klut"]]
+};
+const sizeValues = {
+  "raglan-barn2":{rChest:56,rNeck:30,rArmTop:22,rWrist:14,rBodyLen:24,rSleeveLen:24,rUnderarm:2,rRibBody:4,rRibSleeve:4},
+  "raglan-barn6":{rChest:66,rNeck:34,rArmTop:25,rWrist:15,rBodyLen:30,rSleeveLen:32,rUnderarm:2.5,rRibBody:4,rRibSleeve:4},
+  "raglan-barn10":{rChest:74,rNeck:36,rArmTop:28,rWrist:17,rBodyLen:36,rSleeveLen:39,rUnderarm:2.5,rRibBody:4,rRibSleeve:4},
+  "raglan-dameXS":{rChest:82,rNeck:40,rArmTop:31,rWrist:18,rBodyLen:38,rSleeveLen:44,rUnderarm:3,rRibBody:5,rRibSleeve:5},
+  "raglan-dameS":{rChest:90,rNeck:41,rArmTop:33,rWrist:19,rBodyLen:40,rSleeveLen:45,rUnderarm:3,rRibBody:5,rRibSleeve:5},
+  "raglan-dameXL":{rChest:118,rNeck:46,rArmTop:41,rWrist:21,rBodyLen:43,rSleeveLen:48,rUnderarm:3.5,rRibBody:5,rRibSleeve:5},
+  "raglan-herreS":{rChest:94,rNeck:43,rArmTop:35,rWrist:20,rBodyLen:42,rSleeveLen:47,rUnderarm:3,rRibBody:5,rRibSleeve:5},
+  "raglan-herreXL":{rChest:122,rNeck:48,rArmTop:43,rWrist:23,rBodyLen:46,rSleeveLen:51,rUnderarm:3.5,rRibBody:5,rRibSleeve:5},
+  "lue-barn":{hHead:48,hHeight:18,hRib:5},"lue-barnstor":{hHead:52,hHeight:20,hRib:5},
+  "lue-dame":{hHead:56,hHeight:22,hRib:6},"lue-herre":{hHead:59,hHeight:23,hRib:6},
+  "sok-barn":{sFootLen:18,sCirc:19,sLegLen:11},"sok-35":{sFootLen:22.5,sCirc:22,sLegLen:14},
+  "sok-38":{sFootLen:24,sCirc:23,sLegLen:15},"sok-41":{sFootLen:26,sCirc:24,sLegLen:15},
+  "sok-44":{sFootLen:27.5,sCirc:25,sLegLen:16},"sok-46":{sFootLen:28.5,sCirc:26,sLegLen:16},
+  "vot-barn":{mCirc:15,mLen:13,mCuff:5,mThumbAt:3.5},"vot-barnstor":{mCirc:17,mLen:15,mCuff:6,mThumbAt:4},
+  "vot-dame":{mCirc:19,mLen:17.5,mCuff:7,mThumbAt:5},"vot-herre":{mCirc:22,mLen:19.5,mCuff:7,mThumbAt:5.5},
+  "rek-skjerf":{tWidth:30,tLen:180,tRepeat:1,tExtra:2},"rek-sjal":{tWidth:160,tLen:60,tRepeat:1,tExtra:2},
+  "rek-baby":{tWidth:80,tLen:100,tRepeat:1,tExtra:2},"rek-teppe":{tWidth:120,tLen:160,tRepeat:1,tExtra:2},
+  "rek-klut":{tWidth:25,tLen:25,tRepeat:1,tExtra:2}
+};
+Object.assign(sizeValues, {
+  "raglan-barn4": presets["raglan-barn4"], "raglan-barn8": presets["raglan-barn8"],
+  "raglan-dameM": presets["raglan-dameM"], "raglan-dameL": presets["raglan-dameL"],
+  "raglan-herreM": presets["raglan-herreM"], "raglan-herreL": presets["raglan-herreL"]
+});
+function fillSizes(){
+  const sel = $("pSize"); sel.innerHTML = "";
+  sizeSets[$("pType").value].forEach(([label, key]) => { const o = document.createElement("option"); o.value = key; o.textContent = label; sel.appendChild(o); });
+}
+$("pType").addEventListener("change", fillSizes); fillSizes();
+$("pMode").addEventListener("change", () => {
+  const a = $("pMode").value === "A";
+  $("photoModeA").style.display = a ? "" : "none";
+  $("photoModeB").style.display = a ? "none" : "";
+  window.scrollTo(0, 0);
+});
+$("pMake").addEventListener("click", () => {
+  const type = $("pType").value, vals = sizeValues[$("pSize").value]; if(!vals) return;
+  const yarn = $("pYarn").value;
+  if(yarn !== "egen"){ const parts = yarn.split(","); $("gSts").value = parts[0]; $("gRows").value = parts[1]; }
+  Object.entries(vals).forEach(([k,v]) => { if($(k)) $(k).value = v; });
+  saveAll(); refreshGaugeToggle();
+  document.querySelector('nav.tabs button[data-tab="' + type + '"]').click();
+  sheetOK = true; calcs[type]();
+});
+$("pSwatchBtn").addEventListener("click", () => {
+  const count = num("pSwCount"), cm = num("pSwCm");
+  if(count <= 0 || cm <= 0){ $("pSwatchMsg").textContent = "Fyll inn antall masker og centimeter først."; return; }
+  const per10 = Math.round(count / cm * 10 * 2) / 2;
+  $("gSts").value = per10;
+  const rows = num("pSwRows");
+  if(rows > 0) $("gRows").value = Math.round(rows / cm * 10 * 2) / 2;
+  saveAll(); refreshGaugeToggle();
+  $("pSwatchMsg").textContent = "✓ Strikkefastheten er satt til " + fmt(per10) + " m per 10 cm" + (rows > 0 ? " og " + fmt(num("gRows")) + " p per 10 cm" : "") + ". Velg en kalkulator øverst og regn ut oppskriften din.";
+  window.scrollTo(0, 0);
+});
+
 calcRaglan();
 </script>
 </body>
