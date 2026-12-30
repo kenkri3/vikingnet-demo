@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking — Meld på — Signaturreiser</title>
+<meta name="description" content="Meld deg på Signaturreisers turer i 2027. Bookingen styres av vertenes egne Muse-er — Kenneths og Sigrids.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.checks{display:grid;gap:10px}
+.checks label{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:.98rem;color:var(--cream);font-family:var(--sans)}
+.checks input{width:auto;accent-color:var(--gold)}
+table.book{width:100%;border-collapse:collapse;font-size:.95rem}
+table.book th,table.book td{border-bottom:1px solid rgba(201,163,92,.18);padding:10px 8px;text-align:left;vertical-align:top}
+table.book th{color:var(--gold);font-family:var(--serif);font-size:1.05rem;letter-spacing:.04em}
+.status{color:var(--gold)}
+.seats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.seat{border:1px solid rgba(201,163,92,.3);padding:10px 16px;background:var(--panel)}
+.seat b{font-family:var(--serif);font-size:1.15rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">Signatur<span>reiser</span></a>
+    <button class="burger" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav class="main">
+      <a href="index.html">Forside</a>
+      <a href="hardanger.html">Hardanger</a>
+      <a href="lofoten.html">Lofoten</a>
+      <a href="toscana.html">Toscana</a>
+      <a href="om-oss.html">Om vertene</a>
+      <a href="booking.html" class="active">Meld på</a>
+    </nav>
+  </div>
+</header>
+<div class="notice">Konseptside — kun for intern visning</div>
+
+<section style="padding-top:130px">
+  <div class="wrap formgrid">
+    <div>
+      <p class="eyebrow">Booking — påmelding</p>
+      <h2 class="title">Meld deg på turen</h2>
+      <div class="rule"></div>
+      <p style="color:var(--muted);margin-bottom:16px">Fyll ut skjemaet, så er plassen din registrert hos vertene med en gang. Påmeldingen er <b style="color:var(--cream)">uforpliktende</b> frem til du får personlig bekreftelse med endelig program og pris — først da bestemmer du deg endelig.</p>
+      <p style="color:var(--muted);margin-bottom:16px">Plassene fordeles i den rekkefølgen påmeldingene kommer inn. Når minimumsantallet er nådd, bekrefter vi turen.</p>
+      <img src="img/interesse.jpg" alt="Vinmarker så langt øyet ser i Toscana" style="width:100%;height:340px;object-fit:cover;border:1px solid rgba(201,163,92,.25);margin-top:18px">
+    </div>
+    <div>
+      <form class="demo" id="booking-skjema">
+        <div>
+          <label for="tur">Velg tur</label>
+          <select id="tur" name="tur" required>
+            <option value="">Velg tur …</option>
+            <option value="Hardanger i epleblomstring">Hardanger i epleblomstring — 3 dager, mai 2027</option>
+            <option value="Lofoten i midnattssol">Lofoten i midnattssol — 5 dager, juni 2027</option>
+            <option value="Toscana — mat, vin og småbyer">Toscana — mat, vin og småbyer — 6 dager, september 2027</option>
+          </select>
+        </div>
+        <div>
+          <label for="periode">Dato / periode</label>
+          <select id="periode" name="periode" required>
+            <option value="">Velg tur først …</option>
+          </select>
+        </div>
+        <div>
+          <label for="antall">Antall personer</label>
+          <select id="antall" name="antall" required>
+            <option value="">Velg antall …</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+          </select>
+        </div>
+        <div>
+          <label for="rom">Romtype</label>
+          <select id="rom" name="rom" required>
+            <option value="">Velg romtype …</option>
+            <option value="Delt dobbeltrom">Delt dobbeltrom (inkludert i prisen)</option>
+            <option value="Enkeltrom">Enkeltrom (tillegg, se turens side)</option>
+          </select>
+          <p id="rominfo" style="color:var(--muted);font-size:.85rem"></p>
+        </div>
+        <div>
+          <label for="navn">Navn</label>
+          <input id="navn" name="navn" type="text" placeholder="Fullt navn" required>
+        </div>
+        <div>
+          <label for="epost">E-post</label>
+          <input id="epost" name="epost" type="email" placeholder="din@epost.no" required>
+        </div>
+        <div>
+          <label for="telefon">Telefon</label>
+          <input id="telefon" name="telefon" type="tel" placeholder="+47 …" required>
+        </div>
+        <div>
+          <label>Tilvalg på Lofoten-turen (valgfritt)</label>
+          <div class="checks">
+            <label><input type="checkbox" name="tilvalg" value="RIB-tur"> RIB-tur</label>
+            <label><input type="checkbox" name="tilvalg" value="Kajakk"> Kajakk</label>
+            <label><input type="checkbox" name="tilvalg" value="Reinebringen"> Guidet tur til Reinebringen</label>
+          </div>
+        </div>
+        <div>
+          <label for="melding">Melding til vertene (valgfritt)</label>
+          <textarea id="melding" name="melding" rows="4" placeholder="Ønsker, allergier, matpreferanser eller annet vi bør vite?"></textarea>
+        </div>
+        <div>
+          <label>Samtykke (obligatorisk)</label>
+          <div class="checks">
+            <label><input type="checkbox" id="samtykke" required> Jeg samtykker til at opplysningene mine behandles for å gjennomføre bookingen og turen, slik det er beskrevet i <a href="personvern.html">personvernerklæringen</a>.</label>
+          </div>
+        </div>
+        <div>
+          <label>Info om fremtidige turer (frivillig)</label>
+          <div class="checks">
+            <label><input type="checkbox" id="nyhetsbrev"> Ja takk, send meg informasjon om fremtidige turer. (Kan trekkes tilbake når som helst.)</label>
+          </div>
+        </div>
+        <button class="btn" type="submit" style="cursor:pointer">Meld på</button>
+        <p style="color:var(--muted);font-size:.85rem">Vi samler kun inn det som trengs for turen. Opplysningene dine deles aldri med andre gjester, og det finnes ingen offentlig deltakerliste. Les mer på <a href="personvern.html">personvernsiden</a>. Demo: påmeldingen lagres kun lokalt i denne nettleseren — ingenting sendes noe sted.</p>
+      </form>
+      <div class="thanks" id="takk" style="margin-top:22px">
+        <h3 style="font-size:1.5rem;margin-bottom:8px">Takk — påmeldingen er registrert hos vertene</h3>
+        <p style="color:var(--muted)" id="takk-tekst">Du får personlig bekreftelse fra Kenneth og Sigrid så snart turen er bekreftet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" style="padding-top:60px">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Slik styres bookingen</p>
+      <h2 class="title">Bookingen styres av vertenes egne Muse-er</h2>
+      <p class="sub">Kenneth og Sigrid har hver sin Muse — en personlig assistent som hjelper dem i hverdagen. Sammen holder de to Muse-ene bookingen oppdatert, døgnet rundt.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><p class="nr">01</p><h3>Alltid samme liste</h3><p>Påmeldinger, deltakerliste og ledige plasser oppdateres løpende av Muse-ene i fellesskap — så begge vertene alltid ser nøyaktig den samme, oppdaterte listen. Deltakerlisten er kun for vertene og Muse-ene, for å gjennomføre turen — den vises aldri til andre gjester.</p></div>
+      <div class="step"><p class="nr">02</p><h3>Raske svar til gjestene</h3><p>Påminnelser, reiseinfo og praktiske beskjeder forberedes av Muse-ene og sendes ut i vertenes navn — du får svar raskt, og ingenting blir liggende.</p></div>
+      <div class="step"><p class="nr">03</p><h3>Endringer uten rot</h3><p>Endrer du romtype, antall eller ønsker, oppdateres listen med en gang hos begge vertene. Vertene selv tar alle beslutninger — Muse-ene sørger bare for at ingenting glipper.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:60px">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Vertenes oversikt — kun i denne demoen</p>
+      <h2 class="title">Påmeldte og ledige plasser</h2>
+      <p class="sub">Slik ser vertenes interne arbeidsliste ut. Som gjest ser du kun din egen booking — aldri andres — og det finnes ingen offentlig deltakerliste noe sted. I demoen lagres påmeldingene kun i denne nettleseren; tøm nettleserdata, så er de borte.</p>
+    </div>
+    <div class="seats" id="plasser"></div>
+    <div style="overflow-x:auto">
+    <table class="book">
+      <thead><tr><th>Navn</th><th>Tur</th><th>Periode</th><th>Personer</th><th>Rom</th><th>Tilvalg</th><th>Info om nye turer</th><th>Status</th></tr></thead>
+      <tbody id="deltakere"><tr><td colspan="8" style="color:var(--muted)">Ingen påmeldinger i denne nettleseren ennå. Vær den første!</td></tr></tbody>
+    </table>
+    </div>
+    <p style="margin-top:20px"><button class="btn ghost" id="tom" type="button" style="cursor:pointer">Tøm demo-data i denne nettleseren</button></p>
+    <p style="color:var(--muted);font-size:.85rem">Merk: dette er demo-data som kun finnes i denne nettleseren — ikke en ekte booking.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols2">
+      <div>
+        <a class="logo" href="index.html">Signatur<span>reiser</span></a>
+        <p style="color:var(--muted);max-width:30em;margin-top:12px">Små grupper, håndplukkede steder og to faste verter. Et konsept av Kenneth og Sigrid.</p>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:12px">Turene 2027</p>
+        <p><a href="hardanger.html">Hardanger i epleblomstring</a></p>
+        <p><a href="lofoten.html">Lofoten i midnattssol</a></p>
+        <p><a href="toscana.html">Toscana — mat, vin og småbyer</a></p>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:12px">Mer</p>
+        <p><a href="om-oss.html">Om vertene</a></p>
+        <p><a href="booking.html">Meld på</a></p>
+        <p><a href="personvern.html">Personvern og vilkår</a></p>
+      </div>
+    </div>
+    <p class="fine">Dette er en konseptside laget for intern visning. Turer, priser og datoer er veiledende og bekreftes før eventuell booking. Bilder: Pexels (fri bruk).</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
