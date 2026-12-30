@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strikkekalkulatoren — lag din egen strikkeoppskrift</title>
+<meta name="description" content="Gratis strikkekalkulator på norsk: legg inn strikkefasthet og kroppsmål, og få en komplett, ferdig utregnet oppskrift på raglangenser, lue, sokker, votter og skjerf.">
+<style>
+:root{
+  --bg:#faf6ef; --card:#ffffff; --ink:#2d2118; --muted:#7a6a5c;
+  --accent:#a4442c; --accent-dark:#843521; --sage:#5c7351; --sage-light:#eef2e8;
+  --line:#e7dccf; --soft:#f4ecdf; --gold:#c98a2d;
+  --radius:16px; --shadow:0 2px 14px rgba(80,55,30,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+header.hero{background:linear-gradient(135deg,#7a2f1d,#a4442c 55%,#c05f36);color:#fff;padding:34px 18px 28px;text-align:center}
+header.hero h1{margin:0 0 6px;font-size:clamp(1.7rem,5vw,2.7rem);letter-spacing:-.02em}
+header.hero p{margin:0 auto;max-width:640px;opacity:.93;font-size:clamp(.95rem,2.6vw,1.08rem)}
+.yarn{font-size:2rem;display:block;margin-bottom:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 90px}
+.gauge-bar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:-6px 0 16px}
+.gauge-bar h2{margin:0 0 4px;font-size:1.08rem}
+.gauge-bar .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.grid{display:grid;gap:12px}
+.grid.c2{grid-template-columns:1fr}
+.grid.c3{grid-template-columns:1fr}
+.grid.c4{grid-template-columns:1fr 1fr}
+@media(min-width:640px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:1fr 1fr 1fr}.grid.c4{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:640px){.grid.c4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.field label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.field input,.field select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:#fffdf9;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.field .unit{font-size:.78rem;color:var(--muted);margin-top:3px}
+nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:20}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:999px;font-size:.95rem;font-weight:600;cursor:pointer;min-height:44px}
+nav.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+section.panel{display:none}
+section.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:1.25rem}
+.card h3{margin:18px 0 6px;font-size:1.02rem;color:var(--accent-dark)}
+.card .lead{color:var(--muted);margin:0 0 14px;font-size:.94rem}
+table.sheet{width:100%;border-collapse:collapse;font-size:.94rem;margin:10px 0}
+table.sheet th,table.sheet td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.sheet th{background:var(--soft);font-weight:700}
+table.sheet td.num{font-weight:700;white-space:nowrap}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:none;padding:13px 20px;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px;width:100%}
+.btn:hover{background:var(--accent-dark)}
+.btn.secondary{background:var(--sage)}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.btnrow{display:grid;gap:10px;margin-top:12px}
+@media(min-width:640px){.btnrow{grid-template-columns:1fr 1fr}.btnrow.three{grid-template-columns:1fr 1fr 1fr}}
+.pattern{background:#fffdf7;border:1.5px dashed #d8c6a8;border-radius:var(--radius);padding:18px;margin-top:14px;display:none}
+.pattern.show{display:block}
+.pattern h3{margin-top:0;color:var(--accent-dark)}
+.pattern ol,.pattern ul{padding-left:22px}
+.pattern li{margin-bottom:7px}
+.pattern .big{font-size:1.05rem}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(min-width:640px){.kpi{grid-template-columns:repeat(4,1fr)}}
+.kpi div{background:var(--sage-light);border-radius:12px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:1.35rem;color:var(--sage)}
+.kpi span{font-size:.8rem;color:var(--muted)}
+.note{background:#fdf3e3;border-left:4px solid var(--gold);padding:11px 14px;border-radius:0 10px 10px 0;font-size:.9rem;margin:12px 0}
+.tip{background:var(--sage-light);border-left:4px solid var(--sage);padding:11px 14px;border-radius:0 10px 10px 0;font-size:.9rem;margin:12px 0}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.presets button{border:1.5px solid var(--line);background:var(--soft);padding:8px 13px;border-radius:999px;font-size:.86rem;font-weight:600;cursor:pointer;min-height:40px}
+.presets button:hover{border-color:var(--accent);color:var(--accent-dark)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 16px 30px;max-width:760px;margin:0 auto}
+.saved{font-size:.8rem;color:var(--sage);min-height:1.1em}
+@media print{
+  header.hero,nav.tabs,.no-print,.gauge-bar{display:none!important}
+  body{background:#fff}
+  section.panel{display:none!important}
+  section.panel.active{display:block!important}
+  .pattern{display:block!important;border:none;padding:0}
+  .card{box-shadow:none;border:none;padding:0}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="yarn" aria-hidden="true">🧶</span>
+  <h1>Strikkekalkulatoren</h1>
+  <p>Legg inn strikkefastheten din og målene dine — så regner kalkulatoren ut en komplett oppskrift for deg, maske for maske. Som et regneark, men ferdig fylt ut.</p>
+</header>
+
+<div class="wrap">
+
+  <!-- FELLES STRIKKEFASTHET -->
+  <div class="gauge-bar" id="gaugeBar">
+    <h2>1. Strikkefastheten din (gjelder alle kalkulatorene)</h2>
+    <p class="hint">Strikk en prøvelapp på minst 15 × 15 cm, vask og blokk den slik du vil behandle det ferdige plagget, og tell masker og pinner midt i lappen. Dette er det viktigste tallet i hele oppskriften — er strikkefastheten feil, blir plagget feil størrelse uansett hvor pent du strikker.</p>
+    <div class="grid c4">
+      <div class="field"><label for="gSts">Masker per 10 cm</label><input type="number" id="gSts" value="22" min="5" max="50" step="0.5" inputmode="decimal"><div class="unit">F.eks. 22 m = vanlig garn på pinne 4</div></div>
+      <div class="field"><label for="gRows">Pinner/omganger per 10 cm</label><input type="number" id="gRows" value="30" min="5" max="60" step="0.5" inputmode="decimal"><div class="unit">Tell i høyden på prøvelappen</div></div>
+      <div class="field"><label for="gSwatchW">Prøvelappens bredde (cm)</label><input type="number" id="gSwatchW" value="15" min="5" max="100" step="0.5" inputmode="decimal"><div class="unit">Brukes til garnberegning</div></div>
+      <div class="field"><label for="gSwatchWeight">Prøvelappens vekt (gram)</label><input type="number" id="gSwatchWeight" value="12" min="0" max="500" step="0.5" inputmode="decimal"><div class="unit">Vei lappen på kjøkkenvekt — da kan vi regne ut garnmengden</div></div>
+    </div>
+    <div class="grid c3" style="margin-top:12px">
+      <div class="field"><label for="gSkeinWeight">Gram per nøste</label><input type="number" id="gSkeinWeight" value="50" min="1" step="1" inputmode="decimal"></div>
+      <div class="field"><label for="gSkeinMeters">Meter per nøste</label><input type="number" id="gSkeinMeters" value="100" min="1" step="1" inputmode="decimal"></div>
+      <div class="field"><label for="gProject">Prosjektnavn</label><input type="text" id="gProject" value="Mitt strikkeprosjekt" maxlength="60"></div>
+    </div>
+    <p class="saved" id="saveMsg">Alt du fyller inn lagres automatisk på denne enheten.</p>
+  </div>
+
+  <nav class="tabs no-print" role="tablist" aria-label="Kalkulatorer">
+    <button class="active" data-tab="raglan">🧥 Genser (raglan)</button>
+    <button data-tab="lue">🎩 Lue</button>
+    <button data-tab="sokker">🧦 Sokker</button>
+    <button data-tab="votter">🧤 Votter</button>
+    <button data-tab="rektangel">🧣 Skjerf, sjal &amp; teppe</button>
+    <button data-tab="omregner">🔄 Omregner</button>
+    <button data-tab="hjelp">📖 Mål &amp; hjelp</button>
+  </nav>
+
+  <!-- ============ RAGLAN ============ -->
+  <section class="panel active" id="panel-raglan">
+    <div class="card">
+      <h2>Genser med raglan — strikket ovenfra og ned</h2>
+      <p class="lead">Den enkleste genseren å tilpasse: du strikker hals, bærestykke, bol og ermer i ett, og kan prøve genseren på underveis. Fyll inn ferdige mål på genseren (ikke kroppsmål) — legg til 5–10 cm bevegelsesvidde over brystet for en vanlig passform.</p>
+      <div class="presets no-print" aria-label="Størrelsesforslag">
+        <button data-preset="raglan-barn4">Barn 4 år</button>
+        <button data-preset="raglan-barn8">Barn 8 år</button>
+        <button data-preset="raglan-dameM">Dame M</button>
+        <button data-preset="raglan-dameL">Dame L</button>
+        <button data-preset="raglan-herreM">Herre M</button>
+        <button data-preset="raglan-herreL">Herre L</button>
+      </div>
+      <div class="grid c3">
+        <div class="field"><label for="rChest">Ferdig brystvidde (cm)</label><input type="number" id="rChest" value="100" min="40" max="180" step="1" inputmode="decimal"><div class="unit">Mål rundt det bredeste punktet + ønsket vidde</div></div>
+        <div class="field"><label for="rNeck">Halsåpningens omkrets (cm)</label><input type="number" id="rNeck" value="42" min="20" max="70" step="1" inputmode="decimal"><div class="unit">Rund hals: barn 30–36, dame 38–44, herre 42–48</div></div>
+        <div class="field"><label for="rArmTop">Ferdig overarmsvidde (cm)</label><input type="number" id="rArmTop" value="36" min="15" max="70" step="1" inputmode="decimal"><div class="unit">Ermets vidde øverst, etter deling</div></div>
+        <div class="field"><label for="rWrist">Ferdig håndleddsvidde (cm)</label><input type="number" id="rWrist" value="20" min="10" max="40" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="rBodyLen">Bollengde fra under ermet (cm)</label><input type="number" id="rBodyLen" value="42" min="15" max="90" step="1" inputmode="decimal"><div class="unit">Utenom vrangbord nederst</div></div>
+        <div class="field"><label for="rSleeveLen">Ermelengde fra under ermet (cm)</label><input type="number" id="rSleeveLen" value="46" min="15" max="80" step="1" inputmode="decimal"><div class="unit">Utenom mansjett</div></div>
+        <div class="field"><label for="rUnderarm">Masker under ermet (cm)</label><input type="number" id="rUnderarm" value="3" min="0" max="8" step="0.5" inputmode="decimal"><div class="unit">Nye masker som legges opp ved deling</div></div>
+        <div class="field"><label for="rRibBody">Vrangbord bol + hals (cm)</label><input type="number" id="rRibBody" value="5" min="0" max="15" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="rRibSleeve">Mansjett på erme (cm)</label><input type="number" id="rRibSleeve" value="5" min="0" max="15" step="0.5" inputmode="decimal"></div>
+      </div>
+      <div class="btnrow no-print"><button class="btn" data-calc="raglan">Regn ut oppskriften</button><button class="btn ghost" data-print>Skriv ut / lagre som PDF</button></div>
+      <div class="pattern" id="out-raglan" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ LUE ============ -->
+  <section class="panel" id="panel-lue">
+    <div class="card">
+      <h2>Lue — strikket nedenfra og opp</h2>
+      <p class="lead">En lue skal sitte litt stramt: ferdig omkrets regnes automatisk 12&nbsp;% mindre enn hodeomkretsen, slik at den ikke sklir ned. Strikkes rundt på liten rundpinne eller strømpepinner.</p>
+      <div class="grid c3">
+        <div class="field"><label for="hHead">Hodeomkrets (cm)</label><input type="number" id="hHead" value="56" min="30" max="70" step="1" inputmode="decimal"><div class="unit">Barn 44–52, dame 54–57, herre 58–61</div></div>
+        <div class="field"><label for="hHeight">Total høyde på lua (cm)</label><input type="number" id="hHeight" value="22" min="12" max="35" step="0.5" inputmode="decimal"><div class="unit">Fra oppleggskant til toppen</div></div>
+        <div class="field"><label for="hRib">Vrangbord nederst (cm)</label><input type="number" id="hRib" value="6" min="0" max="15" step="0.5" inputmode="decimal"><div class="unit">Dobbel oppbrett? Tell den med i høyden</div></div>
+      </div>
+      <div class="btnrow no-print"><button class="btn" data-calc="lue">Regn ut oppskriften</button><button class="btn ghost" data-print>Skriv ut / lagre som PDF</button></div>
+      <div class="pattern" id="out-lue" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ SOKKER ============ -->
+  <section class="panel" id="panel-sokker">
+    <div class="card">
+      <h2>Sokker — strikket ovenfra og ned med hælkappe</h2>
+      <p class="lead">Klassisk sokk med forsterket hæl: skaft, hælkappe, hæl-vending, kile og tå. Sokken regnes med 10&nbsp;% negativ vidde, slik at den sitter godt på foten.</p>
+      <div class="grid c3">
+        <div class="field"><label for="sFootLen">Fotlengde (cm)</label><input type="number" id="sFootLen" value="25" min="10" max="35" step="0.5" inputmode="decimal"><div class="unit">Str. 35≈22,5 · 38≈24 · 41≈26 · 44≈27,5 · 46≈28,5</div></div>
+        <div class="field"><label for="sCirc">Fot-/ankelomkrets (cm)</label><input type="number" id="sCirc" value="24" min="12" max="40" step="0.5" inputmode="decimal"><div class="unit">Mål rundt vristen/ankelen</div></div>
+        <div class="field"><label for="sLegLen">Skaftlengde før hælen (cm)</label><input type="number" id="sLegLen" value="15" min="3" max="30" step="0.5" inputmode="decimal"><div class="unit">Inkludert vrangbord</div></div>
+      </div>
+      <div class="btnrow no-print"><button class="btn" data-calc="sokker">Regn ut oppskriften</button><button class="btn ghost" data-print>Skriv ut / lagre som PDF</button></div>
+      <div class="pattern" id="out-sokker" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ VOTTER ============ -->
+  <section class="panel" id="panel-votter">
+    <div class="card">
+      <h2>Votter — med tommelkile</h2>
+      <p class="lead">Votter strikkes rundt med en kile til tommelen. Ferdig omkrets regnes lik håndomkretsen (ull gir seg litt), og lengdene kan justeres etter hånden som skal ha dem.</p>
+      <div class="grid c3">
+        <div class="field"><label for="mCirc">Håndomkrets (cm)</label><input type="number" id="mCirc" value="20" min="10" max="30" step="0.5" inputmode="decimal"><div class="unit">Rundt knokene, uten tommel. Barn 14–17, dame 18–20, herre 21–24</div></div>
+        <div class="field"><label for="mLen">Lengde til fingertuppene (cm)</label><input type="number" id="mLen" value="18" min="8" max="30" step="0.5" inputmode="decimal"><div class="unit">Fra håndleddet til toppen av langefingeren</div></div>
+        <div class="field"><label for="mCuff">Mansjett / vrangbord (cm)</label><input type="number" id="mCuff" value="7" min="2" max="15" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="mThumbAt">Tommelkilen starter etter (cm)</label><input type="number" id="mThumbAt" value="5" min="1" max="15" step="0.5" inputmode="decimal"><div class="unit">Målt fra mansjettens slutt til tommelroten</div></div>
+      </div>
+      <div class="btnrow no-print"><button class="btn" data-calc="votter">Regn ut oppskriften</button><button class="btn ghost" data-print>Skriv ut / lagre som PDF</button></div>
+      <div class="pattern" id="out-votter" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ REKTANGEL ============ -->
+  <section class="panel" id="panel-rektangel">
+    <div class="card">
+      <h2>Skjerf, sjal, teppe, klut — alt som er firkantet</h2>
+      <p class="lead">Alt som strikkes flatt i en bredde og en lengde. Legg inn ønsket størrelse og eventuelt mønsterrapport, så får du maskeantall, pinneantall og garnmengde beregnet fra prøvelappen din.</p>
+      <div class="grid c3">
+        <div class="field"><label for="tWidth">Bredde (cm)</label><input type="number" id="tWidth" value="30" min="5" max="300" step="1" inputmode="decimal"><div class="unit">Skjerf 25–35 · sjal 150–180 · teppe 100–150</div></div>
+        <div class="field"><label for="tLen">Lengde (cm)</label><input type="number" id="tLen" value="180" min="5" max="300" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="tRepeat">Mønsterrapport (masker)</label><input type="number" id="tRepeat" value="1" min="1" max="40" step="1" inputmode="numeric"><div class="unit">1 = glattstrikk/rillestrikk. F.eks. 4 ved 2 r, 2 vr</div></div>
+        <div class="field"><label for="tExtra">Ekstra kantmasker</label><input type="number" id="tExtra" value="2" min="0" max="20" step="1" inputmode="numeric"><div class="unit">1 kantmaske i hver side er vanlig</div></div>
+      </div>
+      <div class="btnrow no-print"><button class="btn" data-calc="rektangel">Regn ut oppskriften</button><button class="btn ghost" data-print>Skriv ut / lagre som PDF</button></div>
+      <div class="pattern" id="out-rektangel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ OMREGNER ============ -->
+  <section class="panel" id="panel-omregner">
+    <div class="card">
+      <h2>Omregner — bruk en oppskrift med annet garn</h2>
+      <p class="lead">Har du en oppskrift, men garnet ditt har en annen strikkefasthet enn oppskriften krever? Legg inn begge fasthetene og maske-/pinneantallene fra oppskriften, så regner vi dem om til garnet ditt. Husk: sjekk alltid at garnets løpelengde og fiber passer til plagget.</p>
+      <div class="grid c2">
+        <div class="field"><label for="cOrigSts">Oppskriftens strikkefasthet (m per 10 cm)</label><input type="number" id="cOrigSts" value="18" min="5" max="50" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="cOrigRows">Oppskriftens pinnefasthet (p per 10 cm)</label><input type="number" id="cOrigRows" value="24" min="5" max="60" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="cSts">Maskeantall i oppskriften</label><input type="number" id="cSts" value="200" min="1" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="cRows">Pinneantall i oppskriften</label><input type="number" id="cRows" value="120" min="0" step="1" inputmode="numeric"></div>
+      </div>
+      <div class="note">Din egen strikkefasthet hentes fra feltet øverst på siden (<b><span id="cMine">22</span> m / <span id="cMineR">30</span> p per 10 cm</b>).</div>
+      <div class="btnrow no-print"><button class="btn" data-calc="omregner">Regn om</button><button class="btn ghost" data-print>Skriv ut / lagre som PDF</button></div>
+      <div class="pattern" id="out-omregner" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ HJELP ============ -->
+  <section class="panel" id="panel-hjelp">
+    <div class="card">
+      <h2>Slik måler du — og gode strikkevaner</h2>
+      <h3>Mål på kroppen</h3>
+      <ul>
+        <li><b>Brystvidde:</b> rundt det bredeste punktet, med målebåndet flatt under armene. Legg til bevegelsesvidde: 0–5 cm for tettsittende, 5–10 cm for vanlig, 10–20 cm for oversized.</li>
+        <li><b>Halsåpning:</b> mål løst rundt halsroten der halskanten skal ligge.</li>
+        <li><b>Overarm:</b> rundt det tykkeste punktet på overarmen + 3–6 cm vidde.</li>
+        <li><b>Fotlengde:</b> stå på et ark og tegn av hælen og stortåen — mål avstanden.</li>
+        <li><b>Hodeomkrets:</b> rundt pannen og bakhodets bredeste punkt.</li>
+      </ul>
+      <h3>Standardmål (ferdig plagg, cm)</h3>
+      <div class="tbl-wrap"><table class="sheet">
+        <tr><th>Størrelse</th><th>Brystvidde</th><th>Bollengde u/erme*</th><th>Ermelengde u/erme*</th></tr>
+        <tr><td>Barn 2 år</td><td class="num">56</td><td class="num">24</td><td class="num">24</td></tr>
+        <tr><td>Barn 4 år</td><td class="num">62</td><td class="num">27</td><td class="num">28</td></tr>
+        <tr><td>Barn 6 år</td><td class="num">66</td><td class="num">30</td><td class="num">32</td></tr>
+        <tr><td>Barn 8 år</td><td class="num">70</td><td class="num">33</td><td class="num">36</td></tr>
+        <tr><td>Barn 10 år</td><td class="num">74</td><td class="num">36</td><td class="num">39</td></tr>
+        <tr><td>Dame XS</td><td class="num">82</td><td class="num">38</td><td class="num">44</td></tr>
+        <tr><td>Dame S</td><td class="num">90</td><td class="num">40</td><td class="num">45</td></tr>
+        <tr><td>Dame M</td><td class="num">98</td><td class="num">41</td><td class="num">46</td></tr>
+        <tr><td>Dame L</td><td class="num">108</td><td class="num">42</td><td class="num">47</td></tr>
+        <tr><td>Dame XL</td><td class="num">118</td><td class="num">43</td><td class="num">48</td></tr>
+        <tr><td>Herre S</td><td class="num">94</td><td class="num">42</td><td class="num">47</td></tr>
+        <tr><td>Herre M</td><td class="num">102</td><td class="num">44</td><td class="num">49</td></tr>
+        <tr><td>Herre L</td><td class="num">112</td><td class="num">45</td><td class="num">50</td></tr>
+        <tr><td>Herre XL</td><td class="num">122</td><td class="num">46</td><td class="num">51</td></tr>
+      </table></div>
+      <p style="font-size:.85rem;color:var(--muted)">* Utenom vrangbord/mansjett. Lengdene er veiledende — mål heller et plagg som passer godt.</p>
+      <h3>Huskereglene</h3>
+      <ul>
+        <li><b>Prøvelappen er loven.</b> Vask og blokk den før du teller — mange garn vokser 10&nbsp;% i vask.</li>
+        <li><b>Vrangbord trekker seg sammen.</b> Derfor regner kalkulatoren ofte med færre masker eller tynnere pinne i vrangborden.</li>
+        <li><b>Noter underveis.</b> Skriv ned maskeantall og pinnenummer på en lapp i prosjektposen — gull verdt hvis du legger strikketøyet fra deg.</li>
+        <li><b>Kjøp garn med margin.</b> Kalkulatoren legger til 10&nbsp;% ekstra. Ta vare på banderolen til du er helt ferdig — innfargingsnummer kan variere mellom partier.</li>
+        <li><b>Prøv på underveis.</b> Alt som strikkes ovenfra og ned kan prøves mens du jobber. Det er hele poenget med raglan.</li>
+      </ul>
+      <div class="tip"><b>Forkortelser:</b> m = maske(r), p = pinne(r), omg = omgang(er), r = rett, vr = vrang, øk = øk 1 m (strikk i fremre og bakre maskebue, eller kast som strikkes vridd på neste omg), fell = strikk 2 m sammen, lm = luftmaske. «Vridd rett» strikkes i bakre maskebue og gir en fastere kant.</div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  Strikkekalkulatoren er et gratis hjelpeverktøy. Alle utregninger bygger på strikkefastheten og målene du selv legger inn — mål alltid prøvelappen etter vask, og prøv plagget på underveis. Lykke til med strikkingen! 🧶
+</footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? 0 : v; };
+const rnd = (x, mult) => Math.max(mult, Math.round(x / mult) * mult);
+const fmt = x => (Math.round(x * 10) / 10).toLocaleString("nb-NO");
+
+function gauge(){ return { sts: num("gSts")/10, rows: num("gRows")/10 }; } // per cm
+function yarnFor(areaCm2){
+  const swArea = num("gSwatchW") * num("gSwatchW"); // lappen antas kvadratisk ut fra bredden
+  const w = num("gSwatchWeight");
+  if(!swArea || !w) return null;
+  const grams = areaCm2 / swArea * w * 1.10; // +10 % margin
+  const skeinW = num("gSkeinWeight") || 50, skeinM = num("gSkeinMeters") || 100;
+  const skeins = Math.ceil(grams / skeinW);
+  return { grams: Math.round(grams), skeins, meters: Math.round(skeins * skeinM) };
+}
+function yarnLine(areaCm2){
+  const y = yarnFor(areaCm2);
+  if(!y) return "";
+  return `<div class="note"><b>Garnmengde (anslag):</b> ca. ${y.grams} gram = <b>${y.skeins} nøster</b> à ${num("gSkeinWeight")} g (ca. ${y.meters} meter totalt). Anslaget bygger på vekten av prøvelappen din + 10&nbsp;% margin. Vei gjerne det ferdige plagget og noter det til neste gang.</div>`;
+}
+function header(title){
+  const g = gauge();
+  return `<h3>📋 ${title} — ${$("gProject").value || "Mitt strikkeprosjekt"}</h3>
+  <p>Strikkefasthet: <b>${fmt(num("gSts"))} m × ${fmt(num("gRows"))} p = 10 × 10 cm</b> glattstrikk, målt etter vask/blokking. Strikk hele plagget med samme fasthet, og sjekk underveis at 10 cm fortsatt stemmer.</p>`;
+}
+function show(id, html){ const el = $(id); el.innerHTML = html; el.classList.add("show"); if(el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"nearest"}); }
+
+/* ---------- RAGLAN ---------- */
+function calcRaglan(){
+  const g = gauge(), spc = g.sts, rpc = g.rows;
+  const chest = num("rChest"), neckCm = num("rNeck"), armTop = num("rArmTop"), wrist = num("rWrist");
+  const bodyLen = num("rBodyLen"), sleeveLen = num("rSleeveLen"), uaCm = num("rUnderarm");
+  const ribBody = num("rRibBody"), ribSleeve = num("rRibSleeve");
+  if(spc<=0 || chest<=0){ alert("Fyll inn strikkefasthet og brystvidde først."); return; }
+
+  let neck = rnd(neckCm * spc, 2);
+  const raglanSts = 8; // 4 raglanlinjer à 2 m
+  let rest = neck - raglanSts;
+  let back = Math.round(rest * 0.33);
+  let sleeve0 = Math.round(rest * 0.165);
+  let front = rest - back - sleeve0 * 2;
+  if(front < 4){ front = 4; }
+
+  const uaSts = rnd(uaCm * spc, 2);
+  const targetBody = Math.round(chest * spc);     // ønsket totalt på bolen inkl. undererme-masker
+  const targetSleeve = Math.round(armTop * spc);  // ønsket masker på ermet ved deling
+
+  // Simuler raglanøkninger i to faser, slik erfarne oppskrifter gjør det:
+  // Fase 1: øk på begge sider av raglanlinjene (+2 m til bol og erme) til ermet når ønsket vidde.
+  // Fase 2: øk deretter KUN på bolsiden til bolen når ønsket brystvidde — da blir ikke ermet for vidt.
+  let b = back, f = front, s = sleeve0, incRounds = 0, bodyOnlyRounds = 0;
+  while(incRounds < 300 && s < targetSleeve && (b + f + uaSts * 2) < targetBody){
+    b += 2; f += 2; s += 2; incRounds++;
+  }
+  while(bodyOnlyRounds < 300 && (b + f + uaSts * 2) < targetBody){
+    b += 2; f += 2; bodyOnlyRounds++;
+  }
+  const bodyAtSplit = b + f;
+  const bodyFinal = bodyAtSplit + uaSts * 2;
+  const bodyFinalCm = bodyFinal / spc;
+  const raglanRows = (incRounds + bodyOnlyRounds) * 2; // økning annenhver omgang
+  const raglanCm = raglanRows / rpc;
+  const bodyRows = Math.round(bodyLen * rpc);
+  const ribBodySts = rnd(bodyFinal * 0.92, 2);    // vrangbord litt strammere
+
+  // Erme etter deling
+  const sleeveStart = s + uaSts;
+  const wristSts = rnd(wrist * spc, 2);
+  const sleeveRowsTotal = Math.round(sleeveLen * rpc);
+  const ribSleeveRows = Math.round(ribSleeve * rpc);
+  const plainRows = Math.max(0, sleeveRowsTotal - ribSleeveRows);
+  const toDecrease = Math.max(0, sleeveStart - wristSts);
+  const decRounds = Math.floor(toDecrease / 2);
+  const decEvery = decRounds > 0 ? Math.max(2, Math.floor(plainRows / decRounds)) : 0;
+  const sleeveEndBeforeRib = sleeveStart - decRounds * 2;
+  const ribSleeveSts = rnd(sleeveEndBeforeRib * 0.9, 2);
+
+  const area = chest * (raglanCm + bodyLen + ribBody) + 2 * ((armTop + wrist)/2) * (sleeveLen + ribSleeve);
+  const html = header("Genser med raglan, ovenfra og ned") + `
+  <div class="kpi">
+    <div><b>${neck} m</b><span>Legg opp i halsen</span></div>
+    <div><b>${incRounds + bodyOnlyRounds} ×</b><span>Økeomganger i raglan</span></div>
+    <div><b>${bodyFinal} m</b><span>På bolen etter deling</span></div>
+    <div><b>${sleeveStart} m</b><span>På hvert erme ved deling</span></div>
+  </div>
+  <div class="tbl-wrap"><table class="sheet">
+    <tr><th>Del</th><th>Masker</th><th>Forklaring</th></tr>
+    <tr><td>Hals (opplegg)</td><td class="num">${neck} m</td><td>${fmt(neckCm)} cm × ${fmt(spc)} m/cm, avrundet til partall</td></tr>
+    <tr><td>— Bakstykke</td><td class="num">${back} m</td><td rowspan="4">Etter at 8 raglanmasker er trukket fra, fordeles resten: ca. ⅓ bak, ⅓ foran, ⅙ til hvert erme. Sett en markør på hver side av de 2 raglanmaskene (4 markørpar).</td></tr>
+    <tr><td>— Forstykke</td><td class="num">${front} m</td></tr>
+    <tr><td>— Hvert erme</td><td class="num">${sleeve0} m</td></tr>
+    <tr><td>— Raglanlinjer</td><td class="num">4 × 2 m</td></tr>
+    <tr><td>Ved deling: bak / foran</td><td class="num">${b} m / ${f} m</td><td>Etter ${incRounds + bodyOnlyRounds} økeomganger totalt</td></tr>
+    ${bodyOnlyRounds > 0 ? `<tr><td>— hvorav kun på bolen</td><td class="num">${bodyOnlyRounds} omg</td><td>Ermet har nådd ønsket vidde, så de siste økningene gjøres bare på bolsiden av raglanlinjene</td></tr>` : ""}
+    <tr><td>Ved deling: hvert erme</td><td class="num">${s} m</td><td>Settes på tråd/maskeholder</td></tr>
+    <tr><td>Legg opp under hvert erme</td><td class="num">${uaSts} m × 2</td><td>${fmt(uaCm)} cm i hver side</td></tr>
+    <tr><td>Bol totalt</td><td class="num">${bodyFinal} m</td><td>= ${fmt(bodyFinalCm)} cm (ønsket ${fmt(chest)} cm)</td></tr>
+    <tr><td>Erme ved oppstart</td><td class="num">${sleeveStart} m</td><td>Holdte masker + opplegg under ermet</td></tr>
+    <tr><td>Erme før mansjett</td><td class="num">${sleeveEndBeforeRib} m</td><td>Etter ${decRounds} fellinger à 2 m</td></tr>
+  </table></div>
+  <h3>Slik strikker du</h3>
+  <ol>
+    <li><b>Halskant:</b> Legg opp <b>${neck} m</b> på rundpinne (40 cm). Strikk ${fmt(ribBody)} cm vrangbord (2 r, 2 vr) rundt — eller start rett på bærestykket og strikk halskanten til slutt, da kan du justere halsvidden til slutt.</li>
+    <li><b>Fordel maskene</b> slik: bakstykke ${back} m, raglan 2 m, erme ${sleeve0} m, raglan 2 m, forstykke ${front} m, raglan 2 m, erme ${sleeve0} m, raglan 2 m. Sett markører rundt hver raglanlinje.</li>
+    <li><b>Raglanøkninger:</b> Øk 1 m på hver side av alle 4 raglanlinjene (8 m økt per omgang) <b>annenhver omgang, totalt ${incRounds} ganger</b>. Øk ved å strikke i fremre og bakre maskebue, eller med kast som strikkes vridd rett på neste omgang.${bodyOnlyRounds > 0 ? ` Ermet har da nådd ønsket vidde (${fmt(armTop)} cm). Øk deretter <b>kun på bolsiden</b> av raglanlinjene (4 m økt per omgang) <b>annenhver omgang, totalt ${bodyOnlyRounds} ganger</b> til — da når bolen full brystvidde uten at ermet blir for vidt.` : ""} Bærestykket måler da ca. ${fmt(raglanCm)} cm i raglanlinjen (${raglanRows} omganger). <i>Prøv genseren på nå — dette er tidspunktet å justere.</i></li>
+    <li><b>Del arbeidet:</b> Sett de ${s} ermemaskene på hvert erme på en tråd. Legg opp ${uaSts} nye m under hvert erme, og strikk bolen videre rundt over ${bodyFinal} m.</li>
+    <li><b>Bolen:</b> Strikk rett opp i ${fmt(bodyLen)} cm (${bodyRows} omganger) fra under ermet. Fell eventuelt jevnt til ${ribBodySts} m, strikk ${fmt(ribBody)} cm vrangbord (2 r, 2 vr), og fell av passe løst — gjerne med en pinne et halvt nummer tykkere.</li>
+    <li><b>Ermene (strikk ett om gangen):</b> Ta de ${s} holdte maskene på pinnen og legg opp/plukk opp ${uaSts} m under ermet = ${sleeveStart} m. Strikk rundt. Fell 2 m (1 m på hver side av omgangens start, under ermet) <b>hver ${decEvery}. omgang, totalt ${decRounds} ganger</b> — da har du ${sleeveEndBeforeRib} m igjen og ermet måler ca. ${fmt(sleeveLen)} cm uten mansjett. Juster fellingstakten hvis du vil ha ermet lengre eller kortere.</li>
+    <li>Fell jevnt til ${ribSleeveSts} m, strikk ${fmt(ribSleeve)} cm vrangbord som mansjett, fell av løst. Strikk det andre ermet likt.</li>
+    <li>Fest alle tråder, vask plagget forsiktig og tørk det flatt i fasong (blokking). Mål brystvidden — den skal nå være ca. ${fmt(bodyFinalCm)} cm.</li>
+  </ol>
+  ${yarnLine(area)}
+  <div class="tip"><b>Tips:</b> Vil du ha høyere hals bak, strikk 4–6 forkortede pinner (vendepinner / German short rows) over bakstykket rett etter halskanten før du starter raglanøkningene. Vil du ha A-fasong, øk i stedet noen masker i sidene på bolen etter deling.</div>`;
+  show("out-raglan", html);
+}
+
+/* ---------- LUE ---------- */
+function calcLue(){
+  const g = gauge(), spc = g.sts, rpc = g.rows;
+  const head = num("hHead"), height = num("hHeight"), rib = num("hRib");
+  if(spc<=0 || head<=0){ alert("Fyll inn strikkefasthet og hodeomkrets først."); return; }
+  const finished = head * 0.88;
+  const castOn = rnd(finished * spc, 8);
+  const sections = 8;
+  const perSection = castOn / sections;
+  const decRounds = perSection - 1;               // fell til 1 m igjen per seksjon
+  const crownRows = Math.round(decRounds * 2);    // felling annenhver omg + siste omganger
+  const crownCm = crownRows / rpc;
+  const straightCm = Math.max(0, height - rib - crownCm);
+  const straightRows = Math.round(straightCm * rpc);
+  const ribSts = rnd(castOn * 0.92, 4);
+  const area = finished * height;
+  const html = header("Lue, nedenfra og opp") + `
+  <div class="kpi">
+    <div><b>${castOn} m</b><span>Legg opp</span></div>
+    <div><b>${fmt(finished)} cm</b><span>Ferdig omkrets</span></div>
+    <div><b>${sections} deler</b><span>Toppfelling i seksjoner</span></div>
+    <div><b>${decRounds} ×</b><span>Felleomganger i toppen</span></div>
+  </div>
+  <h3>Slik strikker du</h3>
+  <ol>
+    <li>Legg opp <b>${ribSts} m</b> på rundpinne 40 cm (vrangbord strikkes gjerne på en halv pinne tynnere). Strikk ${fmt(rib)} cm vrangbord (2 r, 2 vr) rundt.</li>
+    <li>Øk jevnt fordelt til <b>${castOn} m</b> på første glattstrikk-omgang (øk ${castOn - ribSts} m jevnt fordelt). Fortsett i glattstrikk.</li>
+    <li>Strikk rett opp til arbeidet måler <b>${fmt(rib + straightCm)} cm</b> fra oppleggskanten (ca. ${straightRows} omganger glattstrikk etter vrangborden). Toppen trenger de siste ca. ${fmt(crownCm)} cm til felling.</li>
+    <li><b>Toppfelling:</b> Del maskene i ${sections} like deler à ${perSection} m med markører. Fell slik: strikk til 2 m før hver markør, strikk 2 m rett sammen — det felles ${sections} m på omgangen. Gjenta fellingen <b>annenhver omgang</b> til du har felt ${Math.max(0, decRounds - 2)} ganger, deretter <b>hver omgang</b> de siste 2 gangene, til det er ${sections} m igjen.</li>
+    <li>Klipp tråden med ca. 20 cm ende, trekk den gjennom de siste ${sections} maskene to ganger, stram godt og fest på vrangen. Vask og blokk lua flatt — ikke over en ballong, da mister den passformen.</li>
+  </ol>
+  ${yarnLine(area)}
+  <div class="tip"><b>Tips:</b> Vil du ha oppbrett, legg til ekstra lengde i vrangborden (den telles dobbelt i høyden). En dusk bruker fort 15–25 gram ekstra garn.</div>`;
+  show("out-lue", html);
+}
+
+/* ---------- SOKKER ---------- */
+function calcSokker(){
+  const g = gauge(), spc = g.sts, rpc = g.rows;
+  const footLen = num("sFootLen"), circ = num("sCirc"), legLen = num("sLegLen");
+  if(spc<=0 || footLen<=0){ alert("Fyll inn strikkefasthet og fotlengde først."); return; }
+  const castOn = rnd(circ * 0.90 * spc, 4);
+  const half = castOn / 2;
+  const flapRows = half;                          // hælkappe: like mange pinner som masker
+  const flapCm = flapRows / rpc;
+  // Hælvending: del hælmengden i tredeler
+  const mid = Math.round(half / 3), side = (half - mid) / 2;
+  const pickup = Math.floor(flapRows / 2) + 1;    // masker som plukkes opp per side
+  const gussetStart = half + pickup * 2;          // vrist + opplukkede
+  const gussetDecRounds = pickup;                 // fell tilbake til utgangspunktet
+  const toeStsEnd = 16;
+  const toeCm = (castOn / spc) / 2 * 0.45;        // tåens lengde ≈ 45 % av fotens flate bredde
+  const footToToeCm = Math.max(2, footLen - toeCm);
+  const area = circ * (legLen + footLen);
+  const html = header("Sokker, ovenfra og ned med hælkappe") + `
+  <div class="kpi">
+    <div><b>${castOn} m</b><span>Legg opp per sokk</span></div>
+    <div><b>${half} m</b><span>Til hælkappen</span></div>
+    <div><b>${pickup} m</b><span>Plukk opp per side</span></div>
+    <div><b>${fmt(footLen)} cm</b><span>Total fotlengde</span></div>
+  </div>
+  <h3>Slik strikker du (én sokk — strikk to like, gjerne samtidig på rundpinne)</h3>
+  <ol>
+    <li><b>Skaft:</b> Legg opp <b>${castOn} m</b>, fordelt på strømpepinner eller rundpinne (magic loop). Strikk vrangbord (2 r, 2 vr) og glattstrikk til skaftet måler <b>${fmt(legLen)} cm</b>. (Fordeling: f.eks. ${fmt(Math.min(5, legLen))} cm vrangbord, resten glattstrikk — eller vrangbord hele veien.)</li>
+    <li><b>Hælkappe:</b> Strikk frem og tilbake i glattstrikk over de bakerste <b>${half} m</b> i <b>${flapRows} pinner</b> (ca. ${fmt(flapCm)} cm). For sterkere hæl: strikk hver rettmaske på rettsiden vridd, eller løft annenhver maske på vrangsiden (forsterket hæl). De øvrige ${half} m (vristen) hviler.</li>
+    <li><b>Hælvending (vendepinner):</b> På rettsiden: strikk ${mid + side} m, strikk 2 m vridd rett sammen, strikk 1 r, snu. På vrangsiden: løft 1 m, strikk ${mid - 1} m vrang, strikk 2 m vrang sammen, strikk 1 vr, snu. Fortsett slik — én maske mer strikkes for hver pinne — til alle sidemaskene er brukt opp og det er <b>${mid + 2} m</b> igjen på hælen. (Midtpartiet er ca. ${mid} m; juster med ±1 m slik at tallene går opp på din sokk.)</li>
+    <li><b>Kile:</b> Plukk opp <b>${pickup} m</b> langs hver side av hælkappen (én m per annenhver pinne + 1). Strikk rundt igjen over alle maskene — nå ${gussetStart} m på foten + ${half} m på vristen. Fell kilen: på annenhver omgang felles 1 m i slutten av hælpartiet og 1 m i starten av hælpartiet (2 m felt per felleomgang), totalt <b>${gussetDecRounds} ganger</b>, til du er tilbake på <b>${castOn} m</b>.</li>
+    <li><b>Foten:</b> Strikk rett opp til foten måler <b>${fmt(footToToeCm)} cm</b> fra bakkanten av hælen — da gjenstår ca. ${fmt(toeCm)} cm til tåfellingen, og total lengde blir ${fmt(footLen)} cm. Prøv sokken på: tåfellingen starter der lilletåen begynner.</li>
+    <li><b>Tå:</b> Fell på annenhver omgang i begge sider av foten (2 m felt på hver side = 4 m per felleomgang): fell til du har felt omtrent halvparten av fellingene, fell deretter <b>hver omgang</b> til det er <b>${toeStsEnd} m</b> igjen totalt. Fordel dem på to pinner og sy sammen med maskesting (Kitchener), eller fell av og sy. Ikke stram for hardt — tåen skal være myk.</li>
+    <li>Strikk sokk nummer to likt. Vask og blokk på sokkeblokkere, eller tørk flatt.</li>
+  </ol>
+  ${yarnLine(area * 2)}
+  <div class="tip"><b>Tips:</b> Garnmengden over er for <b>begge</b> sokkene. Til sokker bør garnet inneholde 15–25&nbsp;% nylon eller annet slitasjesterkt fiber — ren ull slites fort i hælen.</div>`;
+  show("out-sokker", html);
+}
+
+/* ---------- VOTTER ---------- */
+function calcVotter(){
+  const g = gauge(), spc = g.sts, rpc = g.rows;
+  const circ = num("mCirc"), len = num("mLen"), cuff = num("mCuff"), thumbAt = num("mThumbAt");
+  if(spc<=0 || circ<=0){ alert("Fyll inn strikkefasthet og håndomkrets først."); return; }
+  const castOn = rnd(circ * spc, 4);
+  let thumbSts = Math.round(castOn * 0.22);       // masker som settes av til tommel (alltid oddetall,
+  if(thumbSts % 2 === 0) thumbSts += 1;           // slik at kilen går opp: 1 m + 2 m per økning)
+  const gussetInc = (thumbSts - 1) / 2;           // økninger i kilen (1 m -> thumbSts)
+  const handRowsAfterGusset = Math.round((len - cuff - thumbAt) * rpc) - Math.round(gussetInc * 2);
+  const topDecRounds = Math.floor(castOn / 4);
+  const thumbLenCm = len * 0.32;
+  const thumbPickup = 3;
+  const area = circ * len * 2;
+  const html = header("Votter med tommelkile") + `
+  <div class="kpi">
+    <div><b>${castOn} m</b><span>Legg opp per vott</span></div>
+    <div><b>${thumbSts} m</b><span>Settes av til tommel</span></div>
+    <div><b>${gussetInc} ×</b><span>Økninger i tommelkilen</span></div>
+    <div><b>${thumbSts + thumbPickup} m</b><span>Tommelens masker totalt</span></div>
+  </div>
+  <h3>Slik strikker du (høyre vott — venstre strikkes speilvendt)</h3>
+  <ol>
+    <li><b>Mansjett:</b> Legg opp <b>${castOn} m</b> og strikk ${fmt(cuff)} cm vrangbord (2 r, 2 vr) rundt, gjerne på en halv pinne tynnere.</li>
+    <li>Strikk glattstrikk i <b>${fmt(thumbAt)} cm</b> etter mansjetten.</li>
+    <li><b>Tommelkile:</b> Sett en markør der tommelen skal være (på høyre vott: i starten av omgangen; på venstre: i slutten). Øk 1 m på hver side av den ene kilmasken <b>annenhver omgang, totalt ${gussetInc} ganger</b>, til kilen har <b>${thumbSts} m</b>. Strikk 2 omganger uten økning.</li>
+    <li>Sett de ${thumbSts} tommelmaskene på en tråd. Legg opp 1–2 m i gapet (eller strikk over det uten opplegg for en tettere overgang), og strikk videre rundt over <b>${castOn} m</b> i ca. ${Math.max(0, handRowsAfterGusset)} omganger, til votten når til toppen av lillefingeren når du prøver den på.</li>
+    <li><b>Toppfelling:</b> Fell 1 m i hver side av votten (start og midt på omgangen) <b>annenhver omgang ${Math.max(1, topDecRounds - 2)} ganger, deretter hver omgang</b> til det er 8–10 m igjen. Trekk tråden gjennom maskene og fest godt på vrangen — eller sy sammen med maskesting for en flatere topp.</li>
+    <li><b>Tommelen:</b> Ta de ${thumbSts} maskene på pinner, plukk opp <b>${thumbPickup} m</b> i gapet mot hånden = ${thumbSts + thumbPickup} m. Strikk rundt i ca. ${fmt(thumbLenCm)} cm (til tommelen dekker halve neglen), fell ved å strikke 2 og 2 m sammen på én omgang, trekk tråden gjennom resten og fest.</li>
+    <li>Strikk den andre votten speilvendt (tommelkilen på motsatt side). Vask og blokk flatt.</li>
+  </ol>
+  ${yarnLine(area)}
+  <div class="tip"><b>Tips:</b> Garnmengden er for <b>begge</b> vottene. Prøv votten på ofte — hender varierer mye mer enn størrelsestabeller tilsier.</div>`;
+  show("out-votter", html);
+}
+
+/* ---------- REKTANGEL ---------- */
+function calcRektangel(){
+  const g = gauge(), spc = g.sts, rpc = g.rows;
+  const W = num("tWidth"), L = num("tLen"), repeat = Math.max(1, Math.round(num("tRepeat"))), extra = Math.round(num("tExtra"));
+  if(spc<=0 || W<=0){ alert("Fyll inn strikkefasthet og bredde først."); return; }
+  const raw = W * spc - extra;
+  const inRepeat = Math.round(raw / repeat) * repeat;
+  const castOn = inRepeat + extra;
+  const actualW = castOn / spc;
+  const rowsTotal = Math.round(L * rpc);
+  const area = actualW * L;
+  const html = header("Firkantet strikk — skjerf, sjal, teppe eller klut") + `
+  <div class="kpi">
+    <div><b>${castOn} m</b><span>Legg opp</span></div>
+    <div><b>${rowsTotal} p</b><span>Pinner totalt</span></div>
+    <div><b>${fmt(actualW)} cm</b><span>Faktisk bredde</span></div>
+    <div><b>${fmt(L)} cm</b><span>Lengde</span></div>
+  </div>
+  <h3>Slik strikker du</h3>
+  <ol>
+    <li>Legg opp <b>${castOn} m</b>${repeat > 1 ? ` — det er ${inRepeat / repeat} hele mønsterrapporter à ${repeat} m, pluss ${extra} kantmasker` : ` (inkludert ${extra} kantmasker)`}. Legg opp løst, gjerne med en tykkere pinne, så kanten ikke strammer.</li>
+    <li>Strikk mønsteret ditt frem og tilbake i <b>${rowsTotal} pinner</b>, til arbeidet måler ${fmt(L)} cm. Mål liggende flatt uten å strekke — særlig rillestrikk og patent trekker seg sammen i lengden mens du strikker.</li>
+    <li>Fell av passe løst på en rettside-pinne. En for stram avfelling er den vanligste grunnen til at skjerf og tepper «bølger» i endene.</li>
+    <li>Fest trådene, vask og blokk til ${fmt(actualW)} × ${fmt(L)} cm. Blokking jevner ut kantene og åpner mønsteret — hopp aldri over det på sjal.</li>
+  </ol>
+  ${yarnLine(area)}
+  <div class="tip"><b>Kant som ikke krøller:</b> Glattstrikk krøller seg alltid i kantene. Strikk de første og siste 4–5 maskene i rillestrikk (rett på alle pinner), eller hele arbeidet i riller, perlestrikk eller vrangbord — da ligger det flatt uten blokking-triks.</div>`;
+  show("out-rektangel", html);
+}
+
+/* ---------- OMREGNER ---------- */
+function calcOmregner(){
+  const g = gauge();
+  const oSts = num("cOrigSts")/10, oRows = num("cOrigRows")/10;
+  const stsIn = num("cSts"), rowsIn = num("cRows");
+  if(oSts<=0 || g.sts<=0){ alert("Fyll inn begge strikkefasthetene først."); return; }
+  const widthCm = stsIn / oSts, heightCm = rowsIn ? rowsIn / oRows : 0;
+  const newSts = Math.round(widthCm * g.sts);
+  const newRows = rowsIn ? Math.round(heightCm * g.rows) : 0;
+  const factor = g.sts / oSts;
+  const html = header("Omregnet oppskrift") + `
+  <div class="kpi">
+    <div><b>${newSts} m</b><span>I stedet for ${stsIn} m</span></div>
+    <div><b>${newRows || "—"} p</b><span>I stedet for ${rowsIn} p</span></div>
+    <div><b>× ${fmt(factor)}</b><span>Omregningsfaktor masker</span></div>
+    <div><b>${fmt(widthCm)} cm</b><span>Bredden tallet beskriver</span></div>
+  </div>
+  <p class="big">Maskeantallet <b>${stsIn} m</b> i den opprinnelige oppskriften tilsvarer <b>${newSts} m</b> med ditt garn. ${rowsIn ? `Pinneantallet <b>${rowsIn} p</b> tilsvarer <b>${newRows} p</b>.` : ""}</p>
+  <h3>Slik bruker du omregningen</h3>
+  <ul>
+    <li>Gang <b>alle</b> maskeantall i oppskriften med <b>${fmt(factor)}</b> og rund av til nærmeste hele maske (og til riktig delelighet for mønsteret ditt).</li>
+    <li>Gang alle pinneantall med <b>${fmt(g.rows / oRows)}</b>. Lengder oppgitt i cm skal <b>ikke</b> regnes om — de strikkes som de står.</li>
+    <li>Fellinger og økninger: regn om start- og sluttantallet hver for seg, og fordel fellingene jevnt over pinneantallet du fikk. Da beholder du fasongen.</li>
+    <li>Garnmengde: regn med omtrent <b>${fmt((g.sts/g.rows) / (oSts/oRows))} ×</b> forholdet i maskeflate — men sjekk alltid løpelengden (meter per 50 g) på det nye garnet mot oppskriftens garn, og kjøp heller ett nøste for mye.</li>
+  </ul>
+  <div class="note"><b>Advarsel:</b> Omregning fungerer best på enkle fasonger. Ved mønsterstrikk med rapporter, kompliserte bærestykker eller plagg der maske- og pinnefasthet må stemme samtidig (f.eks. jacquard i høyden), bør du strikke en stor prøvelapp i mønsteret og kontrollregne før du går i gang på alvor.</div>`;
+  show("out-omregner", html);
+  $("cMine").textContent = fmt(num("gSts")); $("cMineR").textContent = fmt(num("gRows"));
+}
+
+/* ---------- KNAPPER, FANER, FORHÅNDSVALG, LAGRING ---------- */
+const calcs = { raglan: calcRaglan, lue: calcLue, sokker: calcSokker, votter: calcVotter, rektangel: calcRektangel, omregner: calcOmregner };
+document.querySelectorAll("[data-calc]").forEach(b => b.addEventListener("click", () => calcs[b.dataset.calc]()));
+document.querySelectorAll("[data-print]").forEach(b => b.addEventListener("click", () => window.print()));
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav.tabs button").forEach(x => x.classList.remove("active"));
+  document.querySelectorAll("section.panel").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  $("panel-" + b.dataset.tab).classList.add("active");
+  window.scrollTo({top: $("gaugeBar").offsetTop, behavior:"smooth"});
+}));
+
+const presets = {
+  "raglan-barn4":  { rChest:62, rNeck:32, rArmTop:24, rWrist:15, rBodyLen:27, rSleeveLen:28, rUnderarm:2.5, rRibBody:4, rRibSleeve:4 },
+  "raglan-barn8":  { rChest:70, rNeck:35, rArmTop:27, rWrist:16, rBodyLen:33, rSleeveLen:36, rUnderarm:2.5, rRibBody:4, rRibSleeve:4 },
+  "raglan-dameM":  { rChest:98, rNeck:42, rArmTop:35, rWrist:19, rBodyLen:41, rSleeveLen:46, rUnderarm:3, rRibBody:5, rRibSleeve:5 },
+  "raglan-dameL":  { rChest:108, rNeck:44, rArmTop:38, rWrist:20, rBodyLen:42, rSleeveLen:47, rUnderarm:3, rRibBody:5, rRibSleeve:5 },
+  "raglan-herreM": { rChest:102, rNeck:45, rArmTop:37, rWrist:21, rBodyLen:44, rSleeveLen:49, rUnderarm:3, rRibBody:5, rRibSleeve:5 },
+  "raglan-herreL": { rChest:112, rNeck:47, rArmTop:40, rWrist:22, rBodyLen:45, rSleeveLen:50, rUnderarm:3.5, rRibBody:5, rRibSleeve:5 }
+};
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
+  const p = presets[b.dataset.preset]; if(!p) return;
+  Object.entries(p).forEach(([k,v]) => { $(k).value = v; });
+  saveAll(); calcRaglan();
+}));
+
+const FIELDS = ["gSts","gRows","gSwatchW","gSwatchWeight","gSkeinWeight","gSkeinMeters","gProject",
+ "rChest","rNeck","rArmTop","rWrist","rBodyLen","rSleeveLen","rUnderarm","rRibBody","rRibSleeve",
+ "hHead","hHeight","hRib","sFootLen","sCirc","sLegLen","mCirc","mLen","mCuff","mThumbAt",
+ "tWidth","tLen","tRepeat","tExtra","cOrigSts","cOrigRows","cSts","cRows"];
+function saveAll(){
+  const d = {}; FIELDS.forEach(f => { if($(f)) d[f] = $(f).value; });
+  try{ localStorage.setItem("strikkekalkulator-v1", JSON.stringify(d)); }catch(e){}
+  const m = $("saveMsg"); if(m){ m.textContent = "Lagret på denne enheten ✓"; setTimeout(()=>{ m.textContent = "Alt du fyller inn lagres automatisk på denne enheten."; }, 1800); }
+}
+function loadAll(){
+  try{
+    const d = JSON.parse(localStorage.getItem("strikkekalkulator-v1") || "{}");
+    FIELDS.forEach(f => { if($(f) && d[f] !== undefined) $(f).value = d[f]; });
+  }catch(e){}
+}
+FIELDS.forEach(f => { const el = $(f); if(el) el.addEventListener("input", saveAll); });
+loadAll();
+$("cMine").textContent = fmt(num("gSts")); $("cMineR").textContent = fmt(num("gRows"));
+calcRaglan();
+</script>
+</body>
+</html>
